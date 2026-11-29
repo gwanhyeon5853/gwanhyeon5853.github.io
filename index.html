@@ -99,7 +99,7 @@
     .lang-toggle {
       position: relative;
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
       padding: .3rem;
     }
     .lang-toggle button {
@@ -116,12 +116,14 @@
     .lang-toggle .thumb {
       position: absolute;
       top: .3rem; bottom: .3rem; left: .3rem;
-      width: calc(50% - .3rem);
+      width: calc((100% - .6rem) / 3);
       background: var(--black);
       border-radius: 999px;
       transition: transform .45s var(--ease);
     }
     html[lang="en"] .lang-toggle .thumb { transform: translateX(100%); }
+    html[lang="de"] .lang-toggle .thumb { transform: translateX(200%); }
+    html[lang="de"] h2, html[lang="de"] h3, html[lang="de"] h4, html[lang="de"] .acc .title { hyphens: auto; -webkit-hyphens: auto; }
 
     /* ---------- Buttons ---------- */
     .btn {
@@ -394,7 +396,6 @@
       justify-content: space-between;
       background: var(--dark-grey);
     }
-    .award:first-child { background: var(--blue); color: var(--black); }
     .award .year {
       font-family: var(--font-display);
       font-size: clamp(3rem, 6vw, 5.5rem);
@@ -411,6 +412,76 @@
       margin-bottom: .5rem;
     }
     .award p { opacity: .75; }
+
+    /* Featured award with certificate */
+    .award-feature {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(260px, 5fr) 7fr;
+      gap: clamp(2rem, 5vw, 5rem);
+      align-items: center;
+      background: var(--blue);
+      color: var(--black);
+      border-radius: var(--r-3xl);
+      padding: clamp(1.8rem, 4vw, 4rem);
+      overflow: hidden;
+    }
+    .cert {
+      display: block;
+      position: relative;
+      background: #fff;
+      padding: .6rem;
+      border-radius: 6px;
+      transform: rotate(-3deg);
+      box-shadow: 0 30px 60px rgba(0,0,0,.25), 0 6px 14px rgba(0,0,0,.12);
+      transition: transform .8s var(--ease);
+    }
+    .cert:hover { transform: rotate(0) scale(1.02); }
+    .cert img { width: 100%; border-radius: 2px; }
+    .cert .zoom {
+      position: absolute; right: 1rem; bottom: 1rem;
+      background: var(--black); color: var(--white);
+      font-size: .78rem; font-weight: 600;
+      padding: .4rem .75rem; border-radius: 999px;
+    }
+    .feature-body .kicker { display: inline-block; margin-bottom: 1.2rem; }
+    .feature-body h3 {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 7vw, 6.5rem);
+      font-weight: 800;
+      letter-spacing: -.05em;
+      line-height: .95;
+      margin-bottom: 1.5rem;
+    }
+    html[lang="de"] .feature-body h3, html[lang="en"] .feature-body h3 { font-size: clamp(2.4rem, 4.6vw, 4.6rem); }
+    .feature-desc { font-size: var(--body-lg); line-height: 1.55; max-width: 46ch; margin-bottom: 2rem; }
+    .meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(0,0,0,.18); border-block: 1px solid rgba(0,0,0,.18); margin-bottom: 2rem; }
+    .meta div { background: var(--blue); padding: 1rem 1rem 1rem 0; }
+    .meta div + div { padding-left: 1rem; }
+    .meta dt { font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; opacity: .6; margin-bottom: .3rem; }
+    .meta dd { font-weight: 600; }
+    .org { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
+    .org-badge {
+      display: inline-flex; align-items: center; gap: .6rem;
+      background: var(--black); color: var(--white);
+      padding: .55rem 1rem .55rem .55rem; border-radius: 999px;
+    }
+    .org-badge .mark {
+      width: 1.9rem; height: 1.9rem; border-radius: 50%;
+      background: var(--blue); color: var(--black);
+      display: grid; place-items: center; font-size: 1rem;
+    }
+    .org-badge small { display: block; font-size: .68rem; opacity: .6; letter-spacing: .05em; text-transform: uppercase; }
+    .org-badge strong { font-size: .92rem; }
+    .org a {
+      font-size: .85rem; font-weight: 600;
+      border-bottom: 1px solid rgba(0,0,0,.35);
+      padding-bottom: 1px;
+      transition: border-color .3s;
+    }
+    .org a:hover { border-color: #000; }
+    .award.second { min-height: 240px; grid-column: 1 / -1; flex-direction: row; align-items: flex-end; gap: 2rem; }
+    .award.second > div { max-width: 40ch; text-align: right; margin-left: auto; }
 
     /* Languages */
     .langs { display: grid; grid-template-columns: 3fr 9fr; gap: 16px; margin-bottom: clamp(4rem, 9vw, 8rem); }
@@ -433,7 +504,7 @@
     .hobby {
       --bg: var(--black); --fg: var(--white); --accent: var(--blue);
       position: relative;
-      aspect-ratio: 3 / 4.2;
+      min-height: clamp(440px, 34vw, 520px);
       border-radius: var(--r-2xl);
       background: var(--bg);
       color: var(--fg);
@@ -488,7 +559,7 @@
     html[lang="ko"] .hobby h4 { font-family: var(--font-sans); font-weight: 700; letter-spacing: -.04em; font-size: clamp(2rem, 3vw, 3rem); }
     html[lang="ko"] .hobby h4 i { font-style: normal; font-weight: 250; }
     html[lang="ko"] .hobby-head p { font-family: var(--font-sans); font-style: normal; font-weight: 300; }
-    .hobby p { font-size: .95rem; opacity: .75; max-width: 24ch; }
+    .hobby p { font-size: .95rem; line-height: 1.55; opacity: .8; max-width: 30ch; }
 
     /* Contact */
     .contact {
@@ -558,6 +629,12 @@
       .langs h3 { margin-bottom: 1.2rem; }
       .about-copy { grid-column: 1 / -1; }
       .stats, .awards, .board { grid-template-columns: 1fr; }
+      .award-feature { grid-template-columns: 1fr; }
+      .cert { max-width: 360px; margin: 0 auto; }
+      .meta { grid-template-columns: 1fr; }
+      .meta div + div { padding-left: 0; }
+      .award.second { flex-direction: column; align-items: flex-start; }
+      .award.second > div { text-align: left; margin-left: 0; }
       .stat { min-height: 160px; }
       .slot { min-height: 200px; }
       .acc summary { grid-template-columns: auto 1fr auto; }
@@ -571,7 +648,7 @@
     @media (max-width: 560px) {
       .hero-name { font-size: 16.4vw; }
       .hobbies { grid-template-columns: 1fr; }
-      .hobby { aspect-ratio: 4 / 3.4; }
+      .hobby { min-height: 400px; }
       .hobby svg { width: 58%; top: 10%; right: -6%; }
       .contact-btn { display: none; }
     }
@@ -593,6 +670,7 @@
         <span class="thumb" aria-hidden="true"></span>
         <button type="button" data-lang="ko" aria-pressed="true">KO</button>
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="de" aria-pressed="false">DE</button>
       </div>
       <a href="#contact" class="btn btn-dark btn-sm contact-btn" data-i18n="nav.contact">연락하기</a>
     </div>
@@ -668,11 +746,11 @@
         </details>
         <details>
           <summary><span class="idx">04</span><span class="title">Waldorfschule, Augsburg</span><span class="year">2023</span><span class="plus">+</span></summary>
-          <div class="body"><p data-i18n="edu.4d">독일 아우크스부르크의 발도르프 학교. 독일에서 직접 생활하며 언어와 문화를 익혔어요.</p></div>
+          <div class="body"><p data-i18n="edu.4d">독일 아우크스부르크의 발도르프 학교. 독일에서의 첫 학교였어요. 처음 사귄 독일 친구들과 함께 지내며 새로운 언어와 다양한 문화를 직접 경험했어요.</p></div>
         </details>
         <details>
           <summary><span class="idx">05</span><span class="title">Pungmu Elementary School</span><span class="year">2021 — 2022</span><span class="plus">+</span></summary>
-          <div class="body"><p data-i18n="edu.5d">풍무초등학교.</p></div>
+          <div class="body"><p data-i18n="edu.5d">풍무초등학교. 필리핀 마닐라에서 한국으로 돌아와 다닌 학교예요. 한국식 초등학교 생활 속에서 친구들을 사귀고, 한국어로 소통하는 경험을 쌓았어요.</p></div>
         </details>
         <details>
           <summary><span class="idx">06</span><span class="title">Singapore School, Manila</span><span class="year">2018 — 2020</span><span class="plus">+</span></summary>
@@ -680,7 +758,7 @@
         </details>
         <details>
           <summary><span class="idx">07</span><span class="title">SIE</span><span class="year">2017</span><span class="plus">+</span></summary>
-          <div class="body"><p data-i18n="edu.7d">첫 학교 생활의 시작.</p></div>
+          <div class="body"><p data-i18n="edu.7d">첫 학교 생활의 시작. 다양한 나라에서 온 친구들, 선생님과 영어로 소통하며 처음부터 영어에 대한 흥미를 키웠어요.</p></div>
         </details>
       </div>
     </section>
@@ -702,8 +780,8 @@
         <article class="slot filled alt reveal">
           <div class="slot-top"><span class="slot-num">02</span><span class="tag" data-i18n="ach.2tag">수상 · 2025</span></div>
           <div>
-            <h3 data-i18n="ach.2t">청소년 글쓰기·그림 대회 평화나비상</h3>
-            <p>Friedensschmetterlingspreis — 2025</p>
+            <h3 data-i18n="ach.2t">평화나비상 — 청소년 백일장 중등부 입상</h3>
+            <p data-i18n="ach.2d">(사)김포평화나비 주최 · 2025.08.14 · <a href="#awards" class="link-under">자세히 ↓</a></p>
           </div>
         </article>
 
@@ -740,14 +818,31 @@
         <h2 data-i18n="aw.title">수상 <em>/ 2025</em></h2>
       </div>
       <div class="awards">
-        <div class="award reveal">
-          <span class="year">2025</span>
-          <div><h3>Friedensschmetterlingspreis</h3><p data-i18n="aw.1d">청소년 글쓰기·그림 대회 — 평화나비상</p></div>
-        </div>
-        <div class="award reveal">
+        <article class="award-feature reveal">
+          <a class="cert" href="assets/certificate-peace-butterfly.jpg" target="_blank" rel="noopener">
+            <img src="assets/certificate-peace-butterfly.jpg" alt="평화나비상 상장 — 안관현, 풍무중학교 2학년" data-i18n-alt="aw.certAlt" loading="lazy">
+            <span class="zoom" data-i18n="aw.zoom">상장 크게 보기 ↗</span>
+          </a>
+          <div class="feature-body">
+            <span class="label kicker" data-i18n="aw.fKicker">대표 수상 · 2025.08.14</span>
+            <h3 data-i18n="aw.fTitle">평화나비상</h3>
+            <p class="feature-desc" data-i18n="aw.fDesc">「제13주년 세계 일본군 위안부 기림일 및 김포 평화의 소녀상 건립 9주년 기념 청소년 백일장 및 그리기 대회」 중등부 백일장(글쓰기) 부문에서 우수한 성적으로 입상했어요.</p>
+            <dl class="meta">
+              <div><dt data-i18n="aw.m1k">부문</dt><dd data-i18n="aw.m1v">중등부 백일장 (글쓰기)</dd></div>
+              <div><dt data-i18n="aw.m2k">당시 소속</dt><dd data-i18n="aw.m2v">풍무중학교 2학년</dd></div>
+              <div><dt data-i18n="aw.m3k">수여일</dt><dd data-i18n="aw.m3v">2025년 8월 14일</dd></div>
+            </dl>
+            <div class="org">
+              <span class="org-badge"><span class="mark" aria-hidden="true">🦋</span><span><small data-i18n="aw.orgK">주최</small><strong data-i18n="aw.orgV">사단법인 김포평화나비</strong></span></span>
+              <a href="https://gimpocj.kr/news/18656" target="_blank" rel="noopener" data-i18n="aw.link1">지난 대회 시상식 기사 (2022) ↗</a>
+              <a href="https://ko.wikipedia.org/wiki/%ED%8F%89%ED%99%94%EC%9D%98_%EC%86%8C%EB%85%80%EC%83%81" data-i18n-href="aw.link2href" target="_blank" rel="noopener" data-i18n="aw.link2">대회 배경 · 평화의 소녀상 ↗</a>
+            </div>
+          </div>
+        </article>
+        <article class="award second reveal">
           <span class="year">43.</span>
-          <div><h3 data-i18n="aw.2t">협성 독서왕 대회</h3><p data-i18n="aw.2d">제43회 협성 독서왕 대회 수상</p></div>
-        </div>
+          <div><h3 data-i18n="aw.2t">협성 독서왕 대회</h3><p data-i18n="aw.2d">제43회 협성 독서왕 대회 수상 · 2025</p></div>
+        </article>
       </div>
     </section>
 
@@ -773,23 +868,28 @@
       </div>
       <div class="hobbies">
         <article class="hobby reveal">
-          <div class="hobby-top"><span>01 — Cinema</span><span class="dot"></span></div>
-          <!-- film reel -->
+          <div class="hobby-top"><span>01 — Business</span><span class="dot"></span></div>
+          <!-- candlestick chart -->
           <svg viewBox="0 0 200 200" aria-hidden="true">
-            <circle cx="100" cy="100" r="80"/><circle cx="100" cy="100" r="14"/>
-            <circle cx="100" cy="52" r="20"/><circle cx="148" cy="100" r="20"/><circle cx="100" cy="148" r="20"/><circle cx="52" cy="100" r="20"/>
-            <circle cx="100" cy="100" r="94" stroke-dasharray="2 8"/>
+            <path d="M20 180 H190 M20 180 V20" stroke-dasharray="2 8"/>
+            <path d="M45 120 V160 M45 128 h0"/><rect x="38" y="128" width="14" height="22"/>
+            <path d="M80 95 V145"/><rect x="73" y="105" width="14" height="28"/>
+            <path d="M115 100 V150"/><rect x="108" y="112" width="14" height="20"/>
+            <path d="M150 50 V110"/><rect x="143" y="60" width="14" height="36"/>
+            <path d="M30 140 L80 112 L115 122 L175 48"/><path d="M160 46 L175 48 L172 63"/>
           </svg>
-          <div><h4 data-i18n="hob.1t">영화 <i>보기</i></h4><p data-i18n="hob.1d">장면 하나에 오래 머무는 걸 좋아해요.</p></div>
+          <div><h4 data-i18n="hob.1t">경영 <i>탐구</i></h4><p data-i18n="hob.1d">주식 시장과 경제 뉴스를 꾸준히 챙겨 보며, 기업이 어떻게 운영되는지 경영의 흐름에 관심을 키우고 있어요.</p></div>
         </article>
         <article class="hobby reveal">
-          <div class="hobby-top"><span>02 — Friends</span><span class="dot"></span></div>
-          <!-- two overlapping circles -->
+          <div class="hobby-top"><span>02 — AI &amp; Code</span><span class="dot"></span></div>
+          <!-- code brackets + network nodes -->
           <svg viewBox="0 0 200 200" aria-hidden="true">
-            <circle cx="78" cy="100" r="56"/><circle cx="122" cy="100" r="56"/>
-            <circle cx="78" cy="100" r="74" stroke-dasharray="2 8"/><circle cx="122" cy="100" r="74" stroke-dasharray="2 8"/>
+            <path d="M70 60 L30 100 L70 140"/><path d="M130 60 L170 100 L130 140"/><path d="M112 48 L88 152"/>
+            <circle cx="100" cy="100" r="88" stroke-dasharray="2 8"/>
+            <circle cx="40" cy="30" r="6"/><circle cx="165" cy="35" r="6"/><circle cx="170" cy="170" r="6"/>
+            <path d="M46 30 L159 35 M165 41 L170 164" stroke-dasharray="2 6"/>
           </svg>
-          <div><h4 data-i18n="hob.2t">친구 <i>만나기</i></h4><p data-i18n="hob.2d">좋은 대화는 늘 새로운 아이디어가 돼요.</p></div>
+          <div><h4 data-i18n="hob.2t">AI <i>코딩</i></h4><p data-i18n="hob.2d">AI와 함께 코딩을 연습하고 공부하며, 떠오른 아이디어를 직접 웹으로 만들어 보고 있어요.</p></div>
         </article>
         <article class="hobby reveal">
           <div class="hobby-top"><span>03 — Volleyball</span><span class="dot"></span></div>
@@ -802,7 +902,7 @@
             <path d="M100 100 C 140 80, 160 55, 165 50"/>
             <circle cx="100" cy="100" r="94" stroke-dasharray="2 8"/>
           </svg>
-          <div><h4 data-i18n="hob.3t">배구</h4><p data-i18n="hob.3d">코트 위에서 랠리마다 팀워크를 배워요.</p></div>
+          <div><h4 data-i18n="hob.3t">배구</h4><p data-i18n="hob.3d">학교 친구들, 선생님과 함께 배구를 배우며 경기를 해요. 코트 위에서 땀 흘리며 스트레스를 날려요.</p></div>
         </article>
         <article class="hobby reveal">
           <div class="hobby-top"><span>04 — Open Water</span><span class="dot"></span></div>
@@ -814,7 +914,7 @@
             <circle cx="150" cy="40" r="16"/>
             <path d="M10 160 q 22.5 -24 45 0 t 45 0 t 45 0 t 45 0" stroke-dasharray="2 8"/>
           </svg>
-          <div><h4 data-i18n="hob.4t">제트<i>스키</i></h4><p data-i18n="hob.4d">바다 위의 속도와 자유.</p></div>
+          <div><h4 data-i18n="hob.4t">제트<i>스키</i></h4><p data-i18n="hob.4d">여름마다 바다로 나가 제트스키를 타요. 수상레저 조종면허 2급도 직접 땄어요.</p></div>
         </article>
       </div>
     </section>
@@ -837,66 +937,146 @@
   </footer>
 
   <script>
-    /* ---------- i18n: Korean text lives in the HTML; English is here ---------- */
-    const EN = {
-      'nav.about': 'About', 'nav.edu': 'Education', 'nav.ach': 'Achievements', 'nav.awards': 'Awards',
-      'nav.hobbies': 'Hobbies', 'nav.contact': 'Contact',
-      'hero.role': 'Student · Seoul, South Korea',
-      'hero.alt': 'Portrait of Gwanhyeon An',
-      'hero.text': 'A student who grew up in Seoul, Manila and Augsburg, learning in three languages. I currently study at the German School Seoul International (DSSI).',
-      'hero.cta': 'Get in touch', 'hero.more': 'Learn more',
-      'about.label': '01 — About',
-      'about.title': 'Many countries, many schools.<br><em>I learned to adapt fast.</em>',
-      'about.p1': 'I spent my early school years at a Singapore school in Manila, went on to Pungmu Elementary and Middle School in Korea, and studied at a Waldorf school in Augsburg, Germany.',
-      'about.p2': 'Settling into new places quickly and working in teams with friends from different cultures are my strengths. I expect to complete my Realschulabschluss at DSSI in 2027.',
-      'about.s1': 'Countries I went to school in', 'about.s2': 'Languages — KO · EN · DE', 'about.s3': 'Awards in 2025',
-      'edu.label': '02 — Education', 'edu.title': 'Where I learned',
-      'edu.1t': 'DSSI — Realschulabschluss (expected)',
-      'edu.1d': 'Working towards the German Realschulabschluss at Deutsche Schule Seoul International.',
-      'edu.2y': '2025 — now',
-      'edu.2d': 'An international school in Seoul that teaches in German, following the German curriculum.',
-      'edu.3d': 'Pungmu Middle School — the Korean middle-school curriculum.',
-      'edu.4d': 'A Waldorf school in Augsburg, Germany. Living there taught me the language and the culture first-hand.',
-      'edu.5d': 'Pungmu Elementary School.',
-      'edu.6d': 'A Singapore school in Manila, Philippines — my first international classroom, taught in English.',
-      'edu.7d': 'Where school began.',
-      'ach.label': '03 — Achievements',
-      'ach.title': 'A growing record.<br><em>Empty slots are waiting to be filled.</em>',
-      'ach.1tag': 'License',
-      'ach.1t': 'Personal Watercraft License, Level 2 — Passed',
-      'ach.1d': 'Licensed to operate jet skis and motorboats.',
-      'ach.2tag': 'Award · 2025',
-      'ach.2t': 'Peace Butterfly Award, Youth Writing & Drawing Contest',
-      'ach.emptyT': 'Next achievement', 'ach.emptyD': 'Coming soon',
-      'aw.label': '04 — Awards', 'aw.title': 'Awards <em>/ 2025</em>',
-      'aw.1d': 'Youth Writing & Drawing Contest — Peace Butterfly Award',
-      'aw.2t': 'Hyupsung Reading Contest', 'aw.2d': 'Award at the 43rd Hyupsung Reading Contest',
-      'more.label': '05 — Languages &amp; Hobbies',
-      'more.title': 'Languages I speak,<br><em>things I love.</em>',
-      'more.langs': 'Languages', 'more.ko': 'Korean', 'more.native': 'Native', 'more.en': 'English', 'more.de': 'German',
-      'more.hobbies': 'Hobbies', 'more.hobbiesSub': 'Me, after the school bell.',
-      'hob.1t': 'Watching <i>films</i>', 'hob.1d': 'I like to linger on a single scene.',
-      'hob.2t': 'Seeing <i>friends</i>', 'hob.2d': 'Good conversations always turn into new ideas.',
-      'hob.3t': '<i>Volleyball</i>', 'hob.3d': 'Learning teamwork, one rally at a time.',
-      'hob.4t': 'Jet <i>skiing</i>', 'hob.4d': 'Speed and freedom on open water.',
-      'ct.label': '06 — Contact', 'ct.title': "Let's<br><span>talk.</span>",
-      'ct.text': "If you'd like to talk, send me an email.", 'ct.top': 'Back to top ↑',
+    /* ---------- i18n: Korean text lives in the HTML; English and German are here ---------- */
+    const DICT = {
+      en: {
+        'nav.about': 'About', 'nav.edu': 'Education', 'nav.ach': 'Achievements', 'nav.awards': 'Awards',
+        'nav.hobbies': 'Hobbies', 'nav.contact': 'Contact',
+        'hero.role': 'Student · Seoul, South Korea',
+        'hero.alt': 'Portrait of Gwanhyeon An',
+        'hero.text': 'A student who grew up in Seoul, Manila and Augsburg, learning in three languages. I currently study at the German School Seoul International (DSSI).',
+        'hero.cta': 'Get in touch', 'hero.more': 'Learn more',
+        'about.label': '01 — About',
+        'about.title': 'Many countries, many schools.<br><em>I learned to adapt fast.</em>',
+        'about.p1': 'I spent my early school years at a Singapore school in Manila, went on to Pungmu Elementary and Middle School in Korea, and studied at a Waldorf school in Augsburg, Germany.',
+        'about.p2': 'Settling into new places quickly and working in teams with friends from different cultures are my strengths. I expect to complete my Realschulabschluss at DSSI in 2027.',
+        'about.s1': 'Countries I went to school in', 'about.s2': 'Languages — KO · EN · DE', 'about.s3': 'Awards in 2025',
+        'edu.label': '02 — Education', 'edu.title': 'Where I learned',
+        'edu.1t': 'DSSI — Realschulabschluss (expected)',
+        'edu.1d': 'Working towards the German Realschulabschluss at Deutsche Schule Seoul International.',
+        'edu.2y': '2025 — now',
+        'edu.2d': 'An international school in Seoul that teaches in German, following the German curriculum.',
+        'edu.3d': 'Pungmu Middle School — the Korean middle-school curriculum.',
+        'edu.4d': 'A Waldorf school in Augsburg — my first school in Germany. Together with my first German friends, I experienced a new language and many different cultures first-hand.',
+        'edu.5d': 'Pungmu Elementary School. Back in Korea after Manila, I made friends at a Korean elementary school and learned to communicate in Korean every day.',
+        'edu.6d': 'A Singapore school in Manila, Philippines — my first international classroom, taught in English.',
+        'edu.7d': 'Where school began. Talking in English with friends and teachers from many different countries sparked my interest in the language from day one.',
+        'ach.label': '03 — Achievements',
+        'ach.title': 'A growing record.<br><em>Empty slots are waiting to be filled.</em>',
+        'ach.1tag': 'License',
+        'ach.1t': 'Watercraft License, Level 2 — Passed',
+        'ach.1d': 'Licensed to operate jet skis and motorboats.',
+        'ach.2tag': 'Award · 2025',
+        'ach.2t': 'Peace Butterfly Award — Youth Writing Contest, Middle School',
+        'ach.2d': 'Organized by Gimpo Peace Butterfly · Aug 14, 2025 · <a href="#awards" class="link-under">Details ↓</a>',
+        'ach.emptyT': 'Next achievement', 'ach.emptyD': 'Coming soon',
+        'aw.label': '04 — Awards', 'aw.title': 'Awards <em>/ 2025</em>',
+        'aw.certAlt': 'Peace Butterfly Award certificate — Gwanhyeon An, Pungmu Middle School, Grade 8',
+        'aw.zoom': 'View certificate ↗',
+        'aw.fKicker': 'Featured award · Aug 14, 2025',
+        'aw.fTitle': 'Peace Butterfly Award',
+        'aw.fDesc': 'Awarded for an outstanding entry in the middle-school writing division of the Youth Writing &amp; Drawing Contest marking the 13th International Memorial Day for “Comfort Women” and the 9th anniversary of the Gimpo Statue of Peace.',
+        'aw.m1k': 'Category', 'aw.m1v': 'Writing, middle school',
+        'aw.m2k': 'School at the time', 'aw.m2v': 'Pungmu Middle School, Grade 8',
+        'aw.m3k': 'Awarded', 'aw.m3v': 'August 14, 2025',
+        'aw.orgK': 'Organized by', 'aw.orgV': 'Gimpo Peace Butterfly (nonprofit)',
+        'aw.link1': 'News: an earlier ceremony (2022, Korean) ↗',
+        'aw.link2': 'Background: the Statue of Peace ↗',
+        'aw.link2href': 'https://en.wikipedia.org/wiki/Statue_of_Peace',
+        'aw.2t': 'Hyupsung Reading Contest', 'aw.2d': 'Award at the 43rd Hyupsung Reading Contest · 2025',
+        'more.label': '05 — Languages &amp; Hobbies',
+        'more.title': 'Languages I speak,<br><em>things I love.</em>',
+        'more.langs': 'Languages', 'more.ko': 'Korean', 'more.native': 'Native', 'more.en': 'English', 'more.de': 'German',
+        'more.hobbies': 'Hobbies', 'more.hobbiesSub': 'Me, after the school bell.',
+        'hob.1t': 'Business <i>&amp; markets</i>',
+        'hob.1d': 'I follow the stock market and economic news, and I’m growing my interest in how companies are run.',
+        'hob.2t': 'AI <i>coding</i>',
+        'hob.2d': 'I practise and study coding with AI, turning my own ideas into things on the web.',
+        'hob.3t': '<i>Volleyball</i>',
+        'hob.3d': 'I learn volleyball and play matches with friends and teachers at school — the best way to shake off stress.',
+        'hob.4t': 'Jet <i>skiing</i>',
+        'hob.4d': 'Every summer I head out on the water on a jet ski — and I earned my Level 2 watercraft license myself.',
+        'ct.label': '06 — Contact', 'ct.title': "Let's<br><span>talk.</span>",
+        'ct.text': "If you'd like to talk, send me an email.", 'ct.top': 'Back to top ↑',
+      },
+      de: {
+        'nav.about': 'Über mich', 'nav.edu': 'Bildung', 'nav.ach': 'Erfolge', 'nav.awards': 'Preise',
+        'nav.hobbies': 'Hobbys', 'nav.contact': 'Kontakt',
+        'hero.role': 'Schüler · Seoul, Südkorea',
+        'hero.alt': 'Porträt von Gwanhyeon An',
+        'hero.text': 'Ich bin in Seoul, Manila und Augsburg aufgewachsen und habe in drei Sprachen gelernt. Zurzeit besuche ich die Deutsche Schule Seoul International (DSSI).',
+        'hero.cta': 'Kontakt aufnehmen', 'hero.more': 'Mehr erfahren',
+        'about.label': '01 — Über mich',
+        'about.title': 'Viele Länder, viele Schulen.<br><em>Ich habe gelernt, mich schnell anzupassen.</em>',
+        'about.p1': 'Meine ersten Schuljahre verbrachte ich an einer singapurischen Schule in Manila. Danach besuchte ich die Pungmu-Grund- und Mittelschule in Korea und eine Waldorfschule in Augsburg.',
+        'about.p2': 'Mich schnell in neue Umgebungen einzufinden und im Team mit Freunden aus verschiedenen Kulturen zu arbeiten – das sind meine Stärken. 2027 mache ich voraussichtlich meinen Realschulabschluss an der DSSI.',
+        'about.s1': 'Länder, in denen ich zur Schule ging', 'about.s2': 'Sprachen — KO · EN · DE', 'about.s3': 'Preise im Jahr 2025',
+        'edu.label': '02 — Bildung', 'edu.title': 'Wo ich gelernt habe',
+        'edu.1t': 'DSSI — voraussichtlicher Realschulabschluss',
+        'edu.1d': 'An der Deutschen Schule Seoul International arbeite ich auf den Realschulabschluss hin.',
+        'edu.2y': '2025 — heute',
+        'edu.2d': 'Eine internationale Schule in Seoul, an der auf Deutsch nach deutschem Lehrplan unterrichtet wird.',
+        'edu.3d': 'Pungmu Middle School — hier habe ich das koreanische Mittelschulsystem kennengelernt.',
+        'edu.4d': 'Waldorfschule in Augsburg — meine erste Schule in Deutschland. Mit meinen ersten deutschen Freunden habe ich eine neue Sprache und viele verschiedene Kulturen hautnah erlebt.',
+        'edu.5d': 'Pungmu-Grundschule. Nach meiner Zeit in Manila kam ich zurück nach Korea, fand an einer koreanischen Grundschule neue Freunde und lernte, mich im Alltag auf Koreanisch zu verständigen.',
+        'edu.6d': 'Eine singapurische Schule in Manila, Philippinen — mein erstes internationales Klassenzimmer, Unterricht auf Englisch.',
+        'edu.7d': 'Der Beginn meiner Schulzeit. Im Austausch mit Freunden und Lehrkräften aus vielen Ländern auf Englisch entdeckte ich von Anfang an meine Begeisterung für die englische Sprache.',
+        'ach.label': '03 — Erfolge',
+        'ach.title': 'Eine wachsende Liste.<br><em>Leere Felder warten darauf, gefüllt zu werden.</em>',
+        'ach.1tag': 'Führerschein',
+        'ach.1t': 'Wassersportführerschein Klasse 2 — bestanden',
+        'ach.1d': 'Berechtigt zum Fahren von Jetskis und Motorbooten.',
+        'ach.2tag': 'Preis · 2025',
+        'ach.2t': 'Friedensschmetterlingspreis — Jugend-Schreibwettbewerb, Mittelstufe',
+        'ach.2d': 'Veranstalter: Gimpo Peace Butterfly · 14.08.2025 · <a href="#awards" class="link-under">Details ↓</a>',
+        'ach.emptyT': 'Nächster Erfolg', 'ach.emptyD': 'Demnächst',
+        'aw.label': '04 — Preise', 'aw.title': 'Preise <em>/ 2025</em>',
+        'aw.certAlt': 'Urkunde des Friedensschmetterlingspreises — Gwanhyeon An, Pungmu Middle School, 8. Klasse',
+        'aw.zoom': 'Urkunde ansehen ↗',
+        'aw.fKicker': 'Hauptpreis · 14.08.2025',
+        'aw.fTitle': 'Friedens&shy;schmetterlings&shy;preis',
+        'aw.fDesc': 'Ausgezeichnet für einen herausragenden Beitrag in der Schreibkategorie der Mittelstufe beim Jugend-Schreib- und Zeichenwettbewerb zum 13. Internationalen Gedenktag für die „Trostfrauen“ und zum 9. Jahrestag der Friedensstatue in Gimpo.',
+        'aw.m1k': 'Kategorie', 'aw.m1v': 'Schreiben, Mittelstufe',
+        'aw.m2k': 'Schule damals', 'aw.m2v': 'Pungmu Middle School, 8. Klasse',
+        'aw.m3k': 'Verliehen am', 'aw.m3v': '14. August 2025',
+        'aw.orgK': 'Veranstalter', 'aw.orgV': 'Gimpo Peace Butterfly (gemeinnütziger Verein)',
+        'aw.link1': 'Bericht über eine frühere Preisverleihung (2022, Koreanisch) ↗',
+        'aw.link2': 'Hintergrund: die Friedensstatue ↗',
+        'aw.link2href': 'https://en.wikipedia.org/wiki/Statue_of_Peace',
+        'aw.2t': 'Hyupsung-Lesewettbewerb', 'aw.2d': 'Auszeichnung beim 43. Hyupsung-Lesewettbewerb · 2025',
+        'more.label': '05 — Sprachen &amp; Hobbys',
+        'more.title': 'Sprachen, die ich spreche,<br><em>Dinge, die ich liebe.</em>',
+        'more.langs': 'Sprachen', 'more.ko': 'Koreanisch', 'more.native': 'Muttersprache', 'more.en': 'Englisch', 'more.de': 'Deutsch',
+        'more.hobbies': 'Hobbys', 'more.hobbiesSub': 'Ich, nach dem Schulgong.',
+        'hob.1t': 'Wirtschaft <i>&amp; Märkte</i>',
+        'hob.1d': 'Ich verfolge die Börse und Wirtschaftsnachrichten und interessiere mich immer mehr dafür, wie Unternehmen geführt werden.',
+        'hob.2t': 'KI <i>&amp; Coding</i>',
+        'hob.2d': 'Ich übe und lerne Programmieren mit KI und setze eigene Ideen direkt im Web um.',
+        'hob.3t': '<i>Volleyball</i>',
+        'hob.3d': 'Mit Freunden und Lehrkräften lerne und spiele ich Volleyball an der Schule — so baue ich am besten Stress ab.',
+        'hob.4t': 'Jet<i>ski</i>',
+        'hob.4d': 'Jeden Sommer fahre ich Jetski auf dem Meer — den Wassersportführerschein Klasse 2 habe ich selbst gemacht.',
+        'ct.label': '06 — Kontakt', 'ct.title': 'Lass uns<br><span>reden.</span>',
+        'ct.text': 'Wenn Sie mit mir sprechen möchten, schreiben Sie mir gern eine E-Mail.', 'ct.top': 'Nach oben ↑',
+      },
     };
+    const LANGS = ['ko', 'en', 'de'];
 
     const textEls = document.querySelectorAll('[data-i18n]');
     const altEls = document.querySelectorAll('[data-i18n-alt]');
+    const hrefEls = document.querySelectorAll('[data-i18n-href]');
     textEls.forEach((el) => (el.dataset.ko = el.innerHTML));
     altEls.forEach((el) => (el.dataset.koAlt = el.alt));
+    hrefEls.forEach((el) => (el.dataset.koHref = el.getAttribute('href')));
+
+    function t(lang, key) { return lang !== 'ko' && DICT[lang] ? DICT[lang][key] : undefined; }
 
     function applyLang(lang) {
+      if (!LANGS.includes(lang)) lang = 'ko';
       document.documentElement.lang = lang;
-      textEls.forEach((el) => {
-        const en = EN[el.dataset.i18n];
-        el.innerHTML = lang === 'en' && en ? en : el.dataset.ko;
-      });
-      altEls.forEach((el) => {
-        el.alt = lang === 'en' ? EN[el.dataset.i18nAlt] : el.dataset.koAlt;
-      });
+      textEls.forEach((el) => { el.innerHTML = t(lang, el.dataset.i18n) ?? el.dataset.ko; });
+      altEls.forEach((el) => { el.alt = t(lang, el.dataset.i18nAlt) ?? el.dataset.koAlt; });
+      hrefEls.forEach((el) => { el.setAttribute('href', t(lang, el.dataset.i18nHref) ?? el.dataset.koHref); });
       document.querySelectorAll('.lang-toggle button').forEach((b) =>
         b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
       try { localStorage.setItem('lang', lang); } catch (e) {}
@@ -914,7 +1094,8 @@
 
     let saved = null;
     try { saved = localStorage.getItem('lang'); } catch (e) {}
-    applyLang(saved || (navigator.language.startsWith('ko') ? 'ko' : 'en'));
+    const browser = (navigator.language || 'ko').slice(0, 2);
+    applyLang(saved || (LANGS.includes(browser) ? browser : 'en'));
 
     /* ---------- Reveal on scroll ---------- */
     const io = new IntersectionObserver((entries) => {
