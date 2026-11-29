@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gwanhyeon An — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+  <style>
+    :root {
+      --black: #000;
+      --white: #f1f0ee;
+      --blue: #8eb2ff;
+      --grey: #b0aeac;
+      --dark-grey: #3f3d3c;
+
+      --font-display: "Bricolage Grotesque", "Pretendard Variable", sans-serif;
+      --font-sans: "Pretendard Variable", "Bricolage Grotesque", sans-serif;
+
+      --text-xl: clamp(3.5rem, -.3261rem + 19.1304vw, 14.5rem);
+      --text-lg: clamp(2.25rem, 1.4891rem + 3.8043vw, 4.4375rem);
+      --text-md: clamp(1.75rem, 1.6196rem + .6522vw, 2.125rem);
+      --body-lg: clamp(1.125rem, 1.08rem + .2174vw, 1.375rem);
+      --label: clamp(.8125rem, .7908rem + .1087vw, .875rem);
+
+      --r-2xl: 20px;
+      --r-3xl: 40px;
+      --margin: clamp(16px, 3vw, 40px);
+      --ease: cubic-bezier(.23, 1, .32, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--white);
+      color: var(--black);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+
+    .label {
+      font-size: var(--label);
+      font-weight: 500;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    /* ---------- Header ---------- */
+    .header {
+      position: fixed;
+      inset: var(--margin) var(--margin) auto;
+      z-index: 50;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+    .header > * { pointer-events: auto; }
+    .logo {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -.03em;
+      background: var(--black);
+      color: var(--white);
+      border-radius: 999px;
+      padding: .55rem 1.1rem;
+    }
+    .nav {
+      display: flex;
+      gap: .25rem;
+      background: rgba(241, 240, 238, .75);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 999px;
+      padding: .35rem;
+    }
+    .nav a {
+      padding: .5rem 1rem;
+      border-radius: 999px;
+      font-size: .9rem;
+      font-weight: 500;
+      transition: background .3s var(--ease), color .3s var(--ease);
+    }
+    .nav a:hover { background: var(--black); color: var(--white); }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      padding: 1rem 1.6rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: transform .4s var(--ease), background .3s, color .3s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-dark { background: var(--black); color: var(--white); }
+    .btn-light { background: var(--white); color: var(--black); }
+    .btn-blue { background: var(--blue); color: var(--black); }
+    .btn .arrow { transition: transform .4s var(--ease); }
+    .btn:hover .arrow { transform: translateX(4px); }
+    .link-under {
+      font-weight: 600;
+      border-bottom: 1.5px solid currentColor;
+      padding-bottom: 2px;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      min-height: 100svh;
+      padding: calc(var(--margin) + 90px) var(--margin) calc(var(--margin) + var(--r-3xl));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      color: var(--dark-grey);
+    }
+    .hero-name {
+      font-family: var(--font-display);
+      font-size: var(--text-xl);
+      font-weight: 800;
+      line-height: .82;
+      letter-spacing: -.055em;
+      text-transform: uppercase;
+    }
+    .hero-name span { display: block; }
+    .hero-name .outline { color: var(--blue); }
+    .hero-name .hero-mask { position: relative; z-index: 1; }
+    .hero-name .hero-mask.front { z-index: 3; }
+    .hero-top, .hero-bottom { position: relative; z-index: 3; }
+
+    /* 누끼 사진: 첫 줄 이름 앞, 'AN.' 뒤에 끼워 넣기 */
+    .hero-figure {
+      position: absolute;
+      z-index: 2;
+      right: clamp(1rem, 7vw, 9rem);
+      bottom: 0;
+      height: min(94svh, 62vw);
+      aspect-ratio: 1;
+      pointer-events: none;
+      will-change: transform;
+    }
+    .hero-figure img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: bottom center;
+      -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 96%);
+      mask-image: linear-gradient(to bottom, #000 62%, transparent 96%);
+      filter: drop-shadow(0 30px 60px rgba(0,0,0,.12));
+      opacity: 0;
+      transform: translateY(6%) scale(.97);
+      animation: figIn 1.4s var(--ease) .35s forwards;
+    }
+    @keyframes figIn { to { opacity: 1; transform: none; } }
+    /* 사진 뒤 하늘색 원 */
+    .hero-figure::before {
+      content: "";
+      position: absolute;
+      left: 50%; top: 52%;
+      width: 72%; aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: var(--blue);
+      opacity: .35;
+      z-index: -1;
+    }
+    .hero-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+      align-items: flex-start;
+      max-width: 40%;
+    }
+    .hero-text {
+      font-size: var(--body-lg);
+      max-width: 34ch;
+      line-height: 1.45;
+    }
+    .hero-actions { display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap; }
+
+    /* ---------- Stacking panels ---------- */
+    .panel {
+      position: relative;
+      margin-top: calc(-1 * var(--r-3xl));
+      min-height: 100svh;
+      border-radius: var(--r-3xl) var(--r-3xl) 0 0;
+      padding: clamp(5rem, 9vw, 8rem) var(--margin) clamp(3rem, 6vw, 6rem);
+      overflow: hidden;
+    }
+    .panel.auto { min-height: auto; }
+    .panel-black { background: var(--black); color: var(--white); }
+    .panel-blue { background: var(--blue); color: var(--black); }
+    .panel-white { background: var(--white); color: var(--black); }
+    .panel-white.lifted { box-shadow: 0 -20px 60px rgba(0,0,0,.08); }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+      margin-bottom: clamp(2.5rem, 6vw, 5rem);
+    }
+    .section-head .label { grid-column: span 3; padding-top: .8em; }
+    .section-head h2 {
+      grid-column: 4 / -1;
+      font-family: var(--font-display);
+      font-size: var(--text-lg);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -.035em;
+    }
+    .section-head h2 em { font-style: normal; opacity: .45; }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+    }
+    .about-copy {
+      grid-column: 4 / span 6;
+      font-size: var(--body-lg);
+      line-height: 1.6;
+      color: rgba(241, 240, 238, .78);
+    }
+    .about-copy p + p { margin-top: 1.2em; }
+    .stats {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: clamp(3rem, 7vw, 6rem);
+    }
+    .stat {
+      border: 1px solid var(--dark-grey);
+      border-radius: var(--r-2xl);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 220px;
+    }
+    .stat .num {
+      font-family: var(--font-display);
+      font-size: clamp(4rem, 9vw, 8rem);
+      font-weight: 800;
+      line-height: .9;
+      letter-spacing: -.05em;
+      color: var(--blue);
+    }
+    .stat .label { color: var(--grey); }
+
+    /* Education — numbered accordion */
+    .acc { border-top: 1.5px solid currentColor; }
+    .acc details { border-bottom: 1.5px solid currentColor; }
+    .acc summary {
+      list-style: none;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 3fr 6fr 2fr 1fr;
+      gap: 16px;
+      align-items: center;
+      padding: 1.4rem 0;
+    }
+    .acc summary::-webkit-details-marker { display: none; }
+    .acc .idx { font-family: var(--font-display); font-weight: 500; font-size: var(--body-lg); }
+    .acc .title {
+      font-family: var(--font-display);
+      font-size: var(--text-md);
+      font-weight: 700;
+      letter-spacing: -.02em;
+      line-height: 1.1;
+    }
+    .acc .year { font-weight: 500; }
+    .acc .plus {
+      justify-self: end;
+      width: 2.5rem; height: 2.5rem;
+      border-radius: 50%;
+      background: var(--black);
+      color: var(--blue);
+      display: grid; place-items: center;
+      font-size: 1.4rem;
+      transition: transform .5s var(--ease);
+    }
+    .acc details[open] .plus { transform: rotate(45deg); }
+    .acc .body {
+      display: grid;
+      grid-template-columns: 3fr 6fr 3fr;
+      gap: 16px;
+      padding: 0 0 1.8rem;
+    }
+    .acc .body p { grid-column: 2; font-size: 1.05rem; max-width: 52ch; }
+
+    /* Expertise cards */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .card {
+      background: #e4e2df;
+      border-radius: var(--r-2xl);
+      padding: 1.6rem;
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: background .4s var(--ease), color .4s var(--ease), transform .5s var(--ease);
+    }
+    .card:hover { background: var(--black); color: var(--white); transform: translateY(-4px); }
+    .card:hover .card-num { color: var(--blue); }
+    .card-num { font-family: var(--font-display); font-weight: 500; color: var(--dark-grey); transition: color .4s; }
+    .card h3 {
+      font-family: var(--font-display);
+      font-size: var(--text-md);
+      font-weight: 700;
+      letter-spacing: -.02em;
+      line-height: 1.1;
+      margin-bottom: .6rem;
+    }
+    .card p { opacity: .7; }
+
+    /* Awards */
+    .awards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .award {
+      border-radius: var(--r-3xl);
+      padding: clamp(1.6rem, 3vw, 2.6rem);
+      min-height: 340px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--dark-grey);
+    }
+    .award:first-child { background: var(--blue); color: var(--black); }
+    .award .year {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 800;
+      letter-spacing: -.05em;
+      line-height: .9;
+    }
+    .award h3 {
+      font-family: var(--font-display);
+      font-size: var(--text-md);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -.02em;
+      margin-bottom: .5rem;
+    }
+    .award p { opacity: .75; }
+
+    /* Languages + hobbies */
+    .split {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: clamp(2rem, 5vw, 5rem);
+    }
+    .split h3 {
+      font-family: var(--font-display);
+      font-size: var(--text-md);
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      letter-spacing: -.02em;
+    }
+    .lang { padding: 1.1rem 0; border-top: 1.5px solid var(--black); }
+    .lang:last-child { border-bottom: 1.5px solid var(--black); }
+    .lang-row { display: flex; justify-content: space-between; font-weight: 600; font-size: 1.15rem; margin-bottom: .7rem; }
+    .bar { height: 8px; border-radius: 99px; background: rgba(0,0,0,.08); overflow: hidden; }
+    .bar i {
+      display: block; height: 100%; width: 0;
+      background: var(--black);
+      border-radius: inherit;
+      transition: width 1.4s var(--ease);
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: .6rem; }
+    .chip {
+      padding: .9rem 1.4rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--black);
+      font-weight: 600;
+      font-size: 1.05rem;
+      transition: background .3s, color .3s;
+    }
+    .chip:hover { background: var(--black); color: var(--white); }
+    .chip.filled { background: var(--blue); border-color: var(--blue); }
+
+    /* Contact */
+    .contact {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+    }
+    .contact h2 {
+      font-family: var(--font-display);
+      font-size: clamp(3.5rem, 12vw, 11rem);
+      font-weight: 800;
+      line-height: .85;
+      letter-spacing: -.055em;
+      text-transform: uppercase;
+    }
+    .contact h2 span { color: var(--blue); }
+    .contact p { color: var(--grey); font-size: var(--body-lg); max-width: 36ch; }
+    .contact-actions { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+
+    .footer {
+      position: relative;
+      z-index: 2;
+      background: var(--black);
+      color: var(--grey);
+      border-top: 1px solid var(--dark-grey);
+      padding: 1.5rem var(--margin);
+      display: flex;
+      justify-content: space-between;
+      font-size: .875rem;
+    }
+
+    /* Reveal */
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
+    .reveal.in { opacity: 1; transform: none; }
+    .hero-name span { transform: translateY(105%); animation: rise 1.2s var(--ease) forwards; }
+    .hero-name span:nth-child(2) { animation-delay: .12s; }
+    .hero-mask { overflow: hidden; }
+    @keyframes rise { to { transform: none; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+      .hero-name span { transform: none; }
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 900px) {
+      .nav { display: none; }
+      .hero { gap: 1.5rem; }
+      .hero-figure {
+        position: relative;
+        right: auto;
+        align-self: center;
+        height: auto;
+        width: min(100%, 520px);
+        margin: -14vw 0 -8vw;
+      }
+      .hero-bottom { max-width: none; }
+      .section-head { display: block; }
+      .section-head .label { display: block; margin-bottom: 1rem; }
+      .about-copy { grid-column: 1 / -1; }
+      .stats, .cards, .awards, .split { grid-template-columns: 1fr; }
+      .stat { min-height: 160px; }
+      .acc summary { grid-template-columns: auto 1fr auto; }
+      .acc .year { grid-column: 2; grid-row: 2; opacity: .7; }
+      .acc .plus { grid-row: 1 / span 2; grid-column: 3; }
+      .acc .body { display: block; }
+      .panel { min-height: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <a href="#top" class="logo">GA.</a>
+    <nav class="nav">
+      <a href="#about">About</a>
+      <a href="#bildung">Bildung</a>
+      <a href="#expertise">Expertise</a>
+      <a href="#awards">Awards</a>
+      <a href="#more">Sprachen</a>
+    </nav>
+    <a href="#contact" class="btn btn-dark" style="padding:.65rem 1.2rem">Kontakt</a>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-top label">
+        <span>Schüler · Seoul, Südkorea</span>
+        <span>Portfolio — 2026</span>
+      </div>
+
+      <h1 class="hero-name">
+        <div class="hero-mask"><span>Gwanhyeon</span></div>
+        <div class="hero-mask front"><span class="outline">An.</span></div>
+      </h1>
+
+      <div class="hero-figure" aria-hidden="false">
+        <img src="assets/profile-cutout.png" alt="안관현 프로필 사진">
+      </div>
+
+      <div class="hero-bottom">
+        <p class="hero-text">
+          서울, 마닐라, 아우크스부르크에서 자라며 세 개의 언어로 배워 온 학생입니다.
+          지금은 독일학교 서울(DSSI)에서 공부하고 있어요.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-dark">연락하기 <span class="arrow">→</span></a>
+          <a href="#about" class="link-under">더 알아보기</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="panel panel-black" id="about">
+      <div class="section-head reveal">
+        <span class="label">01 — Über mich</span>
+        <h2>여러 나라, 여러 학교.<br><em>빠르게 적응하는 법을 배웠어요.</em></h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-copy reveal">
+          <p>싱가포르 국제학교(마닐라)에서 초등 시절을 보내고, 한국의 풍무초·풍무중을 거쳐 독일 아우크스부르크의 발도르프 학교에서 공부했어요.</p>
+          <p>새로운 환경에 금방 녹아드는 것, 다른 문화의 친구들과 팀으로 일하는 것이 저의 강점이에요. 2027년 DSSI에서 Realschulabschluss를 마칠 예정입니다.</p>
+        </div>
+        <div class="stats">
+          <div class="stat reveal"><span class="num">4</span><span class="label">나라에서 학교 생활</span></div>
+          <div class="stat reveal"><span class="num">3</span><span class="label">언어 — KO · EN · DE</span></div>
+          <div class="stat reveal"><span class="num">2</span><span class="label">2025년 수상</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section class="panel panel-blue" id="bildung">
+      <div class="section-head reveal">
+        <span class="label">02 — Bildung</span>
+        <h2>배움의 기록</h2>
+      </div>
+      <div class="acc reveal">
+        <details open>
+          <summary><span class="idx">01</span><span class="title">DSSI — 예정 Realschulabschluss</span><span class="year">2027</span><span class="plus">+</span></summary>
+          <div class="body"><p>Deutsche Schule Seoul International에서 독일 실업학교 졸업 자격(Realschulabschluss) 취득을 목표로 공부하고 있어요.</p></div>
+        </details>
+        <details>
+          <summary><span class="idx">02</span><span class="title">Deutsche Schule Seoul International</span><span class="year">2025 — 현재</span><span class="plus">+</span></summary>
+          <div class="body"><p>독일어로 수업하는 서울의 국제학교. 독일식 교육과정에서 공부하고 있어요.</p></div>
+        </details>
+        <details>
+          <summary><span class="idx">03</span><span class="title">Pungmu Middle School</span><span class="year">2024</span><span class="plus">+</span></summary>
+          <div class="body"><p>풍무중학교. 한국 중학교 과정을 경험했어요.</p></div>
+        </details>
+        <details>
+          <summary><span class="idx">04</span><span class="title">Waldorfschule, Augsburg</span><span class="year">2023</span><span class="plus">+</span></summary>
+          <div class="body"><p>독일 아우크스부르크의 발도르프 학교. 독일에서 직접 생활하며 언어와 문화를 익혔어요.</p></div>
+        </details>
+        <details>
+          <summary><span class="idx">05</span><span class="title">Pungmu Elementary School</span><span class="year">2021 — 2022</span><span class="plus">+</span></summary>
+          <div class="body"><p>풍무초등학교.</p></div>
+        </details>
+        <details>
+          <summary><span class="idx">06</span><span class="title">Singapore School, Manila</span><span class="year">2018 — 2020</span><span class="plus">+</span></summary>
+          <div class="body"><p>필리핀 마닐라의 싱가포르 학교. 영어로 공부하며 국제적인 환경을 처음 경험했어요.</p></div>
+        </details>
+        <details>
+          <summary><span class="idx">07</span><span class="title">SIE</span><span class="year">2017</span><span class="plus">+</span></summary>
+          <div class="body"><p>첫 학교 생활의 시작.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Expertise -->
+    <section class="panel panel-white lifted" id="expertise">
+      <div class="section-head reveal">
+        <span class="label">03 — Expertise</span>
+        <h2>제가 잘하는 것들</h2>
+      </div>
+      <div class="cards">
+        <div class="card reveal"><span class="card-num">01</span><div><h3>Teamfähigkeit</h3><p>팀 안에서 역할을 나누고 함께 결과를 만들어요.</p></div></div>
+        <div class="card reveal"><span class="card-num">02</span><div><h3>Kommunikation</h3><p>세 언어로 분명하고 편하게 소통해요.</p></div></div>
+        <div class="card reveal"><span class="card-num">03</span><div><h3>Anpassung</h3><p>새로운 환경과 상황에 빠르게 적응해요.</p></div></div>
+        <div class="card reveal"><span class="card-num">04</span><div><h3>Internationale Erfahrung</h3><p>한국, 필리핀, 독일에서 학교를 다녔어요.</p></div></div>
+        <div class="card reveal"><span class="card-num">05</span><div><h3>Wassersport­führerschein</h3><p>수상 레저 면허를 가지고 있어요.</p></div></div>
+        <div class="card reveal"><span class="card-num">06</span><div><h3>Jetski &amp; Boote</h3><p>제트스키와 보트를 직접 다뤄 본 경험이 있어요.</p></div></div>
+      </div>
+    </section>
+
+    <!-- Awards -->
+    <section class="panel panel-black" id="awards">
+      <div class="section-head reveal">
+        <span class="label">04 — Auszeichnungen</span>
+        <h2>수상 <em>/ 2025</em></h2>
+      </div>
+      <div class="awards">
+        <div class="award reveal">
+          <span class="year">2025</span>
+          <div><h3>Friedensschmetterlingspreis</h3><p>청소년 글쓰기·그림 대회 — 평화나비상</p></div>
+        </div>
+        <div class="award reveal">
+          <span class="year">43.</span>
+          <div><h3>Hyupsung-Lesewettbewerb</h3><p>제43회 협성 독서왕 대회 수상</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Languages & Hobbies -->
+    <section class="panel panel-white lifted auto" id="more">
+      <div class="section-head reveal">
+        <span class="label">05 — Sprachen &amp; Hobbys</span>
+        <h2>말하는 언어,<br><em>좋아하는 것들.</em></h2>
+      </div>
+      <div class="split">
+        <div class="reveal">
+          <h3>Sprachen</h3>
+          <div class="lang"><div class="lang-row"><span>한국어</span><span>Muttersprache</span></div><div class="bar"><i data-w="100"></i></div></div>
+          <div class="lang"><div class="lang-row"><span>English</span><span>B2</span></div><div class="bar"><i data-w="72"></i></div></div>
+          <div class="lang"><div class="lang-row"><span>Deutsch</span><span>B2</span></div><div class="bar"><i data-w="72"></i></div></div>
+        </div>
+        <div class="reveal">
+          <h3>Hobbys &amp; Interessen</h3>
+          <div class="chips">
+            <span class="chip filled">🎬 영화 보기</span>
+            <span class="chip">👋 친구 만나기</span>
+            <span class="chip filled">🏐 배구</span>
+            <span class="chip">🌊 제트스키</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="panel panel-black contact" id="contact">
+      <span class="label" style="color:var(--grey)">06 — Kontakt</span>
+      <h2>Lass uns<br><span>reden.</span></h2>
+      <p>함께 이야기하고 싶다면 이메일로 연락 주세요.</p>
+      <div class="contact-actions">
+        <a href="mailto:gwanhyeon5853@gmail.com" class="btn btn-blue">gwanhyeon5853@gmail.com <span class="arrow">→</span></a>
+        <a href="#top" class="btn btn-light">맨 위로 ↑</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© 2026 Gwanhyeon An</span>
+    <span>Seoul · DSSI</span>
+  </footer>
+
+  <script>
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        e.target.querySelectorAll('.bar i').forEach((b) => (b.style.width = b.dataset.w + '%'));
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach((el, i) => {
+      el.style.transitionDelay = (i % 3) * 80 + 'ms';
+      io.observe(el);
+    });
+
+    const fig = document.querySelector('.hero-figure');
+    if (fig && !matchMedia('(prefers-reduced-motion: reduce)').matches && innerWidth > 900) {
+      addEventListener('scroll', () => {
+        fig.style.transform = `translateY(${Math.min(scrollY, innerHeight) * 0.12}px)`;
+      }, { passive: true });
+    }
+  </script>
+</body>
+</html>
