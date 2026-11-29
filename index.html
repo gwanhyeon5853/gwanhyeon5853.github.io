@@ -366,6 +366,8 @@
     .slot.filled:hover { transform: translateY(-4px); }
     .slot.filled .slot-num { color: var(--blue); }
     .slot.filled.alt { background: var(--blue); color: var(--black); }
+    .slot.filled.grey { background: var(--dark-grey); color: var(--white); }
+    .slot.filled.grey .slot-num { color: var(--blue); }
     .slot.filled.alt .slot-num { color: var(--black); }
     .slot.empty {
       border: 1.5px dashed rgba(0,0,0,.22);
@@ -787,24 +789,27 @@
           </div>
         </article>
         <article class="slot filled alt reveal">
-          <div class="slot-top"><span class="slot-num">02</span><span class="tag" data-i18n="ach.2tag">수상 · 2025</span></div>
+          <div class="slot-top"><span class="slot-num">02</span><span class="tag" data-i18n="ach.2tag">백일장 · 2025.08</span></div>
           <div>
             <h3 data-i18n="ach.2t">평화나비상 — 청소년 백일장 중등부 입상</h3>
-            <p data-i18n="ach.2d">(사)김포평화나비 주최 · 2025.08.14 · <a href="#awards" class="link-under">자세히 ↓</a></p>
+            <p data-i18n="ach.2d">(사)김포평화나비 주최 · 2025.08.14 · <a href="#award-1" class="link-under">자세히 ↓</a></p>
+          </div>
+        </article>
+        <article class="slot filled grey reveal">
+          <div class="slot-top"><span class="slot-num">03</span><span class="tag" data-i18n="ach.3tag">독후감 · 2025.10</span></div>
+          <div>
+            <h3 data-i18n="ach.3t">협성독서왕 입선 — 독후감공모 중등부</h3>
+            <p data-i18n="ach.3d">(재)협성문화재단 주최 · 2025.10.24 · <a href="#award-2" class="link-under">자세히 ↓</a></p>
           </div>
         </article>
 
         <!--
           새 기록을 추가하려면 아래 빈 칸 하나를 이렇게 바꾸세요:
           <article class="slot filled reveal">
-            <div class="slot-top"><span class="slot-num">03</span><span class="tag">수상 · 2026</span></div>
+            <div class="slot-top"><span class="slot-num">04</span><span class="tag">수상 · 2026</span></div>
             <div><h3>상 이름</h3><p>한 줄 설명</p></div>
           </article>
         -->
-        <article class="slot empty reveal">
-          <div class="slot-top"><span class="slot-num">03</span><span class="plus-ring">+</span></div>
-          <div><h3 data-i18n="ach.emptyT">다음 기록</h3><p data-i18n="ach.emptyD">곧 채워질 자리</p></div>
-        </article>
         <article class="slot empty reveal">
           <div class="slot-top"><span class="slot-num">04</span><span class="plus-ring">+</span></div>
           <div><h3 data-i18n="ach.emptyT">다음 기록</h3><p data-i18n="ach.emptyD">곧 채워질 자리</p></div>
@@ -824,16 +829,16 @@
     <section class="panel panel-black auto" id="awards">
       <div class="section-head reveal">
         <span class="label" data-i18n="aw.label">04 — 수상</span>
-        <h2 data-i18n="aw.title">수상 <em>/ 2025</em></h2>
+        <h2 data-i18n="aw.title">2025년, <em>두 대회에서 받은 상</em></h2>
       </div>
       <div class="awards">
-        <article class="award-feature reveal">
+        <article class="award-feature reveal" id="award-1">
           <a class="cert" href="assets/certificate-peace-butterfly.jpg" target="_blank" rel="noopener">
             <img src="assets/certificate-peace-butterfly.jpg" alt="평화나비상 상장 — 안관현, 풍무중학교 2학년" data-i18n-alt="aw.certAlt" loading="lazy">
             <span class="zoom" data-i18n="aw.zoom">상장 크게 보기 ↗</span>
           </a>
           <div class="feature-body">
-            <span class="label kicker" data-i18n="aw.fKicker">대표 수상 · 2025.08.14</span>
+            <span class="label kicker" data-i18n="aw.fKicker">수상 01 — 백일장 · 2025.08.14</span>
             <h3 data-i18n="aw.fTitle">평화나비상</h3>
             <p class="feature-desc" data-i18n="aw.fDesc">「제13주년 세계 일본군 위안부 기림일 및 김포 평화의 소녀상 건립 9주년 기념 청소년 백일장 및 그리기 대회」 중등부 백일장(글쓰기) 부문에서 우수한 성적으로 입상했어요.</p>
             <dl class="meta">
@@ -848,13 +853,13 @@
             </div>
           </div>
         </article>
-        <article class="award-feature dark reveal">
+        <article class="award-feature dark reveal" id="award-2">
           <a class="cert" href="assets/certificate-hyupsung.jpg" target="_blank" rel="noopener">
             <img src="assets/certificate-hyupsung.jpg" alt="협성독서왕 독후감공모 입선 상장 — 안관현, 서울독일학교" data-i18n-alt="aw.cert2Alt" loading="lazy">
             <span class="zoom" data-i18n="aw.zoom">상장 크게 보기 ↗</span>
           </a>
           <div class="feature-body">
-            <span class="label kicker" data-i18n="aw.2kicker">수상 · 2025.10.24</span>
+            <span class="label kicker" data-i18n="aw.2kicker">수상 02 — 독후감 · 2025.10.24</span>
             <h3 data-i18n="aw.2t">협성독서왕 입선</h3>
             <p class="feature-desc" data-i18n="aw.2d">재단법인 협성문화재단이 주최한 「제14회 협성독서왕 독후감공모」 중등부에서 입선해 상장과 부상을 받았어요.</p>
             <dl class="meta">
@@ -992,14 +997,17 @@
         'ach.1tag': 'License',
         'ach.1t': 'Watercraft License, Level 2 — Passed',
         'ach.1d': 'Licensed to operate jet skis and motorboats.',
-        'ach.2tag': 'Award · 2025',
+        'ach.2tag': 'Writing · Aug 2025',
+        'ach.3tag': 'Book review · Oct 2025',
+        'ach.3t': 'Hyupsung Reading King — Selected Entry, Book Review Contest',
+        'ach.3d': 'Organized by Hyupsung Cultural Foundation · Oct 24, 2025 · <a href="#award-2" class="link-under">Details ↓</a>',
         'ach.2t': 'Peace Butterfly Award — Youth Writing Contest, Middle School',
-        'ach.2d': 'Organized by Gimpo Peace Butterfly · Aug 14, 2025 · <a href="#awards" class="link-under">Details ↓</a>',
+        'ach.2d': 'Organized by Gimpo Peace Butterfly · Aug 14, 2025 · <a href="#award-1" class="link-under">Details ↓</a>',
         'ach.emptyT': 'Next achievement', 'ach.emptyD': 'Coming soon',
-        'aw.label': '04 — Awards', 'aw.title': 'Awards <em>/ 2025</em>',
+        'aw.label': '04 — Awards', 'aw.title': '2025: <em>two awards, two contests</em>',
         'aw.certAlt': 'Peace Butterfly Award certificate — Gwanhyeon An, Pungmu Middle School, Grade 8',
         'aw.zoom': 'View certificate ↗',
-        'aw.fKicker': 'Featured award · Aug 14, 2025',
+        'aw.fKicker': 'Award 01 — Writing · Aug 14, 2025',
         'aw.fTitle': 'Peace Butterfly Award',
         'aw.fDesc': 'Awarded for an outstanding entry in the middle-school writing division of the Youth Writing &amp; Drawing Contest marking the 13th International Memorial Day for “Comfort Women” and the 9th anniversary of the Gimpo Statue of Peace.',
         'aw.m1k': 'Category', 'aw.m1v': 'Writing, middle school',
@@ -1010,7 +1018,7 @@
         'aw.link2': 'Background: the Statue of Peace ↗',
         'aw.link2href': 'https://en.wikipedia.org/wiki/Statue_of_Peace',
         'aw.cert2Alt': 'Hyupsung Book Review Contest certificate (selected entry) — Gwanhyeon An, DSSI',
-        'aw.2kicker': 'Award · Oct 24, 2025',
+        'aw.2kicker': 'Award 02 — Book review · Oct 24, 2025',
         'aw.2t': 'Hyupsung Reading King — Selected Entry',
         'aw.2d': 'Selected entry in the middle-school division of the 14th Hyupsung Reading King Book Review Contest, organized by the Hyupsung Cultural Foundation — awarded with a certificate and a prize.',
         'aw.2m1v': 'Book review, middle school', 'aw.2m2v': 'German School Seoul (DSSI)', 'aw.2m3v': 'October 24, 2025',
@@ -1059,14 +1067,17 @@
         'ach.1tag': 'Führerschein',
         'ach.1t': 'Wassersportführerschein Klasse 2 — bestanden',
         'ach.1d': 'Berechtigt zum Fahren von Jetskis und Motorbooten.',
-        'ach.2tag': 'Preis · 2025',
+        'ach.2tag': 'Schreiben · 08/2025',
+        'ach.3tag': 'Buchrezension · 10/2025',
+        'ach.3t': 'Hyupsung-Lesekönig — Auswahlpreis, Buchrezensionswettbewerb',
+        'ach.3d': 'Veranstalter: Hyupsung Cultural Foundation · 24.10.2025 · <a href="#award-2" class="link-under">Details ↓</a>',
         'ach.2t': 'Friedensschmetterlingspreis — Jugend-Schreibwettbewerb, Mittelstufe',
-        'ach.2d': 'Veranstalter: Gimpo Peace Butterfly · 14.08.2025 · <a href="#awards" class="link-under">Details ↓</a>',
+        'ach.2d': 'Veranstalter: Gimpo Peace Butterfly · 14.08.2025 · <a href="#award-1" class="link-under">Details ↓</a>',
         'ach.emptyT': 'Nächster Erfolg', 'ach.emptyD': 'Demnächst',
-        'aw.label': '04 — Preise', 'aw.title': 'Preise <em>/ 2025</em>',
+        'aw.label': '04 — Preise', 'aw.title': '2025: <em>zwei Preise, zwei Wettbewerbe</em>',
         'aw.certAlt': 'Urkunde des Friedensschmetterlingspreises — Gwanhyeon An, Pungmu Middle School, 8. Klasse',
         'aw.zoom': 'Urkunde ansehen ↗',
-        'aw.fKicker': 'Hauptpreis · 14.08.2025',
+        'aw.fKicker': 'Preis 01 — Schreiben · 14.08.2025',
         'aw.fTitle': 'Friedens&shy;schmetterlings&shy;preis',
         'aw.fDesc': 'Ausgezeichnet für einen herausragenden Beitrag in der Schreibkategorie der Mittelstufe beim Jugend-Schreib- und Zeichenwettbewerb zum 13. Internationalen Gedenktag für die „Trostfrauen“ und zum 9. Jahrestag der Friedensstatue in Gimpo.',
         'aw.m1k': 'Kategorie', 'aw.m1v': 'Schreiben, Mittelstufe',
@@ -1077,7 +1088,7 @@
         'aw.link2': 'Hintergrund: die Friedensstatue ↗',
         'aw.link2href': 'https://en.wikipedia.org/wiki/Statue_of_Peace',
         'aw.cert2Alt': 'Urkunde des Hyupsung-Buchrezensionswettbewerbs (Auswahlpreis) — Gwanhyeon An, DSSI',
-        'aw.2kicker': 'Preis · 24.10.2025',
+        'aw.2kicker': 'Preis 02 — Buchrezension · 24.10.2025',
         'aw.2t': 'Hyupsung-Lesekönig — Auswahlpreis',
         'aw.2d': 'Auswahlpreis in der Mittelstufe beim 14. Hyupsung-Lesekönig-Buchrezensionswettbewerb der Hyupsung Cultural Foundation — ausgezeichnet mit Urkunde und Sachpreis.',
         'aw.2m1v': 'Buchrezension, Mittelstufe', 'aw.2m2v': 'Deutsche Schule Seoul International', 'aw.2m3v': '24. Oktober 2025',
