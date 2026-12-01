@@ -7,7 +7,7 @@
   <meta name="description" content="Gwanhyeon An — student at Deutsche Schule Seoul International. Portfolio.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
   <style>
     :root {
@@ -330,6 +330,115 @@
     .acc details[open] .plus { transform: rotate(45deg); }
     .acc .body { display: grid; grid-template-columns: 3fr 6fr 3fr; gap: 16px; padding: 0 0 1.8rem; }
     .acc .body p { grid-column: 2; font-size: 1.05rem; max-width: 52ch; }
+
+
+    /* ---------- Projects (inside achievements) ---------- */
+    .sub-head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 1.25rem; }
+    .sub-head h3 { font-family: var(--font-display); font-size: var(--text-md); font-weight: 700; letter-spacing: -.02em; }
+    .sub-head h3 .count { font-size: .5em; font-weight: 500; opacity: .45; margin-left: .4rem; vertical-align: super; }
+    .sub-head p { color: var(--dark-grey); }
+    .sub-head.second { margin-top: clamp(3.5rem, 7vw, 6rem); }
+    .projects { display: grid; gap: 16px; }
+    .proj {
+      --p-bg: #111; --p-acc: #fff; --p-fg: #fff;
+      --p-line: rgba(255,255,255,.12); --p-pill: rgba(255,255,255,.1); --p-mute: rgba(255,255,255,.6);
+      display: grid;
+      grid-template-columns: minmax(280px, 5fr) 7fr;
+      border-radius: var(--r-3xl);
+      overflow: hidden;
+      background: var(--p-bg);
+      color: var(--p-fg);
+      transition: transform .6s var(--ease), box-shadow .6s var(--ease);
+    }
+    .proj:hover { transform: translateY(-4px); box-shadow: 0 30px 60px rgba(0,0,0,.16); }
+    .proj--daegu { --p-bg: #02201d; --p-acc: #19b5a5; --p-fg: #eaf6f4; }
+    .proj--catchs { --p-bg: #04122b; --p-acc: #3182f6; --p-fg: #eaf1ff; }
+    .proj--dssi {
+      --p-bg: #ffffff; --p-acc: #8b5cf6; --p-fg: #1f2633;
+      --p-line: rgba(0,0,0,.08); --p-pill: rgba(0,0,0,.05); --p-mute: rgba(31,38,51,.55);
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,.06);
+    }
+    .proj-cover {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      min-height: 440px;
+      padding: clamp(1.5rem, 3vw, 2.4rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 2rem;
+      background: linear-gradient(160deg, var(--p-bg) 25%, var(--p-acc) 140%);
+      background:
+        radial-gradient(120% 80% at 0% 0%, color-mix(in srgb, var(--p-acc) 50%, transparent), transparent 60%),
+        linear-gradient(160deg, var(--p-bg) 25%, var(--p-acc) 140%);
+    }
+    .proj-cover::before {
+      content: "";
+      position: absolute; inset: 0; z-index: -1;
+      background: repeating-linear-gradient(90deg, rgba(255,255,255,.07) 0 1px, transparent 1px 72px);
+      -webkit-mask-image: linear-gradient(to bottom, #000, transparent 90%);
+      mask-image: linear-gradient(to bottom, #000, transparent 90%);
+    }
+    .proj-cover::after {
+      content: "";
+      position: absolute; inset: 0; z-index: -1;
+      opacity: .12;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    .proj--dssi .proj-cover {
+      background: radial-gradient(120% 90% at 100% 0%, #efe7ff, transparent 60%), linear-gradient(160deg, #ffffff 30%, #f4f0ff);
+      border-right: 1px solid var(--p-line);
+    }
+    .proj--dssi .proj-cover::before { background: repeating-linear-gradient(90deg, rgba(0,0,0,.035) 0 1px, transparent 1px 72px); }
+    .proj-status {
+      align-self: flex-start;
+      display: inline-flex; align-items: center; gap: .5rem;
+      font-size: .78rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+      padding: .4rem .8rem; border-radius: 999px;
+      background: var(--p-pill);
+    }
+    .proj-status .dot { width: .5rem; height: .5rem; border-radius: 50%; background: #3ee08f; animation: livePulse 2s infinite; }
+    .proj-status.done .dot { animation: none; background: var(--p-acc); }
+    @keyframes livePulse {
+      0% { box-shadow: 0 0 0 0 rgba(62,224,143,.55); }
+      70% { box-shadow: 0 0 0 10px rgba(62,224,143,0); }
+      100% { box-shadow: 0 0 0 0 rgba(62,224,143,0); }
+    }
+    .proj-mark { display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap; }
+    .proj-mark img { height: 48px; width: auto; }
+    .proj-mark img.org { height: 62px; }
+    .credits .school { display: inline-flex; align-items: center; gap: .8rem; }
+    .credits .school small { font-size: .9rem; line-height: 1.3; }
+    .credits .school small span { display: block; font-size: .75rem; color: var(--p-mute); }
+    .proj-mark img.icon { height: 104px; border-radius: 26px; box-shadow: 0 20px 40px rgba(0,0,0,.35); }
+    .proj-mark img.dssi-a { height: 88px; }
+    .proj-mark img.dssi-b { height: 66px; }
+    .proj-mark .sep { width: 1px; height: 60px; background: var(--p-line); }
+    .proj-title { font-family: var(--font-display); font-size: clamp(2rem, 3.4vw, 3.1rem); font-weight: 800; letter-spacing: -.04em; line-height: 1.02; margin-bottom: .6rem; }
+    .proj--dssi .proj-title { color: #3f4a5e; }
+    .proj-sub { color: var(--p-mute); font-size: .98rem; }
+    .proj-body { padding: clamp(1.5rem, 3vw, 2.6rem); display: flex; flex-direction: column; gap: 1.5rem; }
+    .proj-desc { font-size: var(--body-lg); line-height: 1.55; }
+    .proj-rows { border-bottom: 1px solid var(--p-line); }
+    .proj-rows > div { display: grid; grid-template-columns: 140px 1fr; gap: 16px; align-items: center; padding: 1rem 0; border-top: 1px solid var(--p-line); }
+    .proj-rows > div > dt { display: flex; align-items: center; gap: .55rem; font-weight: 600; font-size: .92rem; }
+    .proj-rows > div > dt::before { content: ""; flex: none; width: .55rem; height: .55rem; border-radius: 50%; background: var(--p-fg); opacity: .85; }
+    .credits { display: grid; grid-template-columns: max-content 1fr; gap: .8rem 20px; align-items: center; }
+    .credits > div { display: contents; }
+    .credits dt { font-size: .78rem; color: var(--p-mute); }
+    .credits dd { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+    .credits a { display: inline-flex; opacity: .92; transition: opacity .3s, transform .3s var(--ease); }
+    .credits a:hover { opacity: 1; transform: translateY(-1px); }
+    .credits img { height: 22px; width: auto; }
+    .credits img.lg { height: 26px; }
+    .credits img.xl { height: 34px; }
+    .pills { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .pills span { padding: .35rem .85rem; border-radius: 999px; background: var(--p-pill); font-weight: 600; font-size: .88rem; }
+    .proj-link { display: inline-flex; align-items: center; gap: .9rem; font-family: "Geist Mono", ui-monospace, Menlo, monospace; font-size: .88rem; letter-spacing: .04em; text-transform: uppercase; }
+    .proj-link .round { width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--p-pill); display: grid; place-items: center; font-family: var(--font-sans); font-size: 1.05rem; transition: background .3s, color .3s, transform .4s var(--ease); }
+    .proj-link:hover .round { background: var(--p-acc); color: #fff; transform: translate(2px, -2px); }
 
     /* Achievements board */
     .board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
@@ -691,6 +800,12 @@
       .about-copy { grid-column: 1 / -1; }
       .stats, .awards, .board { grid-template-columns: 1fr; }
       .award-feature, .award-feature.dark { grid-template-columns: 1fr; }
+      .proj { grid-template-columns: 1fr; }
+      .proj-cover { min-height: 280px; }
+      .proj--dssi .proj-cover { border-right: 0; border-bottom: 1px solid var(--p-line); }
+      .proj-rows > div { grid-template-columns: 1fr; gap: .6rem; }
+      .sub-head { display: block; }
+      .sub-head p { margin-top: .3rem; }
       .award-feature.dark .cert { order: 0; }
       .cert { max-width: 360px; margin: 0 auto; }
       .meta { grid-template-columns: 1fr; }
@@ -830,7 +945,112 @@
     <section class="panel panel-white" id="achievements">
       <div class="section-head reveal">
         <span class="label" data-i18n="ach.label">03 — 성과</span>
-        <h2 data-i18n="ach.title">쌓아 가는 기록.<br><em>빈칸은 앞으로 채울 자리예요.</em></h2>
+        <h2 data-i18n="ach.title">쌓아 가는 기록.<br><em>만든 것, 받은 것, 그리고 앞으로 채울 자리.</em></h2>
+      </div>
+
+      <!-- Projects -->
+      <div class="sub-head reveal">
+        <h3><span data-i18n="proj.head">프로젝트</span><span class="count">03</span></h3>
+        <p data-i18n="proj.headSub">직접 만들고, 팀으로 겨루는 중.</p>
+      </div>
+      <div class="projects">
+
+        <article class="proj proj--daegu reveal" id="proj-daegu">
+          <div class="proj-cover">
+            <span class="proj-status"><span class="dot"></span><span data-i18n="proj.live">진행중</span></span>
+            <div>
+              <div class="proj-mark"><img class="org" src="assets/logos/org-daegu.png" alt="대구광역시 Daegu Metropolitan City"></div>
+            </div>
+            <div>
+              <h4 class="proj-title" data-i18n="p1.title">대구 로컬 AI그라운드</h4>
+              <p class="proj-sub" data-i18n="p1.sub">지역문제 해결형 AI 활용 경진대회</p>
+            </div>
+          </div>
+          <div class="proj-body">
+            <p class="proj-desc" data-i18n="p1.desc">2026 창업도시 프로젝트 「대구 로컬 AI그라운드」에 팀으로 참가하고 있어요. AI로 도시재생·교통·안전·환경·복지 같은 지역 문제를 해결하는 아이디어와 서비스를 기획·개발해 겨루는 대회예요. 예선(2026.12)과 멘토링을 거쳐 2027년 1월에 본선이 열려요.</p>
+            <dl class="proj-rows">
+              <div><dt data-i18n="proj.kPeriod">기간</dt><dd data-i18n="p1.period">2026.11 — 현재 · 진행중</dd></div>
+              <div><dt data-i18n="proj.kRole">내 역할</dt><dd data-i18n="p1.role">팀원 · 팀으로 참가 중</dd></div>
+              <div><dt data-i18n="proj.kWith">함께한 곳</dt><dd>
+                <dl class="credits">
+                  <div><dt data-i18n="proj.cHost">주최</dt><dd>
+                    <a href="https://www.daegu.go.kr/" target="_blank" rel="noopener"><img class="lg" src="assets/logos/org-daegu.png" alt="대구광역시"></a>
+                    <a href="https://ccei.creativekorea.or.kr/daegu/" target="_blank" rel="noopener"><img src="assets/logos/org-daegu-cei.png" alt="대구창조경제혁신센터"></a>
+                  </dd></div>
+                  <div><dt data-i18n="proj.cOrg">주관</dt><dd>
+                    <a href="https://dpi.re.kr/" target="_blank" rel="noopener"><img class="lg" src="assets/logos/org-dpi.png" alt="대구정책연구원"></a>
+                    <a href="https://www.dgucenter.or.kr/" target="_blank" rel="noopener"><img class="xl" src="assets/logos/org-dgucenter.png" alt="대구광역시 창의도시재생지원센터"></a>
+                  </dd></div>
+                </dl>
+              </dd></div>
+              <div><dt data-i18n="proj.kField">분야</dt><dd class="pills"><span data-i18n="proj.tComp">대회</span><span>AI</span><span>TEAM</span></dd></div>
+              <div><dt data-i18n="proj.kLink">링크</dt><dd><a class="proj-link" href="https://www.dgucenter.or.kr/bbs/board.php?bo_table=notice&amp;wr_id=744" target="_blank" rel="noopener">www.dgucenter.or.kr <span class="round">↗</span></a></dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="proj proj--catchs reveal" id="proj-catchs">
+          <div class="proj-cover">
+            <span class="proj-status"><span class="dot"></span><span data-i18n="proj.live">진행중</span></span>
+            <div class="proj-mark"><img class="icon" src="assets/logos/catchs.png" alt="Catchs 앱 아이콘"></div>
+            <div>
+              <h4 class="proj-title">Catchs</h4>
+              <p class="proj-sub" data-i18n="p2.sub">토스 미니앱 · 분실물 찾기</p>
+            </div>
+          </div>
+          <div class="proj-body">
+            <p class="proj-desc" data-i18n="p2.desc">경찰청 LOST112 공공데이터와 AI 매칭 기술로, 대중교통과 공공장소에서 잃어버린 물건을 실시간으로 찾아 주는 토스 미니앱 서비스예요.</p>
+            <dl class="proj-rows">
+              <div><dt data-i18n="proj.kPeriod">기간</dt><dd data-i18n="p2.period">2026.11 — 현재 · 진행중</dd></div>
+              <div><dt data-i18n="proj.kRole">내 역할</dt><dd data-i18n="p2.role">팀원 · 함께 개발</dd></div>
+              <div><dt data-i18n="proj.kWith">함께한 곳</dt><dd>
+                <dl class="credits">
+                  <div><dt data-i18n="proj.cPlatform">플랫폼</dt><dd>
+                    <a href="https://toss.im/apps-in-toss" target="_blank" rel="noopener"><img src="assets/logos/apps-in-toss.png" alt="Apps in Toss (앱인토스)"></a>
+                  </dd></div>
+                  <div><dt data-i18n="proj.cData">데이터</dt><dd data-i18n="p2.data">경찰청 LOST112 공공데이터</dd></div>
+                </dl>
+              </dd></div>
+              <div><dt data-i18n="proj.kField">분야</dt><dd class="pills"><span data-i18n="proj.tProd">서비스</span><span>AI</span><span>APP</span></dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="proj proj--dssi reveal" id="proj-dssi">
+          <div class="proj-cover">
+            <span class="proj-status done"><span class="dot"></span><span data-i18n="proj.launched">정식 출시</span></span>
+            <div class="proj-mark">
+              <img class="dssi-a" src="assets/logos/dssi-dashboard.png" alt="DSSI DASHBOARD 로고">
+              <span class="sep" aria-hidden="true"></span>
+              <img class="dssi-b" src="assets/logos/dsseoul.png" alt="서울독일학교 Deutsche Schule Seoul International">
+            </div>
+            <div>
+              <h4 class="proj-title">DSSI DASHBOARD</h4>
+              <p class="proj-sub" data-i18n="p3.sub">(구) NOEVA · 서울독일학교 통합 대시보드</p>
+            </div>
+          </div>
+          <div class="proj-body">
+            <p class="proj-desc" data-i18n="p3.desc">학교 구성원이 주요 정보를 한곳에서 확인하는 통합 대시보드예요. 서울독일학교에 정식으로 출시된 서비스예요.</p>
+            <dl class="proj-rows">
+              <div><dt data-i18n="proj.kPeriod">기간</dt><dd data-i18n="p3.period">2026.03 — 2026.11 · 정식 출시</dd></div>
+              <div><dt data-i18n="proj.kRole">내 역할</dt><dd data-i18n="p3.role">프로젝트 일부 역할 담당</dd></div>
+              <div><dt data-i18n="proj.kWith">함께한 곳</dt><dd>
+                <dl class="credits">
+                  <div><dt data-i18n="proj.cSchool">학교</dt><dd>
+                    <a class="school" href="https://www.dsseoul.org/" target="_blank" rel="noopener"><img class="xl" src="assets/logos/dsseoul.png" alt="서울독일학교"><small>서울독일학교<span>Deutsche Schule Seoul International</span></small></a>
+                  </dd></div>
+                </dl>
+              </dd></div>
+              <div><dt data-i18n="proj.kField">분야</dt><dd class="pills"><span data-i18n="proj.tProd">서비스</span><span>WEB</span><span data-i18n="proj.tSchool">학교</span></dd></div>
+              <div><dt data-i18n="proj.kLink">링크</dt><dd><a class="proj-link" href="https://dssi.kr" target="_blank" rel="noopener">dssi.kr <span class="round">↗</span></a></dd></div>
+            </dl>
+          </div>
+        </article>
+      </div>
+
+      <div class="sub-head second reveal">
+        <h3 data-i18n="ach.boardHead">자격 · 수상</h3>
+        <p data-i18n="ach.boardSub">받은 것과, 앞으로 채울 자리.</p>
       </div>
       <div class="board">
         <article class="slot filled reveal">
@@ -1068,7 +1288,22 @@
         'edu.6d': 'A Singapore school in Manila, Philippines — my first international classroom, taught in English.',
         'edu.7d': 'Where school began. Talking in English with friends and teachers from many different countries sparked my interest in the language from day one.',
         'ach.label': '03 — Achievements',
-        'ach.title': 'A growing record.<br><em>Empty slots are waiting to be filled.</em>',
+        'proj.head': 'Projects', 'proj.headSub': 'Building products and competing as a team.',
+        'proj.live': 'In progress', 'proj.launched': 'Launched',
+        'proj.kPeriod': 'Period', 'proj.kRole': 'My role', 'proj.kWith': 'Partners', 'proj.kField': 'Field', 'proj.kLink': 'Link',
+        'proj.cHost': 'Hosted by', 'proj.cOrg': 'Organized by', 'proj.cPlatform': 'Platform', 'proj.cData': 'Data', 'proj.cSchool': 'School',
+        'proj.tComp': 'Competition', 'proj.tProd': 'Product', 'proj.tSchool': 'School',
+        'p1.title': 'Daegu Local AI Ground', 'p1.sub': 'Local Problem-Solving AI Competition',
+        'p1.desc': 'I’m competing as a team in Daegu Local AI Ground, part of the 2026 Startup City Project. Teams plan and build AI ideas and services that solve local problems such as urban regeneration, transport, safety, environment and welfare. Qualifiers in December 2026 and mentoring lead to the final in January 2027.',
+        'p1.period': '2026.11 — now · in progress', 'p1.role': 'Team member',
+        'p2.sub': 'Toss mini app · lost &amp; found',
+        'p2.desc': 'A Toss mini app that uses the Korean National Police Agency’s LOST112 public data and AI matching to find items lost on public transport and in public places in real time.',
+        'p2.period': '2026.11 — now · in progress', 'p2.role': 'Team member · co-developer', 'p2.data': 'KNPA LOST112 public data',
+        'p3.sub': 'formerly NOEVA · all-in-one dashboard for DSSI',
+        'p3.desc': 'A unified dashboard where the school community finds essential information in one place — officially launched at the German School Seoul.',
+        'p3.period': '2026.03 — 2026.11 · launched', 'p3.role': 'Contributed to parts of the project',
+        'ach.boardHead': 'Licenses &amp; awards', 'ach.boardSub': 'What I’ve earned — and room for more.',
+        'ach.title': 'A growing record.<br><em>What I’ve built, what I’ve earned, and room for more.</em>',
         'ach.1tag': 'License',
         'ach.1t': 'Watercraft License, Level 2 — Passed',
         'ach.1d': 'Licensed to operate jet skis and motorboats.',
@@ -1153,7 +1388,22 @@
         'edu.6d': 'Eine singapurische Schule in Manila, Philippinen — mein erstes internationales Klassenzimmer, Unterricht auf Englisch.',
         'edu.7d': 'Der Beginn meiner Schulzeit. Im Austausch mit Freunden und Lehrkräften aus vielen Ländern auf Englisch entdeckte ich von Anfang an meine Begeisterung für die englische Sprache.',
         'ach.label': '03 — Erfolge',
-        'ach.title': 'Eine wachsende Liste.<br><em>Leere Felder warten darauf, gefüllt zu werden.</em>',
+        'proj.head': 'Projekte', 'proj.headSub': 'Ich baue Produkte und trete im Team an.',
+        'proj.live': 'Laufend', 'proj.launched': 'Gestartet',
+        'proj.kPeriod': 'Zeitraum', 'proj.kRole': 'Meine Rolle', 'proj.kWith': 'Partner', 'proj.kField': 'Bereich', 'proj.kLink': 'Link',
+        'proj.cHost': 'Veranstalter', 'proj.cOrg': 'Durchführung', 'proj.cPlatform': 'Plattform', 'proj.cData': 'Daten', 'proj.cSchool': 'Schule',
+        'proj.tComp': 'Wettbewerb', 'proj.tProd': 'Produkt', 'proj.tSchool': 'Schule',
+        'p1.title': 'Daegu Local AI Ground', 'p1.sub': 'KI-Wettbewerb für lokale Problemlösungen',
+        'p1.desc': 'Im Team nehme ich an „Daegu Local AI Ground“ teil, einem Teil des Startup-City-Projekts 2026. Teams entwickeln KI-Ideen und -Dienste für lokale Probleme wie Stadterneuerung, Verkehr, Sicherheit, Umwelt und Soziales. Nach der Vorrunde (Dezember 2026) und einem Mentoring folgt im Januar 2027 das Finale.',
+        'p1.period': '11/2026 — heute · laufend', 'p1.role': 'Teammitglied',
+        'p2.sub': 'Toss-Mini-App · Fundsachen',
+        'p2.desc': 'Eine Toss-Mini-App, die mit den öffentlichen LOST112-Daten der koreanischen Polizei und KI-Matching in Echtzeit Gegenstände findet, die in öffentlichen Verkehrsmitteln und an öffentlichen Orten verloren gingen.',
+        'p2.period': '11/2026 — heute · laufend', 'p2.role': 'Teammitglied · Mitentwickler', 'p2.data': 'LOST112-Daten der koreanischen Polizei',
+        'p3.sub': 'ehemals NOEVA · zentrales Dashboard der DSSI',
+        'p3.desc': 'Ein zentrales Dashboard, in dem die Schulgemeinschaft alle wichtigen Informationen an einem Ort findet – offiziell an der Deutschen Schule Seoul International gestartet.',
+        'p3.period': '03/2026 — 11/2026 · gestartet', 'p3.role': 'Mitarbeit an Teilbereichen des Projekts',
+        'ach.boardHead': 'Lizenzen &amp; Preise', 'ach.boardSub': 'Was ich erreicht habe – und Platz für mehr.',
+        'ach.title': 'Eine wachsende Liste.<br><em>Was ich gebaut und erreicht habe – und Platz für mehr.</em>',
         'ach.1tag': 'Führerschein',
         'ach.1t': 'Wassersportführerschein Klasse 2 — bestanden',
         'ach.1d': 'Berechtigt zum Fahren von Jetskis und Motorbooten.',
