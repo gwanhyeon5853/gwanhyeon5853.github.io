@@ -26,6 +26,10 @@
   ];
   /* 막대 눈금: 칸별 기준값 · 폭(오프라인 렌더로 잰 이 음악의 보통 스펙트럼) */
   var BB = [0.71, 0.57, 0.43, 0.21, 0.0, 0.0], BS = [0.4, 0.4, 0.4, 0.4, 0.3, 0.06];
+  /* 슬라이드(섹션)마다 고유한 음 — 아래로 내려갈수록 D 메이저 펜타토닉을 한 계단씩 올라간다
+     0 첫 화면 D5 · 1 소개 E5 · 2 학력 F#5 · 3 성과 A5 · 4 수상 B5 · 5 취미 D6 · 6 연락(마무리 아르페지오) */
+  var SEC = [74, 76, 78, 81, 83, 86, 88];
+  var PENTA = [69, 71, 74, 76, 78, 81, 83, 86, 88, 90];
   var SCALE = [66, 69, 71, 74, 76, 78, 81, 83, 86];   // D 메이저 펜타토닉 F#4 — D6
 
   function noop() {}
@@ -161,10 +165,9 @@
     track(G, a, [a, b, g, gb]);
   }
   /* 부드러운 일렉트릭 피아노: 사인 배음 3개, 높은 배음일수록 빨리 사라진다 */
-  function keyNote(G, t, m, vel, pv, toUi) {
-    var c = G.c, f = mtof(m), lp = G.filt('lowpass', 2600 - (m - 66) * 30, 0.3), p = G.pan(pv, toUi ? G.ui : G.keys);
+  function keyNote(G, t, m, vel, pv) {
+    var c = G.c, f = mtof(m), lp = G.filt('lowpass', 2600 - (m - 66) * 30, 0.3), p = G.pan(pv, G.keys);
     lp.connect(p);
-    if (toUi) lp.connect(G.gain(0.3, G.verbIn));
     var parts = [[1, 1, 1.6], [2, 0.22, 0.45], [3.003, 0.05, 0.16]], nodes = [lp, p], last = null;
     for (var i = 0; i < parts.length; i++) {
       var o = c.createOscillator(), g = c.createGain();
@@ -178,14 +181,38 @@
     }
     track(G, last, nodes);
   }
-  function blip(G, t, f, vel, tau) {
-    var c = G.c, o = c.createOscillator(), g = c.createGain();
-    o.type = 'sine';
-    o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * 0.7, t + 0.06);
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vel, t + 0.002); g.gain.setTargetAtTime(0, t + 0.002, tau);
-    o.connect(g); g.connect(G.ui);
-    o.start(t); o.stop(t + 0.4);
-    track(G, o, [o, g]);
+  /* ---------- 효과음 악기 ----------
+     tock: 나무 건반(마림바) 한 번 — 버튼. 기본음 + 나무 특유의 4배음 + 짧은 몸통 울림, 시작에 살짝 높았다 내려앉는 음정.
+     bell: 유리 종(첼레스타) — 슬라이드 넘김 · 링크. 맑은 배음 + 살짝 어긋난 높은 배음이 반짝이고 길게 사라진다. */
+  function partials(G, t, f, vel, parts, att, out, nodes) {
+    var c = G.c, last = null;
+    for (var i = 0; i < parts.length; i++) {
+      var o = c.createOscillator(), g = c.createGain(), pt = parts[i];
+      o.type = 'sine';
+      if (pt[3]) { o.frequency.setValueAtTime(f * pt[0] * pt[3], t); o.frequency.exponentialRampToValueAtTime(f * pt[0], t + 0.02); }
+      else o.frequency.value = f * pt[0];
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(vel * pt[1], t + att);
+      g.gain.setTargetAtTime(0, t + att, pt[2]);
+      o.connect(g); g.connect(out);
+      o.start(t); o.stop(t + att + pt[2] * 7 + 0.05);
+      nodes.push(o, g);
+      if (!last || pt[2] >= last.tau) last = { o: o, tau: pt[2] };
+    }
+    return last.o;
+  }
+  function tock(G, t, m, vel, pv) {
+    var lp = G.filt('lowpass', 4200, 0.4), p = G.pan(pv || 0, G.ui), sd = G.gain(0.15, G.verbIn), nodes = [lp, p, sd];
+    lp.connect(p); lp.connect(sd);
+    var last = partials(G, t, mtof(m), vel, [[1, 1, 0.11, 1.012], [3.93, 0.3, 0.022], [0.5, 0.22, 0.06]], 0.003, lp, nodes);
+    track(G, last, nodes);
+  }
+  function bell(G, t, m, vel, pv, tail) {
+    tail = tail || 1.1;
+    var lp = G.filt('lowpass', 5200 - (m - 74) * 60, 0.3), p = G.pan(pv || 0, G.ui), sd = G.gain(0.45, G.verbIn), sd2 = G.gain(0.12, G.dlyIn), nodes = [lp, p, sd, sd2];
+    lp.connect(p); lp.connect(sd); lp.connect(sd2);
+    var last = partials(G, t, mtof(m), vel, [[1, 1, tail], [2, 0.18, tail * 0.35], [4.07, 0.05, 0.12], [0.5, 0.12, tail * 0.5]], 0.004, lp, nodes);
+    track(G, last, nodes);
   }
 
   /* ---------- 연주자: 8분음표마다 한 칸 ---------- */
@@ -223,7 +250,7 @@
 
   /* ---------- 켜기 · 끄기 ---------- */
   var on = loadOn(), ctx = null, G = null, E = null, playing = false, timer = 0, tOff = 0, tVis = 0;
-  var subs = [], lastGest = -1e9, hoverAt = 0, fbuf = null;
+  var subs = [], lastGest = -1e9, lastWake = -1e9, hoverAt = 0, fbuf = null;
 
   function fade(param, v, sec) {
     var t = ctx.currentTime;
@@ -258,6 +285,7 @@
     if (!on || D.hidden) return;
     if (!ctx && !((force || activeNow()) && create())) return;
     clearTimeout(tOff); clearTimeout(tVis);
+    lastWake = msNow();
     if (ctx.state !== 'running') { try { var p = ctx.resume(); if (p && p.then) p.then(noop, noop); } catch (e) { /* 다음 제스처에 다시 */ } }
     fade(G.vis.gain, 1, 0.6);
     if (!playing) {
@@ -308,16 +336,57 @@
     return on;
   }
 
-  /* 효과음: click · hover · nav · open · close */
-  function ui(name) {
-    if (!on || !ctx || !G || D.hidden || ctx.state !== 'running') return;
-    var t = ctx.currentTime + 0.005;
+  /* 효과음 — ui(이름, {옵션})
+     press {i}  버튼: 나무 톡. i 가 있으면 그 슬라이드의 음(메뉴 · 연락하기 · 맨 위로가 각자 다른 음)
+     lang {l}   언어: KO D5 · EN F#5 · DE A5
+     slide {i, dir}  슬라이드 넘김: 이웃 음에서 그 슬라이드 음으로 미끄러지는 유리 종(내려가면 아래에서, 올라가면 위에서)
+     link       바깥 링크 · 상장 · 메일: 맑은 종 두 음
+     open/close 학력 펼치기 · 접기
+     soundOn/soundOff  소리 켜기(올라가는 아르페지오) · 끄기(내려가는 아르페지오)
+     hover      카드 위: 아주 작은 나무 틱 */
+  function uiReady() {
+    if (!on || !ctx || !G || D.hidden) return false;
+    return ctx.state === 'running' || (ctx.state === 'suspended' && msNow() - lastWake < 800);
+  }
+  function ui(name, o) {
+    if (!uiReady()) return;
+    o = o || {};
+    var t = ctx.currentTime + 0.005, i, m;
     try {
-      if (name === 'hover') { if (msNow() - hoverAt < 90) return; hoverAt = msNow(); blip(G, t, 2350, 0.01, 0.012); }
-      else if (name === 'click') blip(G, t, 1480, 0.035, 0.03);
-      else if (name === 'nav') { keyNote(G, t, 86, 0.05, 0.15, true); keyNote(G, t + 0.07, 81, 0.04, -0.15, true); }
-      else if (name === 'open') { keyNote(G, t, 81, 0.045, -0.1, true); keyNote(G, t + 0.08, 86, 0.04, 0.1, true); }
-      else if (name === 'close') { keyNote(G, t, 86, 0.04, 0.1, true); keyNote(G, t + 0.08, 81, 0.035, -0.1, true); }
+      if (name === 'hover') {
+        if (msNow() - hoverAt < 90) return; hoverAt = msNow();
+        tock(G, t, 98, 0.006, 0);
+      } else if (name === 'press') {
+        m = o.i != null ? SEC[clamp(o.i, 0, SEC.length - 1)] : 81;
+        tock(G, t, m, 0.05, 0);
+      } else if (name === 'lang') {
+        m = { ko: 74, en: 78, de: 81 }[o.l] || 74;
+        tock(G, t, m, 0.05, { ko: -0.25, en: 0, de: 0.25 }[o.l] || 0);
+        bell(G, t + 0.002, m + 12, 0.008, 0, 0.4);
+      } else if (name === 'slide') {
+        i = clamp(o.i | 0, 0, SEC.length - 1);
+        if (i === SEC.length - 1) {                               // 마지막 슬라이드: 작은 마무리 아르페지오 D–F#–A–D
+          [74, 78, 81, 86].forEach(function (n, k) { bell(G, t + k * 0.095, n, 0.03 - k * 0.003, -0.3 + k * 0.2, 1.3 + k * 0.2); });
+        } else {
+          m = SEC[i];
+          var pi = PENTA.indexOf(m), grace = PENTA[clamp(pi + ((o.dir | 0) < 0 ? 1 : -1), 0, PENTA.length - 1)];
+          bell(G, t, grace, 0.015, -0.2, 0.45);
+          bell(G, t + 0.075, m, 0.032, 0.15, 1.4);
+        }
+      } else if (name === 'link') {
+        bell(G, t, 83, 0.018, -0.15, 0.5);
+        bell(G, t + 0.06, 90, 0.022, 0.15, 1.0);
+      } else if (name === 'open') {
+        tock(G, t, 78, 0.04, -0.1);
+        bell(G, t + 0.07, 83, 0.02, 0.1, 0.8);
+      } else if (name === 'close') {
+        tock(G, t, 83, 0.035, 0.1);
+        tock(G, t + 0.07, 78, 0.03, -0.1);
+      } else if (name === 'soundOn') {
+        [74, 81, 86].forEach(function (n, k) { bell(G, t + 0.15 + k * 0.11, n, 0.026, -0.2 + k * 0.2, 1.2); });
+      } else if (name === 'soundOff') {
+        [86, 81, 74].forEach(function (n, k) { bell(G, t + k * 0.09, n, 0.022, 0.2 - k * 0.2, 0.5); });
+      }
     } catch (e) { /* 효과음은 없어도 된다 */ }
   }
 

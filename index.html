@@ -1535,7 +1535,7 @@
     const soundBtn = document.querySelector('.sound-toggle');
     const soundBars = soundBtn ? [...soundBtn.querySelectorAll('.bars i')] : [];
     const SOUND_TXT = { ko: ['소리', '켜짐', '꺼짐'], en: ['Sound', 'ON', 'OFF'], de: ['Ton', 'AN', 'AUS'] };
-    function snd(name) { if (window.GaSound) try { window.GaSound.ui(name); } catch (e) {} }
+    function snd(name, o) { if (window.GaSound) try { window.GaSound.ui(name, o); } catch (e) {} }
     function paintSound() {
       if (!soundBtn) return;
       const on = !!(window.GaSound && window.GaSound.isOn());
@@ -1546,8 +1546,9 @@
     }
     if (soundBtn && window.GaSound) {
       soundBtn.addEventListener('click', () => {
+        if (window.GaSound.isOn()) snd('soundOff');
         window.GaSound.toggle(); paintSound();
-        if (window.GaSound.isOn()) snd('click');
+        if (window.GaSound.isOn()) snd('soundOn');
       });
       window.GaSound.onChange(paintSound);
       (function barLoop() {
@@ -1558,13 +1559,59 @@
           if (el._h !== h) { el._h = h; el.style.height = h + 'px'; }
         });
       })();
-      // 효과음: 메뉴 · 언어 · 학력 펼치기 · 링크
-      document.querySelectorAll('.nav a, .logo').forEach((a) => a.addEventListener('click', () => snd('nav')));
-      document.querySelectorAll('.lang-toggle button').forEach((b) => b.addEventListener('click', () => snd('click')));
+      // 효과음 — 버튼마다 · 슬라이드마다 다른 소리 (assets/js/ga-sound.js 의 ui 참고)
+      const SECTIONS = [...document.querySelectorAll('section.hero, section.panel')];
+      const secOf = (hash) => {
+        if (hash === '#top') return 0;
+        const el = hash.length > 1 && document.getElementById(hash.slice(1));
+        return el ? SECTIONS.indexOf(el.closest('section')) : -1;
+      };
+      let navScroll = false, navTimer = 0;
+      document.addEventListener('click', (e) => {
+        const el = e.target.closest('a, button');
+        if (!el || el.closest('.sound-toggle')) return;
+        if (el.closest('.lang-toggle')) return snd('lang', { l: el.dataset.lang });
+        const href = el.getAttribute('href') || '';
+        if (href.startsWith('#')) {                       // 메뉴 · 연락하기 · 맨 위로: 가는 슬라이드의 음으로 톡
+          const i = secOf(href);
+          snd('press', i >= 0 ? { i } : {});
+          navScroll = true; clearTimeout(navTimer);
+          navTimer = setTimeout(() => (navScroll = false), 2500);
+        } else if (el.tagName === 'A') snd('link');       // 바깥 링크 · 상장 · 메일
+        else snd('press');
+      });
       document.querySelectorAll('.acc details').forEach((d) =>
         d.addEventListener('toggle', () => snd(d.open ? 'open' : 'close')));
       document.querySelectorAll('.proj, .hobby, .award-feature').forEach((el) =>
         el.addEventListener('pointerenter', () => snd('hover')));
+
+      // 슬라이드 넘김: 화면 가운데를 지나는 슬라이드가 바뀌면 그 슬라이드의 종소리
+      const curSection = () => {
+        const y = innerHeight * 0.5; let k = 0;
+        SECTIONS.forEach((sec, i) => { if (sec.getBoundingClientRect().top <= y) k = i; });
+        if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) k = SECTIONS.length - 1;   // 맨 아래 = 마지막 슬라이드
+        return k;
+      };
+      let secCur = curSection(), secPlayed = secCur, secAt = 0, secIdle = 0, secRaf = 0;
+      const playSec = (i) => {
+        if (i === secPlayed) return;
+        const dir = i > secPlayed ? 1 : -1;
+        secPlayed = i; secAt = performance.now();
+        snd('slide', { i, dir });
+      };
+      addEventListener('scroll', () => {
+        if (!secRaf) secRaf = requestAnimationFrame(() => {
+          secRaf = 0;
+          const i = curSection();
+          if (i !== secCur) {
+            secCur = i;
+            // 천천히 넘길 땐 바로, 빠르게 휙 지나가거나 메뉴로 이동 중이면 멈춘 뒤 도착한 슬라이드만
+            if (!navScroll && performance.now() - secAt > 450) playSec(i);
+          }
+        });
+        clearTimeout(secIdle);
+        secIdle = setTimeout(() => { navScroll = false; playSec(curSection()); secCur = secPlayed; }, 180);
+      }, { passive: true });
     } else if (soundBtn) {
       soundBtn.hidden = true;
     }
