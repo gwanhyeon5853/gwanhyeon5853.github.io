@@ -123,7 +123,7 @@
     }
     html[lang="en"] .lang-toggle .thumb { transform: translateX(100%); }
     html[lang="de"] .lang-toggle .thumb { transform: translateX(200%); }
-    /* Sound toggle (배경음: eyk.kr ph-sound.js) */
+    /* Sound toggle (배경음: assets/js/ga-sound.js) */
     .sound-toggle {
       display: inline-flex; align-items: center; gap: .6rem;
       align-self: stretch;
@@ -1288,7 +1288,7 @@
     <span>Seoul · DSSI</span>
   </footer>
 
-  <script src="assets/js/ph-sound.js"></script>
+  <script src="assets/js/ga-sound.js"></script>
   <script>
     /* ---------- i18n: Korean text lives in the HTML; English and German are here ---------- */
     const DICT = {
@@ -1526,28 +1526,28 @@
         }, 220);
       }));
 
-    /* ---------- Sound (배경음 + 효과음, eyk.kr ph-sound.js) ---------- */
+    /* ---------- Sound (배경음 + 효과음, assets/js/ga-sound.js) ---------- */
     const soundBtn = document.querySelector('.sound-toggle');
     const soundBars = soundBtn ? [...soundBtn.querySelectorAll('.bars i')] : [];
     const SOUND_TXT = { ko: ['소리', '켜짐', '꺼짐'], en: ['Sound', 'ON', 'OFF'], de: ['Ton', 'AN', 'AUS'] };
-    function snd(name) { if (window.PhSound) try { window.PhSound.ui(name); } catch (e) {} }
+    function snd(name) { if (window.GaSound) try { window.GaSound.ui(name); } catch (e) {} }
     function paintSound() {
       if (!soundBtn) return;
-      const on = !!(window.PhSound && window.PhSound.isOn());
+      const on = !!(window.GaSound && window.GaSound.isOn());
       const L = SOUND_TXT[document.documentElement.lang] || SOUND_TXT.ko;
       soundBtn.classList.toggle('is-on', on);
       soundBtn.setAttribute('aria-pressed', String(on));
       soundBtn.querySelector('.sound-label').textContent = `${L[0]} [${on ? L[1] : L[2]}]`;
     }
-    if (soundBtn && window.PhSound) {
+    if (soundBtn && window.GaSound) {
       soundBtn.addEventListener('click', () => {
-        window.PhSound.toggle(); paintSound();
-        if (window.PhSound.isOn()) snd('click');
+        window.GaSound.toggle(); paintSound();
+        if (window.GaSound.isOn()) snd('click');
       });
-      window.PhSound.onChange(paintSound);
+      window.GaSound.onChange(paintSound);
       (function barLoop() {
         requestAnimationFrame(barLoop);
-        const b = window.PhSound.isOn() ? window.PhSound.bands(soundBars.length) : null;
+        const b = window.GaSound.isOn() ? window.GaSound.bands(soundBars.length) : null;
         soundBars.forEach((el, i) => {
           const h = b ? 2 + Math.round(Math.min(1, (b[i] || 0) * 1.6) * 10) : 2;
           if (el._h !== h) { el._h = h; el.style.height = h + 'px'; }
