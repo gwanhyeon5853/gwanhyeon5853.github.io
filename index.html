@@ -123,6 +123,25 @@
     }
     html[lang="en"] .lang-toggle .thumb { transform: translateX(100%); }
     html[lang="de"] .lang-toggle .thumb { transform: translateX(200%); }
+    /* Sound toggle (배경음: eyk.kr ph-sound.js) */
+    .sound-toggle {
+      display: inline-flex; align-items: center; gap: .6rem;
+      align-self: stretch;
+      padding: 0 1rem;
+      font-size: .78rem; font-weight: 600; letter-spacing: .04em;
+      font-family: "Geist Mono", ui-monospace, monospace;
+      text-transform: uppercase; white-space: nowrap;
+      transition: background .35s var(--ease), color .35s var(--ease);
+    }
+    .sound-toggle .bars { display: flex; align-items: center; gap: 2px; height: 12px; }
+    .sound-toggle .bars i {
+      width: 2px; height: 2px; border-radius: 1px;
+      background: rgba(0,0,0,.4);
+      transition: height .12s linear, background .3s;
+    }
+    .sound-toggle.is-on { background: var(--black); color: var(--white); box-shadow: none; }
+    .sound-toggle.is-on .bars i { background: var(--blue); }
+    .sound-toggle:hover:not(.is-on) { background: rgba(255,255,255,.95); }
     html[lang="de"] h2, html[lang="de"] h3, html[lang="de"] h4, html[lang="de"] .acc .title { hyphens: auto; -webkit-hyphens: auto; }
 
     /* ---------- Buttons ---------- */
@@ -778,6 +797,7 @@
 
     /* ---------- Responsive ---------- */
     @media (max-width: 1100px) {
+      .sound-toggle .sound-label { font-size: .72rem; }
       .hobbies { grid-template-columns: repeat(2, 1fr); }
       .board { grid-template-columns: repeat(2, 1fr); }
     }
@@ -829,6 +849,8 @@
       .hobby { min-height: 400px; }
       .hobby svg { width: 58%; top: 10%; right: -6%; }
       .contact-btn { display: none; }
+      .sound-toggle { padding: 0 .85rem; }
+      .sound-toggle .sound-label { display: none; }
     }
   </style>
 </head>
@@ -844,6 +866,10 @@
       <a href="#more" data-i18n="nav.hobbies">취미</a>
     </nav>
     <div class="header-right">
+      <button type="button" class="sound-toggle glass" aria-pressed="false" aria-label="Sound">
+        <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="sound-label">소리 [꺼짐]</span>
+      </button>
       <div class="lang-toggle glass" role="group" aria-label="Language">
         <span class="thumb" aria-hidden="true"></span>
         <button type="button" data-lang="ko" aria-pressed="true">KO</button>
@@ -1262,6 +1288,7 @@
     <span>Seoul · DSSI</span>
   </footer>
 
+  <script src="assets/js/ph-sound.js"></script>
   <script>
     /* ---------- i18n: Korean text lives in the HTML; English and German are here ---------- */
     const DICT = {
@@ -1486,6 +1513,7 @@
       document.querySelectorAll('.lang-toggle button').forEach((b) =>
         b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
       try { localStorage.setItem('lang', lang); } catch (e) {}
+      paintSound();
     }
 
     document.querySelectorAll('.lang-toggle button').forEach((b) =>
@@ -1497,6 +1525,44 @@
           document.body.classList.remove('switching');
         }, 220);
       }));
+
+    /* ---------- Sound (배경음 + 효과음, eyk.kr ph-sound.js) ---------- */
+    const soundBtn = document.querySelector('.sound-toggle');
+    const soundBars = soundBtn ? [...soundBtn.querySelectorAll('.bars i')] : [];
+    const SOUND_TXT = { ko: ['소리', '켜짐', '꺼짐'], en: ['Sound', 'ON', 'OFF'], de: ['Ton', 'AN', 'AUS'] };
+    function snd(name) { if (window.PhSound) try { window.PhSound.ui(name); } catch (e) {} }
+    function paintSound() {
+      if (!soundBtn) return;
+      const on = !!(window.PhSound && window.PhSound.isOn());
+      const L = SOUND_TXT[document.documentElement.lang] || SOUND_TXT.ko;
+      soundBtn.classList.toggle('is-on', on);
+      soundBtn.setAttribute('aria-pressed', String(on));
+      soundBtn.querySelector('.sound-label').textContent = `${L[0]} [${on ? L[1] : L[2]}]`;
+    }
+    if (soundBtn && window.PhSound) {
+      soundBtn.addEventListener('click', () => {
+        window.PhSound.toggle(); paintSound();
+        if (window.PhSound.isOn()) snd('click');
+      });
+      window.PhSound.onChange(paintSound);
+      (function barLoop() {
+        requestAnimationFrame(barLoop);
+        const b = window.PhSound.isOn() ? window.PhSound.bands(soundBars.length) : null;
+        soundBars.forEach((el, i) => {
+          const h = b ? 2 + Math.round(Math.min(1, (b[i] || 0) * 1.6) * 10) : 2;
+          if (el._h !== h) { el._h = h; el.style.height = h + 'px'; }
+        });
+      })();
+      // 효과음: 메뉴 · 언어 · 학력 펼치기 · 링크
+      document.querySelectorAll('.nav a, .logo').forEach((a) => a.addEventListener('click', () => snd('nav')));
+      document.querySelectorAll('.lang-toggle button').forEach((b) => b.addEventListener('click', () => snd('click')));
+      document.querySelectorAll('.acc details').forEach((d) =>
+        d.addEventListener('toggle', () => snd(d.open ? 'open' : 'close')));
+      document.querySelectorAll('.proj, .hobby, .award-feature').forEach((el) =>
+        el.addEventListener('pointerenter', () => snd('hover')));
+    } else if (soundBtn) {
+      soundBtn.hidden = true;
+    }
 
     let saved = null;
     try { saved = localStorage.getItem('lang'); } catch (e) {}
