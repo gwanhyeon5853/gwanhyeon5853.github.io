@@ -493,6 +493,57 @@
     .award.second { min-height: 240px; grid-column: 1 / -1; flex-direction: row; align-items: flex-end; gap: 2rem; }
     .award.second > div { max-width: 40ch; text-align: right; margin-left: auto; }
 
+
+    /* Organizer (host) panel */
+    .host {
+      margin-top: .5rem;
+      border-radius: 24px;
+      padding: clamp(1.2rem, 2.2vw, 1.8rem);
+      background: var(--black);
+      color: var(--white);
+    }
+    .award-feature.dark .host { background: var(--white); color: var(--black); }
+    .host-head { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+    .host-mark {
+      flex: none;
+      width: 3.4rem; height: 3.4rem; border-radius: 50%;
+      background: var(--blue); color: var(--black);
+      display: grid; place-items: center; font-size: 1.6rem;
+    }
+    .host-head small { display: block; font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; opacity: .55; }
+    .host-head strong { display: block; font-family: var(--font-display); font-size: clamp(1.35rem, 2.2vw, 1.9rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.15; }
+    .host-head .host-sub { display: block; font-size: .85rem; opacity: .6; margin-top: .15rem; }
+    .host-desc { font-size: .98rem; line-height: 1.55; opacity: .8; margin-bottom: 1.2rem; max-width: 60ch; }
+    .host-facts { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; margin-bottom: 1.2rem; }
+    .host-facts li {
+      border-radius: 14px;
+      padding: .9rem 1rem;
+      background: rgba(255,255,255,.08);
+      display: flex; flex-direction: column; gap: .25rem;
+    }
+    .award-feature.dark .host-facts li { background: rgba(0,0,0,.05); }
+    .host-facts b {
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 2vw, 1.7rem);
+      font-weight: 800;
+      letter-spacing: -.03em;
+      line-height: 1.05;
+      color: var(--blue);
+    }
+    .award-feature.dark .host-facts b { color: #3f6fe0; }
+    .host-facts span { font-size: .8rem; line-height: 1.35; opacity: .75; }
+    .host-links { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .host-links a {
+      display: inline-flex; align-items: center; gap: .4rem;
+      font-size: .82rem; font-weight: 600;
+      padding: .5rem .85rem;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+      opacity: .85;
+      transition: background .3s, color .3s, opacity .3s;
+    }
+    .host-links a:hover { opacity: 1; background: var(--blue); color: var(--black); border-color: var(--blue); }
+
     /* Languages */
     .langs { display: grid; grid-template-columns: 3fr 9fr; gap: 16px; margin-bottom: clamp(4rem, 9vw, 8rem); }
     .langs h3, .hobby-head h3 {
@@ -643,6 +694,7 @@
       .award-feature.dark .cert { order: 0; }
       .cert { max-width: 360px; margin: 0 auto; }
       .meta { grid-template-columns: 1fr; }
+      .host-facts { grid-template-columns: 1fr; }
       .meta div + div { padding-left: 0; }
       .award.second { flex-direction: column; align-items: flex-start; }
       .award.second > div { text-align: left; margin-left: 0; }
@@ -846,10 +898,22 @@
               <div><dt data-i18n="aw.m2k">당시 소속</dt><dd data-i18n="aw.m2v">풍무중학교 2학년</dd></div>
               <div><dt data-i18n="aw.m3k">수여일</dt><dd data-i18n="aw.m3v">2025년 8월 14일</dd></div>
             </dl>
-            <div class="org">
-              <span class="org-badge"><span class="mark" aria-hidden="true">🦋</span><span><small data-i18n="aw.orgK">주최</small><strong data-i18n="aw.orgV">사단법인 김포평화나비</strong></span></span>
-              <a href="https://gimpocj.kr/news/18656" target="_blank" rel="noopener" data-i18n="aw.link1">지난 대회 시상식 기사 (2022) ↗</a>
-              <a href="https://ko.wikipedia.org/wiki/%ED%8F%89%ED%99%94%EC%9D%98_%EC%86%8C%EB%85%80%EC%83%81" data-i18n-href="aw.link2href" target="_blank" rel="noopener" data-i18n="aw.link2">대회 배경 · 평화의 소녀상 ↗</a>
+            <div class="host">
+              <div class="host-head">
+                <span class="host-mark" aria-hidden="true">🦋</span>
+                <div><small data-i18n="aw.orgK">주최</small><strong data-i18n="h1.name">사단법인 김포평화나비</strong><span class="host-sub" data-i18n="h1.sub">Gimpo Peace Butterfly · 이사장 황순연</span></div>
+              </div>
+              <p class="host-desc" data-i18n="h1.desc">김포 평화의 소녀상을 지키며 해마다 기림제와 청소년 평화 교육을 이어 가는 김포의 시민단체예요. 2026년 소녀상 건립 10주년 기림제에는 김포시장도 참석했어요.</p>
+              <ul class="host-facts">
+                <li><b>2016</b><span data-i18n="h1.f1">김포 평화의 소녀상 건립</span></li>
+                <li><b data-i18n="h1.f2n">10주년</b><span data-i18n="h1.f2">2026 기림제 · 김포시장 참석</span></li>
+                <li><b data-i18n="h1.f3n">시장상·국회의원상</b><span data-i18n="h1.f3">이 대회에서 함께 시상 (2022)</span></li>
+              </ul>
+              <div class="host-links">
+                <a href="https://gimpocj.kr/news/29565" target="_blank" rel="noopener" data-i18n="h1.l1">건립 10주년 기림제 기사 ↗</a>
+                <a href="https://gimpocj.kr/news/18656" target="_blank" rel="noopener" data-i18n="h1.l2">이 대회 2022 시상식 기사 ↗</a>
+                <a href="https://ko.wikipedia.org/wiki/%ED%8F%89%ED%99%94%EC%9D%98_%EC%86%8C%EB%85%80%EC%83%81" data-i18n-href="aw.link2href" target="_blank" rel="noopener" data-i18n="aw.link2">대회 배경 · 평화의 소녀상 ↗</a>
+              </div>
             </div>
           </div>
         </article>
@@ -867,10 +931,21 @@
               <div><dt data-i18n="aw.m2k">당시 소속</dt><dd data-i18n="aw.2m2v">서울독일학교 (DSSI)</dd></div>
               <div><dt data-i18n="aw.m3k">수여일</dt><dd data-i18n="aw.2m3v">2025년 10월 24일</dd></div>
             </dl>
-            <div class="org">
-              <span class="org-badge"><span class="mark" aria-hidden="true">📖</span><span><small data-i18n="aw.orgK">주최</small><strong data-i18n="aw.2orgV">재단법인 협성문화재단</strong></span></span>
-              <a href="https://www.hscf.co.kr/" target="_blank" rel="noopener" data-i18n="aw.2link1">협성문화재단 홈페이지 ↗</a>
-              <a href="https://thinkyou.co.kr/contest/63101/" target="_blank" rel="noopener" data-i18n="aw.2link2">공모전 안내 (총 상금 1억 원 이상) ↗</a>
+            <div class="host">
+              <div class="host-head">
+                <span class="host-mark" aria-hidden="true">📖</span>
+                <div><small data-i18n="aw.orgK">주최</small><strong data-i18n="h2.name">재단법인 협성문화재단</strong><span class="host-sub" data-i18n="h2.sub">Hyupsung Cultural Foundation · 부산</span></div>
+              </div>
+              <p class="host-desc" data-i18n="h2.desc">부산의 건설사 협성종합건업의 정철원 회장이 사재를 출연해 세운 공익 문화재단이에요. 해마다 협성독서왕 독후감 공모를 열고 있어요.</p>
+              <ul class="host-facts">
+                <li><b>2010</b><span data-i18n="h2.f1">재단 설립</span></li>
+                <li><b data-i18n="h2.f2n">100억 원</b><span data-i18n="h2.f2">설립 출연금</span></li>
+                <li><b data-i18n="h2.f3n">1억 원+</b><span data-i18n="h2.f3">공모전 총 상금 (2026 제15회)</span></li>
+              </ul>
+              <div class="host-links">
+                <a href="https://www.busan.com/view/busan/view.php?code=20101130000146" target="_blank" rel="noopener" data-i18n="h2.l1">재단 설립 기사 · 부산일보 ↗</a>
+                <a href="https://thinkyou.co.kr/contest/63101/" target="_blank" rel="noopener" data-i18n="aw.2link2">공모전 안내 (총 상금 1억 원 이상) ↗</a>
+              </div>
             </div>
           </div>
         </article>
@@ -997,6 +1072,21 @@
         'ach.1tag': 'License',
         'ach.1t': 'Watercraft License, Level 2 — Passed',
         'ach.1d': 'Licensed to operate jet skis and motorboats.',
+        'h1.name': 'Gimpo Peace Butterfly',
+        'h1.sub': 'Nonprofit association · Gimpo, Korea',
+        'h1.desc': 'A civic group in Gimpo that looks after the city’s Statue of Peace and holds memorial ceremonies and peace education for young people every year. The Mayor of Gimpo attended its 10th-anniversary ceremony in 2026.',
+        'h1.f1': 'Gimpo Statue of Peace erected',
+        'h1.f2n': '10th year', 'h1.f2': '2026 ceremony, attended by the Mayor of Gimpo',
+        'h1.f3n': 'Mayor &amp; MP awards', 'h1.f3': 'presented at this contest (2022)',
+        'h1.l1': '10th-anniversary ceremony (news, KO) ↗',
+        'h1.l2': '2022 award ceremony of this contest (news, KO) ↗',
+        'h2.name': 'Hyupsung Cultural Foundation',
+        'h2.sub': 'Charitable foundation · Busan, Korea',
+        'h2.desc': 'A charitable cultural foundation set up with a personal endowment by Chung Chul-won, chairman of the Busan construction company Hyupsung. It runs the Hyupsung Reading King book review contest every year.',
+        'h2.f1': 'Foundation established',
+        'h2.f2n': '₩10 billion', 'h2.f2': 'founding endowment',
+        'h2.f3n': '₩100M+', 'h2.f3': 'total contest prize money (15th, 2026)',
+        'h2.l1': 'Founding report · Busan Ilbo (KO) ↗',
         'ach.2tag': 'Writing · Aug 2025',
         'ach.3tag': 'Book review · Oct 2025',
         'ach.3t': 'Hyupsung Reading King — Selected Entry, Book Review Contest',
@@ -1067,6 +1157,21 @@
         'ach.1tag': 'Führerschein',
         'ach.1t': 'Wassersportführerschein Klasse 2 — bestanden',
         'ach.1d': 'Berechtigt zum Fahren von Jetskis und Motorbooten.',
+        'h1.name': 'Gimpo Peace Butterfly',
+        'h1.sub': 'Gemeinnütziger Verein · Gimpo, Korea',
+        'h1.desc': 'Ein Bürgerverein in Gimpo, der die Friedensstatue der Stadt pflegt und jedes Jahr Gedenkfeiern und Friedensbildung für Jugendliche veranstaltet. An der Feier zum 10-jährigen Jubiläum 2026 nahm auch der Bürgermeister von Gimpo teil.',
+        'h1.f1': 'Friedensstatue in Gimpo errichtet',
+        'h1.f2n': '10 Jahre', 'h1.f2': 'Gedenkfeier 2026 mit dem Bürgermeister',
+        'h1.f3n': 'Bürgermeister- &amp; Abgeordnetenpreis', 'h1.f3': 'bei diesem Wettbewerb verliehen (2022)',
+        'h1.l1': 'Gedenkfeier zum 10. Jahrestag (Bericht, KO) ↗',
+        'h1.l2': 'Preisverleihung 2022 dieses Wettbewerbs (Bericht, KO) ↗',
+        'h2.name': 'Hyupsung Cultural Foundation',
+        'h2.sub': 'Gemeinnützige Stiftung · Busan, Korea',
+        'h2.desc': 'Eine gemeinnützige Kulturstiftung, gegründet mit dem Privatvermögen von Chung Chul-won, dem Vorsitzenden des Bauunternehmens Hyupsung aus Busan. Sie veranstaltet jedes Jahr den Buchrezensionswettbewerb „Hyupsung-Lesekönig“.',
+        'h2.f1': 'Gründung der Stiftung',
+        'h2.f2n': '10 Mrd. ₩', 'h2.f2': 'Gründungskapital',
+        'h2.f3n': '100 Mio. ₩+', 'h2.f3': 'Gesamtpreisgeld (15. Wettbewerb, 2026)',
+        'h2.l1': 'Gründungsbericht · Busan Ilbo (KO) ↗',
         'ach.2tag': 'Schreiben · 08/2025',
         'ach.3tag': 'Buchrezension · 10/2025',
         'ach.3t': 'Hyupsung-Lesekönig — Auswahlpreis, Buchrezensionswettbewerb',
