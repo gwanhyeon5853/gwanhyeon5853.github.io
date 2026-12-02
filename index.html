@@ -144,7 +144,16 @@
       background: rgba(0,0,0,.4);
       transition: height .12s linear, background .3s;
     }
-    .sound-toggle.is-on { background: var(--black); color: var(--white); box-shadow: none; }
+    .sound-toggle { position: relative; }
+    .sound-toggle.is-on { background: var(--black); color: var(--white); box-shadow: none; animation: soundGlow 3.6s ease-in-out infinite; }
+    .sound-toggle.is-on .bars i { box-shadow: 0 0 5px rgba(142,178,255,.7); }
+    @keyframes soundGlow {
+      0%, 100% { box-shadow: 0 0 0 1px rgba(142,178,255,.22), 0 0 8px rgba(142,178,255,.22); }
+      50% { box-shadow: 0 0 0 1px rgba(142,178,255,.45), 0 0 16px 1px rgba(142,178,255,.4); }
+    }
+    .sound-toggle::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; box-shadow: 0 0 0 1.5px rgba(142,178,255,.75); }
+    .sound-toggle.pulse::after { animation: soundRing .9s var(--ease) both; }
+    @keyframes soundRing { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(1.18, 1.5); } }
     .sound-toggle.is-on .bars i { background: var(--blue); }
     .sound-toggle:hover:not(.is-on) { background: rgba(255,255,255,.95); }
     html[lang="de"] h2, html[lang="de"] h3, html[lang="de"] h4, html[lang="de"] .acc .title { hyphens: auto; -webkit-hyphens: auto; }
@@ -351,8 +360,22 @@
       font-size: 1.4rem;
       transition: transform .5s var(--ease);
     }
-    .acc details[open] .plus { transform: rotate(45deg); }
-    .acc .body { display: grid; grid-template-columns: 3fr 6fr 3fr; gap: 16px; padding: 0 0 1.8rem; }
+    .acc details[open] .plus { transform: rotate(135deg); background: var(--white); color: var(--black); }
+    .acc .plus { transition: transform .7s cubic-bezier(.34, 1.56, .64, 1), background .4s, color .4s; }
+    .acc details { position: relative; }
+    /* 펼치면 아래 선을 따라 흰 줄이 왼쪽에서 그어진다 */
+    .acc details::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1.5px; height: 1.5px; background: var(--white); transform: scaleX(0); transform-origin: left; transition: transform 1.1s var(--ease); }
+    .acc details[open]::after { transform: scaleX(1); }
+    .acc .idx, .acc .title { transition: transform .7s var(--ease), opacity .5s; }
+    .acc summary:hover .title { transform: translateX(6px); }
+    .acc details[open] .title { transform: translateX(12px); }
+    .acc details[open] .idx { transform: translateX(4px); }
+    .acc .body { display: grid; grid-template-columns: 3fr 6fr 3fr; gap: 16px; padding: 0 0 1.8rem; overflow: hidden; }
+    .acc .body::before { content: ""; grid-column: 1; align-self: start; width: 2.4rem; height: 1.5px; margin-top: .8em; background: currentColor; transform-origin: left; }
+    .acc details.opening .body::before { animation: accLine 1s var(--ease) .05s both; }
+    .acc details.opening .body p { animation: accIn 1s var(--ease) .12s both; }
+    @keyframes accLine { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @keyframes accIn { from { opacity: 0; transform: translateY(16px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
     .acc .body p { grid-column: 2; font-size: 1.05rem; max-width: 52ch; }
 
 
@@ -469,6 +492,12 @@
     }
     .proj-status .dot { width: .5rem; height: .5rem; border-radius: 50%; background: #3ee08f; animation: livePulse 2s infinite; }
     .proj-status.done .dot { animation: none; background: var(--p-acc); }
+    .proj-status.wait .dot { background: #ffc24b; animation-name: livePulseWait; }
+    @keyframes livePulseWait {
+      0% { box-shadow: 0 0 0 0 rgba(255,194,75,.55); }
+      70% { box-shadow: 0 0 0 10px rgba(255,194,75,0); }
+      100% { box-shadow: 0 0 0 0 rgba(255,194,75,0); }
+    }
     @keyframes livePulse {
       0% { box-shadow: 0 0 0 0 rgba(62,224,143,.55); }
       70% { box-shadow: 0 0 0 10px rgba(62,224,143,0); }
@@ -783,6 +812,19 @@
       transition: transform 1s var(--ease);
     }
     .hobby:hover svg { transform: rotate(-12deg) scale(1.08); }
+    /* 마우스를 따라 아주 살짝 기울고, 그림은 반대쪽으로 조금 떠다니며, 빛이 커서를 따라온다 */
+    .hobbies .hobby.in {
+      transform: perspective(1000px) translateY(var(--lift, 0px)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+      transition: transform .6s var(--ease), border-radius .7s var(--ease), opacity 1.1s var(--ease), filter 1.1s var(--ease);
+    }
+    .hobbies .hobby.in:hover { --lift: -8px; }
+    .hobby svg { translate: var(--sx, 0px) var(--sy, 0px); transition: transform 1s var(--ease), translate .9s var(--ease); }
+    .hobby::before {
+      content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.16), transparent 70%);
+      opacity: 0; transition: opacity .6s var(--ease);
+    }
+    .hobby:hover::before { opacity: 1; }
     .hobby h4 {
       font-family: var(--font-serif);
       font-weight: 400;
@@ -833,14 +875,35 @@
     }
 
     /* Reveal + language fade */
-    .reveal { opacity: 0; transform: translateY(40px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
-    .reveal.in { opacity: 1; transform: none; }
+    /* 내릴 때만: 흐릿하게 가라앉아 있다가 또렷하게 떠오른다(올라갈 땐 .instant 로 효과 없이) */
+    .reveal { opacity: 0; transform: translateY(48px); filter: blur(8px); transition: opacity 1.1s var(--ease), transform 1.2s var(--ease), filter 1.1s var(--ease); }
+    .reveal.in { opacity: 1; transform: none; filter: none; }
+    .reveal.instant, .reveal.instant * { transition: none !important; animation: none !important; }
+    /* 섹션 제목: 번호 → 제목 → 회색 부제가 한 박자씩 */
+    .section-head.reveal .label { opacity: 0; transform: translateX(-14px); transition: opacity 1s var(--ease) .2s, transform 1.1s var(--ease) .2s; }
+    .section-head.reveal h2 em { display: inline-block; transform: translateY(22px); filter: blur(6px); transition: transform 1.3s var(--ease) .35s, filter 1.2s var(--ease) .35s; }
+    .section-head.reveal.in .label { opacity: 1; transform: none; }
+    .section-head.reveal.in h2 em { transform: none; filter: none; }
+    /* 새 패널이 올라올 때 윗선을 따라 은은한 빛이 한 번 */
+    .panel { isolation: isolate; }
+    .panel::before {
+      content: ""; position: absolute; left: 0; right: 0; top: 0; height: 160px; z-index: -1; pointer-events: none;
+      background:
+        linear-gradient(90deg, transparent, var(--sheen) 50%, transparent) top / 100% 1px no-repeat,
+        radial-gradient(45% 100% at 50% 0%, var(--sheen-soft), transparent 70%);
+      opacity: 0; transform: scaleX(.25);
+    }
+    .panel.arrive::before { animation: panelSheen 2.2s var(--ease) both; }
+    @keyframes panelSheen { 0% { opacity: 0; transform: scaleX(.25); } 30% { opacity: 1; } 100% { opacity: 0; transform: scaleX(1); } }
+    .panel-black { --sheen: rgba(255,255,255,.55); --sheen-soft: rgba(142,178,255,.16); }
+    .panel-blue { --sheen: rgba(255,255,255,.95); --sheen-soft: rgba(255,255,255,.35); }
+    .panel-white { --sheen: rgba(91,132,230,.6); --sheen-soft: rgba(142,178,255,.2); }
     [data-i18n] { transition: opacity .25s ease; }
     body.switching [data-i18n] { opacity: 0; }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
-      .reveal { opacity: 1; transform: none; }
+      .reveal, .section-head.reveal .label, .section-head.reveal h2 em { opacity: 1; transform: none; filter: none; }
       .hero-name span, .hero-figure img { transform: none; opacity: 1; }
     }
 
@@ -889,6 +952,7 @@
       .acc .year { grid-column: 2; grid-row: 2; opacity: .7; }
       .acc .plus { grid-row: 1 / span 2; grid-column: 3; }
       .acc .body { display: block; }
+      .acc .body::before { display: none; }
       .panel { min-height: auto; }
       .hobby-head { display: block; }
       .hobby-head p { margin-top: .4rem; }
@@ -1033,7 +1097,7 @@
 
         <article class="proj proj--daegu reveal" id="proj-daegu">
           <div class="proj-cover">
-            <span class="proj-status"><span class="dot"></span><span data-i18n="proj.live">진행중</span></span>
+            <span class="proj-status wait"><span class="dot"></span><span data-i18n="p1.status">예선 결과 대기 중</span></span>
             <div>
               <div class="proj-mark"><img class="org" src="assets/logos/org-daegu.png" alt="대구광역시 Daegu Metropolitan City"></div>
             </div>
@@ -1043,10 +1107,10 @@
             </div>
           </div>
           <div class="proj-body">
-            <p class="proj-desc" data-i18n="p1.desc">2026 창업도시 프로젝트 「대구 로컬 AI그라운드」에 팀으로 참가하고 있어요. AI로 도시재생·교통·안전·환경·복지 같은 지역 문제를 해결하는 아이디어와 서비스를 기획·개발해 겨루는 대회예요. 예선(2026.12)과 멘토링을 거쳐 2027년 1월에 본선이 열려요.</p>
+            <p class="proj-desc" data-i18n="p1.desc">2026 창업도시 프로젝트 「대구 로컬 AI그라운드」에 팀원으로 참가했어요. AI로 도시재생·교통·안전·환경·복지 같은 지역 문제를 해결하는 아이디어와 서비스를 기획·개발해 겨루는 대회예요. 예선 작품을 제출했고, 지금은 본선(2027년 1월) 진출 결과를 기다리고 있어요.</p>
             <dl class="proj-rows">
-              <div><dt data-i18n="proj.kPeriod">기간</dt><dd data-i18n="p1.period">2026.11 — 현재 · 진행중</dd></div>
-              <div><dt data-i18n="proj.kRole">내 역할</dt><dd data-i18n="p1.role">팀원 · 팀으로 참가 중</dd></div>
+              <div><dt data-i18n="proj.kPeriod">기간</dt><dd data-i18n="p1.period">2026.11 — 2026.12 · 예선 제출 완료</dd></div>
+              <div><dt data-i18n="proj.kRole">내 역할</dt><dd data-i18n="p1.role">팀원으로 참가 · 예선 결과 기다리는 중</dd></div>
               <div><dt data-i18n="proj.kWith">함께한 곳</dt><dd>
                 <dl class="credits">
                   <div><dt data-i18n="proj.cHost">주최</dt><dd>
@@ -1406,8 +1470,8 @@
         'proj.cHost': 'Hosted by', 'proj.cOrg': 'Organized by', 'proj.cPlatform': 'Platform', 'proj.cData': 'Data', 'proj.cSchool': 'School',
         'proj.tComp': 'Competition', 'proj.tProd': 'Product', 'proj.tSchool': 'School',
         'p1.title': 'Daegu Local AI Ground', 'p1.sub': 'Local Problem-Solving AI Competition',
-        'p1.desc': 'I’m competing as a team in Daegu Local AI Ground, part of the 2026 Startup City Project. Teams plan and build AI ideas and services that solve local problems such as urban regeneration, transport, safety, environment and welfare. Qualifiers in December 2026 and mentoring lead to the final in January 2027.',
-        'p1.period': '2026.11 — now · in progress', 'p1.role': 'Team member',
+        'p1.desc': 'I took part as a team member in Daegu Local AI Ground, part of the 2026 Startup City Project. Teams plan and build AI ideas and services that solve local problems such as urban regeneration, transport, safety, environment and welfare. We submitted our qualifier entry and are now waiting to hear whether we advance to the final in January 2027.',
+        'p1.period': '2026.11 — 2026.12 · qualifier submitted', 'p1.role': 'Team member · awaiting qualifier results', 'p1.status': 'Awaiting results',
         'p2.sub': 'Toss mini app · lost &amp; found',
         'p2.desc': 'A Toss mini app that uses the Korean National Police Agency’s LOST112 public data and AI matching to find items lost on public transport and in public places in real time.',
         'p2.period': '2026.11 — now · in progress', 'p2.role': 'Team member · co-developer', 'p2.data': 'KNPA LOST112 public data',
@@ -1510,8 +1574,8 @@
         'proj.cHost': 'Veranstalter', 'proj.cOrg': 'Durchführung', 'proj.cPlatform': 'Plattform', 'proj.cData': 'Daten', 'proj.cSchool': 'Schule',
         'proj.tComp': 'Wettbewerb', 'proj.tProd': 'Produkt', 'proj.tSchool': 'Schule',
         'p1.title': 'Daegu Local AI Ground', 'p1.sub': 'KI-Wettbewerb für lokale Problemlösungen',
-        'p1.desc': 'Im Team nehme ich an „Daegu Local AI Ground“ teil, einem Teil des Startup-City-Projekts 2026. Teams entwickeln KI-Ideen und -Dienste für lokale Probleme wie Stadterneuerung, Verkehr, Sicherheit, Umwelt und Soziales. Nach der Vorrunde (Dezember 2026) und einem Mentoring folgt im Januar 2027 das Finale.',
-        'p1.period': '11/2026 — heute · laufend', 'p1.role': 'Teammitglied',
+        'p1.desc': 'Als Teammitglied habe ich an „Daegu Local AI Ground“ teilgenommen, einem Teil des Startup-City-Projekts 2026. Teams entwickeln KI-Ideen und -Dienste für lokale Probleme wie Stadterneuerung, Verkehr, Sicherheit, Umwelt und Soziales. Unser Beitrag für die Vorrunde ist eingereicht – jetzt warten wir, ob wir ins Finale im Januar 2027 kommen.',
+        'p1.period': '11/2026 — 12/2026 · Vorrunde eingereicht', 'p1.role': 'Teammitglied · warten auf das Vorrundenergebnis', 'p1.status': 'Ergebnis ausstehend',
         'p2.sub': 'Toss-Mini-App · Fundsachen',
         'p2.desc': 'Eine Toss-Mini-App, die mit den öffentlichen LOST112-Daten der koreanischen Polizei und KI-Matching in Echtzeit Gegenstände findet, die in öffentlichen Verkehrsmitteln und an öffentlichen Orten verloren gingen.',
         'p2.period': '11/2026 — heute · laufend', 'p2.role': 'Teammitglied · Mitentwickler', 'p2.data': 'LOST112-Daten der koreanischen Polizei',
@@ -1636,7 +1700,11 @@
       soundBtn.addEventListener('click', () => {
         if (window.GaSound.isOn()) snd('soundOff');
         window.GaSound.toggle(); paintSound();
-        if (window.GaSound.isOn()) snd('soundOn');
+        if (window.GaSound.isOn()) {
+          snd('soundOn');
+          soundBtn.classList.remove('pulse'); void soundBtn.offsetWidth; soundBtn.classList.add('pulse');
+          setTimeout(() => soundBtn.classList.remove('pulse'), 950);
+        }
       });
       window.GaSound.onChange(paintSound);
       (function barLoop() {
@@ -1668,8 +1736,6 @@
         } else if (el.tagName === 'A') snd('link');       // 바깥 링크 · 상장 · 메일
         else snd('press');
       });
-      document.querySelectorAll('.acc details').forEach((d) =>
-        d.addEventListener('toggle', () => snd(d.open ? 'open' : 'close')));
       document.querySelectorAll('.proj, .hobby, .award-feature').forEach((el) =>
         el.addEventListener('pointerenter', () => snd('hover')));
 
@@ -1710,18 +1776,90 @@
     applyLang(saved || (LANGS.includes(browser) ? browser : 'en'));
 
     /* ---------- Reveal on scroll ---------- */
+    // 내릴 때만 효과: 스크롤 방향을 기억해 두고, 올라가는 중에 보이는 것은 효과 없이 바로 보여 준다
+    let scrollDir = 1, lastY = scrollY;
+    addEventListener('scroll', () => { const y = scrollY; if (y !== lastY) scrollDir = y > lastY ? 1 : -1; lastY = y; }, { passive: true });
+    const quiet = (el, fn) => {
+      el.classList.add('instant'); fn();
+      requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove('instant')));
+    };
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        e.target.classList.add('in');
-        e.target.querySelectorAll('.bar i').forEach((b) => (b.style.width = b.dataset.w + '%'));
-        io.unobserve(e.target);
+        const el = e.target;
+        if (e.intersectionRatio >= 0.12) {
+          if (el.classList.contains('in')) return;
+          if (scrollDir < 0) quiet(el, () => el.classList.add('in'));
+          else {
+            el.style.transitionDelay = el.dataset.delay;
+            el.classList.add('in');
+            clearTimeout(el._rt); el._rt = setTimeout(() => (el.style.transitionDelay = ''), 1700);
+          }
+          el.querySelectorAll('.bar i').forEach((b) => (b.style.width = b.dataset.w + '%'));
+        } else if (!e.isIntersecting && e.boundingClientRect.top > 0 && el.classList.contains('in')) {
+          // 위로 올라가서 화면 아래로 완전히 빠진 것 → 다음에 내려올 때 다시 떠오르도록 조용히 되돌린다
+          quiet(el, () => el.classList.remove('in'));
+        }
       });
-    }, { threshold: 0.15 });
+    }, { threshold: [0, 0.12] });
     document.querySelectorAll('.reveal').forEach((el, i) => {
-      el.style.transitionDelay = (i % 4) * 80 + 'ms';
+      el.dataset.delay = (i % 4) * 80 + 'ms';
       io.observe(el);
     });
+    const pio = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting || scrollDir < 0) return;
+        const el = e.target;
+        el.classList.remove('arrive'); void el.offsetWidth; el.classList.add('arrive');
+        clearTimeout(el._at); el._at = setTimeout(() => el.classList.remove('arrive'), 2300);
+      });
+    }, { rootMargin: '0px 0px -20% 0px' });
+    document.querySelectorAll('.panel').forEach((el) => pio.observe(el));
+
+    /* ---------- 학력: 부드럽게 펼치고 접기 ---------- */
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const accSnd = (n) => { if (window.GaSound) try { window.GaSound.ui(n); } catch (e) {} };
+    document.querySelectorAll('.acc details').forEach((d) => {
+      const sum = d.querySelector('summary'), body = d.querySelector('.body');
+      sum.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (d._anim) return;
+        if (!d.open) {
+          accSnd('open');
+          d.open = true;
+          if (reduceMotion) return;
+          d.classList.add('opening');
+          const h = body.scrollHeight;
+          d._anim = body.animate([{ height: '0px', paddingBottom: '0px' }, { height: h + 'px', paddingBottom: getComputedStyle(body).paddingBottom }],
+            { duration: 700, easing: 'cubic-bezier(.23, 1, .32, 1)' });
+          d._anim.onfinish = () => { d._anim = null; };
+          setTimeout(() => d.classList.remove('opening'), 1200);
+        } else {
+          accSnd('close');
+          if (reduceMotion) { d.open = false; return; }
+          d.classList.remove('opening');
+          d._anim = body.animate([{ height: body.offsetHeight + 'px', opacity: 1 }, { height: '0px', paddingBottom: '0px', opacity: 0 }],
+            { duration: 480, easing: 'cubic-bezier(.4, 0, .2, 1)' });
+          d._anim.onfinish = () => { d.open = false; d._anim = null; };
+        }
+      });
+    });
+
+    /* ---------- 취미: 마우스를 따라 살짝 기울기 ---------- */
+    if (!reduceMotion && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      document.querySelectorAll('.hobby').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const r = card.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+          card.style.setProperty('--ry', (x * 6).toFixed(2) + 'deg');
+          card.style.setProperty('--rx', (-y * 5).toFixed(2) + 'deg');
+          card.style.setProperty('--sx', (x * 16).toFixed(1) + 'px');
+          card.style.setProperty('--sy', (y * 12).toFixed(1) + 'px');
+          card.style.setProperty('--mx', ((x + 0.5) * 100).toFixed(1) + '%');
+          card.style.setProperty('--my', ((y + 0.5) * 100).toFixed(1) + '%');
+        });
+        card.addEventListener('pointerleave', () => ['--rx', '--ry', '--sx', '--sy'].forEach((k) => card.style.removeProperty(k)));
+      });
+    }
 
     /* ---------- Subtle photo parallax ---------- */
     const fig = document.querySelector('.hero-figure');
