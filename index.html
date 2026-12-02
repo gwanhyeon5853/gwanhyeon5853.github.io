@@ -416,6 +416,50 @@
       border-right: 1px solid var(--p-line);
     }
     .proj--dssi .proj-cover::before { background: repeating-linear-gradient(90deg, rgba(0,0,0,.035) 0 1px, transparent 1px 72px); }
+    /* about.dssi.kr — 사이트처럼 숯빛 바탕 + 가운데 스포트라이트 + 세로 줄 */
+    .proj--about {
+      --p-bg: #0d0d0d; --p-acc: #1eff66; --p-fg: #f4f4f4;
+      --p-line: rgba(255,255,255,.1); --p-pill: rgba(255,255,255,.08); --p-mute: rgba(255,255,255,.55);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.06);
+    }
+    .proj--about .proj-cover {
+      background:
+        radial-gradient(55% 50% at 50% 56%, rgba(255,255,255,.26), rgba(255,255,255,.07) 48%, transparent 72%),
+        radial-gradient(40% 35% at 50% 42%, rgba(139,92,246,.22), transparent 70%),
+        linear-gradient(180deg, #151515, #0d0d0d);
+      border-right: 1px solid var(--p-line);
+    }
+    .proj--about .proj-cover::before {
+      background: repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 1px, transparent 1px 70px);
+      -webkit-mask-image: none; mask-image: none;
+    }
+    .proj--about .proj-cover::after { opacity: .2; }
+    .proj--about .proj-status .dot { background: var(--p-acc); animation-name: livePulseGo; }
+    @keyframes livePulseGo {
+      0% { box-shadow: 0 0 0 0 rgba(30,255,102,.5); }
+      70% { box-shadow: 0 0 0 10px rgba(30,255,102,0); }
+      100% { box-shadow: 0 0 0 0 rgba(30,255,102,0); }
+    }
+    .proj--about .proj-mark { gap: 1rem; }
+    .proj-mark img.about-a { height: 96px; filter: drop-shadow(0 12px 36px rgba(139,92,246,.5)); }
+    .proj-mark img.about-b, .credits img.white { filter: brightness(0) invert(1); }
+    .proj-mark img.about-b { height: 58px; }
+    .proj-mark .x { font-size: 1.4rem; color: var(--p-mute); font-weight: 300; }
+    .proj--about .proj-title { font-size: clamp(2.2rem, 3.8vw, 3.4rem); text-shadow: 0 0 40px rgba(255,255,255,.25); }
+    .proj--about .proj-link:hover .round { color: #0d0d0d; }
+    .credit-chip {
+      display: inline-flex; align-items: center; gap: .6rem;
+      margin-left: .6rem; padding: .3rem .75rem .3rem .35rem;
+      border-radius: 999px; background: var(--p-pill);
+      font-family: "Geist Mono", ui-monospace, Menlo, monospace; font-size: .78rem; letter-spacing: .02em;
+    }
+    .credit-chip b {
+      padding: .15rem .5rem; border-radius: 999px;
+      background: var(--p-acc); color: #0d0d0d; font-size: .68rem; font-weight: 600; letter-spacing: .08em;
+    }
+    .credits .maker { font-weight: 600; font-size: .92rem; }
+    .credits .svc { display: inline-flex; align-items: center; gap: .55rem; font-weight: 600; font-size: .92rem; }
+    .credits .svc img { height: 26px; }
     .proj-status {
       align-self: flex-start;
       display: inline-flex; align-items: center; gap: .5rem;
@@ -827,7 +871,8 @@
       .award-feature, .award-feature.dark { grid-template-columns: 1fr; }
       .proj { grid-template-columns: 1fr; }
       .proj-cover { min-height: 280px; }
-      .proj--dssi .proj-cover { border-right: 0; border-bottom: 1px solid var(--p-line); }
+      .proj--dssi .proj-cover, .proj--about .proj-cover { border-right: 0; border-bottom: 1px solid var(--p-line); }
+      .credit-chip { margin: .5rem 0 0; }
       .proj-rows > div { grid-template-columns: 1fr; gap: .6rem; }
       .sub-head { display: block; }
       .sub-head p { margin-top: .3rem; }
@@ -981,7 +1026,7 @@
 
       <!-- Projects -->
       <div class="sub-head reveal">
-        <h3><span data-i18n="proj.head">프로젝트</span><span class="count">03</span></h3>
+        <h3><span data-i18n="proj.head">프로젝트</span><span class="count">04</span></h3>
         <p data-i18n="proj.headSub">직접 만들고, 팀으로 겨루는 중.</p>
       </div>
       <div class="projects">
@@ -1074,6 +1119,41 @@
               </dd></div>
               <div><dt data-i18n="proj.kField">분야</dt><dd class="pills"><span data-i18n="proj.tProd">서비스</span><span>WEB</span><span data-i18n="proj.tSchool">학교</span></dd></div>
               <div><dt data-i18n="proj.kLink">링크</dt><dd><a class="proj-link" href="https://dssi.kr" target="_blank" rel="noopener">dssi.kr <span class="round">↗</span></a></dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="proj proj--about reveal" id="proj-about">
+          <div class="proj-cover">
+            <span class="proj-status"><span class="dot"></span><span data-i18n="proj.public">공개 중</span></span>
+            <div class="proj-mark">
+              <img class="about-a" src="assets/logos/about-dssi-mark.png" alt="DSSI DASHBOARD 로고">
+              <span class="x" aria-hidden="true">×</span>
+              <img class="about-b" src="assets/logos/dsseoul-gate.png" alt="서울독일학교 Deutsche Schule Seoul International">
+            </div>
+            <div>
+              <h4 class="proj-title">about.dssi.kr</h4>
+              <p class="proj-sub" data-i18n="p4.sub">DSSI DASHBOARD 소개 사이트 · 웹 디자인</p>
+            </div>
+          </div>
+          <div class="proj-body">
+            <p class="proj-desc" data-i18n="p4.desc">DSSI DASHBOARD를 처음 보는 학생과 선생님에게 서비스를 소개하는 웹사이트예요. 한눈에 보기 · 화면 둘러보기 · 단어장 AI · 계정과 기능 · 학교 사진 · 속도와 보안 · 가입 · FAQ까지, 한국어 · 영어 · 독일어로 보여 줘요. 저는 이 사이트의 디자인을 맡았어요.</p>
+            <dl class="proj-rows">
+              <div><dt data-i18n="proj.kPeriod">기간</dt><dd data-i18n="p4.period">2026 · 공개 중</dd></div>
+              <div><dt data-i18n="proj.kRole">내 역할</dt><dd><span data-i18n="p4.role">소개 사이트 디자인 담당</span><span class="credit-chip"><b>CREDIT</b><span data-i18n="p4.credit">디자인: Benjamin (안관현)</span></span></dd></div>
+              <div><dt data-i18n="proj.kWith">함께한 곳</dt><dd>
+                <dl class="credits">
+                  <div><dt data-i18n="proj.cHost">주최</dt><dd>
+                    <a class="school" href="https://www.dsseoul.org/" target="_blank" rel="noopener"><img class="xl white" src="assets/logos/dsseoul-gate.png" alt="서울독일학교"><small>서울독일학교<span>Deutsche Schule Seoul International</span></small></a>
+                  </dd></div>
+                  <div><dt data-i18n="proj.cService">서비스</dt><dd>
+                    <a class="svc" href="https://dssi.kr" target="_blank" rel="noopener"><img src="assets/logos/about-dssi-mark.png" alt="">DSSI DASHBOARD</a>
+                  </dd></div>
+                  <div><dt data-i18n="proj.cMaker">제작</dt><dd><span class="maker">이와이렙스 (EY Labs)</span></dd></div>
+                </dl>
+              </dd></div>
+              <div><dt data-i18n="proj.kField">분야</dt><dd class="pills"><span data-i18n="proj.tDesign">디자인</span><span>WEB</span><span data-i18n="proj.tSchool">학교</span></dd></div>
+              <div><dt data-i18n="proj.kLink">링크</dt><dd><a class="proj-link" href="https://about.dssi.kr/" target="_blank" rel="noopener">about.dssi.kr <span class="round">↗</span></a></dd></div>
             </dl>
           </div>
         </article>
@@ -1334,6 +1414,10 @@
         'p3.sub': 'formerly NOEVA · all-in-one dashboard for DSSI',
         'p3.desc': 'A unified dashboard where the school community finds essential information in one place — officially launched at the German School Seoul.',
         'p3.period': '2026.03 — 2026.11 · launched', 'p3.role': 'Contributed to parts of the project',
+        'proj.public': 'Live', 'proj.cService': 'Service', 'proj.cMaker': 'Made by', 'proj.tDesign': 'Design',
+        'p4.sub': 'Intro site for DSSI DASHBOARD · web design',
+        'p4.desc': 'A website that introduces DSSI DASHBOARD to students and teachers seeing it for the first time. It walks through the overview, screen tour, vocabulary AI, accounts and features, campus photos, speed and security, sign-up and FAQ — in Korean, English and German. I designed the site.',
+        'p4.period': '2026 · live', 'p4.role': 'Designed the intro site', 'p4.credit': 'Design: Benjamin (Gwanhyeon An)',
         'ach.boardHead': 'Licenses &amp; awards', 'ach.boardSub': 'What I’ve earned — and room for more.',
         'ach.title': 'A growing record.<br><em>What I’ve built, what I’ve earned, and room for more.</em>',
         'ach.1tag': 'License',
@@ -1434,6 +1518,10 @@
         'p3.sub': 'ehemals NOEVA · zentrales Dashboard der DSSI',
         'p3.desc': 'Ein zentrales Dashboard, in dem die Schulgemeinschaft alle wichtigen Informationen an einem Ort findet – offiziell an der Deutschen Schule Seoul International gestartet.',
         'p3.period': '03/2026 — 11/2026 · gestartet', 'p3.role': 'Mitarbeit an Teilbereichen des Projekts',
+        'proj.public': 'Online', 'proj.cService': 'Dienst', 'proj.cMaker': 'Umsetzung', 'proj.tDesign': 'Design',
+        'p4.sub': 'Infoseite zu DSSI DASHBOARD · Webdesign',
+        'p4.desc': 'Eine Website, die DSSI DASHBOARD Schüler:innen und Lehrkräften vorstellt, die es zum ersten Mal sehen: Überblick, Rundgang durch die Ansichten, Vokabel-KI, Konten und Funktionen, Schulfotos, Tempo und Sicherheit, Registrierung und FAQ – auf Koreanisch, Englisch und Deutsch. Ich war für das Design der Website verantwortlich.',
+        'p4.period': '2026 · online', 'p4.role': 'Design der Infoseite', 'p4.credit': 'Design: Benjamin (Gwanhyeon An)',
         'ach.boardHead': 'Lizenzen &amp; Preise', 'ach.boardSub': 'Was ich erreicht habe – und Platz für mehr.',
         'ach.title': 'Eine wachsende Liste.<br><em>Was ich gebaut und erreicht habe – und Platz für mehr.</em>',
         'ach.1tag': 'Führerschein',
