@@ -1733,8 +1733,6 @@
         } else if (el.tagName === 'A') snd('link');       // 바깥 링크 · 상장 · 메일
         else snd('press');
       });
-      document.querySelectorAll('.proj, .hobby, .award-feature').forEach((el) =>
-        el.addEventListener('pointerenter', () => snd('hover')));
 
     } else if (soundBtn) {
       soundBtn.hidden = true;
