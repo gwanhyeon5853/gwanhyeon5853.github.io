@@ -470,6 +470,53 @@
     .proj-mark .x { font-size: 1.4rem; color: var(--p-mute); font-weight: 300; }
     .proj--about .proj-title { font-size: clamp(2.2rem, 3.8vw, 3.4rem); text-shadow: 0 0 40px rgba(255,255,255,.25); }
     .proj--about .proj-link:hover .round { color: #0d0d0d; }
+    /* AI 온이음 DREAM 챌린지 — 사이트처럼 코랄 + 모눈종이 + 검정 굵은 글씨 */
+    .proj--dream {
+      --p-bg: #fbf4ec; --p-acc: #f46b79; --p-fg: #232121;
+      --p-line: rgba(35,33,33,.1); --p-pill: rgba(35,33,33,.06); --p-mute: rgba(35,33,33,.58);
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,.05);
+    }
+    .proj--dream .proj-cover {
+      color: #232121;
+      background: radial-gradient(80% 60% at 90% 8%, #ffa197, transparent 60%), linear-gradient(160deg, #f87c72, #f46b79);
+      border-right: 1px solid var(--p-line);
+    }
+    .proj--dream .proj-cover::before {
+      background:
+        repeating-linear-gradient(0deg, rgba(35,33,33,.08) 0 1px, transparent 1px 28px),
+        repeating-linear-gradient(90deg, rgba(35,33,33,.08) 0 1px, transparent 1px 28px);
+      -webkit-mask-image: linear-gradient(160deg, #000 20%, transparent 85%);
+      mask-image: linear-gradient(160deg, #000 20%, transparent 85%);
+    }
+    .proj--dream .proj-cover::after { opacity: .22; }
+    .proj--dream .proj-status { background: #232121; color: #fff; }
+    .proj--dream .proj-sub { color: rgba(35,33,33,.75); }
+    .proj--dream .proj-title .hl { display: inline-block; margin-top: .12em; padding: .04em .24em .1em; border-radius: .16em; background: #232121; color: #fff; transform: rotate(-1.5deg); }
+    .dream-prize {
+      position: absolute; top: clamp(1.5rem, 3vw, 2.4rem); right: clamp(1.5rem, 3vw, 2.4rem);
+      width: 112px; height: 112px; border-radius: 50%;
+      display: grid; place-content: center; text-align: center; line-height: 1.05;
+      background: #232121; color: #fff; transform: rotate(-8deg);
+      box-shadow: 0 16px 34px rgba(35,33,33,.28);
+    }
+    .dream-prize small { font-size: .7rem; opacity: .75; }
+    .dream-prize b { font-family: var(--font-display); font-size: 1.75rem; font-weight: 800; letter-spacing: -.03em; }
+    .dream-plate {
+      display: inline-flex; align-items: center; gap: 1.1rem;
+      padding: .85rem 1.2rem; border-radius: 20px; background: #fff;
+      box-shadow: 0 14px 34px rgba(35,33,33,.16);
+    }
+    .dream-plate img { height: 40px; width: auto; }
+    .dream-plate img.kosaf { height: 30px; }
+    .dream-plate .sep { width: 1px; height: 32px; background: rgba(35,33,33,.15); }
+    .award-line { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .7rem; }
+    .award-line .medal { padding: .32rem .8rem; border-radius: 999px; background: #232121; color: #fff; font-weight: 600; font-size: .86rem; }
+    .award-line span { font-size: .92rem; }
+    .dream-steps { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; }
+    .dream-steps li { display: flex; flex-direction: column; gap: .15rem; padding: .5rem .8rem; border-radius: 12px; background: var(--p-pill); font-size: .82rem; }
+    .dream-steps li b { font-family: "Geist Mono", ui-monospace, Menlo, monospace; font-size: .76rem; font-weight: 600; color: #d6475a; }
+    .dream-steps li.now { background: #232121; color: #fff; }
+    .dream-steps li.now b { color: #ff9a8f; }
     .credit-chip {
       display: inline-flex; align-items: center; gap: .6rem;
       margin-left: .6rem; padding: .3rem .75rem .3rem .35rem;
@@ -934,7 +981,9 @@
       .award-feature, .award-feature.dark { grid-template-columns: 1fr; }
       .proj { grid-template-columns: 1fr; }
       .proj-cover { min-height: 280px; }
-      .proj--dssi .proj-cover, .proj--about .proj-cover { border-right: 0; border-bottom: 1px solid var(--p-line); }
+      .dream-prize { width: 92px; height: 92px; }
+      .dream-prize b { font-size: 1.4rem; }
+      .proj--dssi .proj-cover, .proj--about .proj-cover, .proj--dream .proj-cover { border-right: 0; border-bottom: 1px solid var(--p-line); }
       .credit-chip { margin: .5rem 0 0; }
       .proj-rows > div { grid-template-columns: 1fr; gap: .6rem; }
       .sub-head { display: block; }
@@ -1090,7 +1139,7 @@
 
       <!-- Projects -->
       <div class="sub-head reveal">
-        <h3><span data-i18n="proj.head">프로젝트</span><span class="count">04</span></h3>
+        <h3><span data-i18n="proj.head">프로젝트</span><span class="count">05</span></h3>
         <p data-i18n="proj.headSub">직접 만들고, 팀으로 겨루는 중.</p>
       </div>
       <div class="projects">
@@ -1218,6 +1267,57 @@
               </dd></div>
               <div><dt data-i18n="proj.kField">분야</dt><dd class="pills"><span data-i18n="proj.tDesign">디자인</span><span>WEB</span><span data-i18n="proj.tSchool">학교</span></dd></div>
               <div><dt data-i18n="proj.kLink">링크</dt><dd><a class="proj-link" href="https://about.dssi.kr/" target="_blank" rel="noopener">about.dssi.kr <span class="round">↗</span></a></dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="proj proj--dream reveal" id="proj-dream">
+          <div class="proj-cover">
+            <span class="proj-status"><span class="dot"></span><span data-i18n="p5.status">팀으로 참가 중</span></span>
+            <div class="dream-prize"><small data-i18n="p5.prizeK">총상금</small><b data-i18n="p5.prizeN">3,000</b><small data-i18n="p5.prizeU">만 원</small></div>
+            <div class="proj-mark">
+              <span class="dream-plate">
+                <img src="assets/logos/org-moe.svg" alt="교육부 Ministry of Education">
+                <span class="sep" aria-hidden="true"></span>
+                <img class="kosaf" src="assets/logos/org-kosaf.png" alt="한국장학재단 Korea Student Aid Foundation">
+              </span>
+            </div>
+            <div>
+              <h4 class="proj-title">AI 온이음<br><span class="hl">DREAM</span> <span data-i18n="p5.titleB">챌린지</span></h4>
+              <p class="proj-sub" data-i18n="p5.sub">내 주변과 사회의 문제를 AI로 풀어라 · 고등학생 AI 활용 경진대회</p>
+            </div>
+          </div>
+          <div class="proj-body">
+            <p class="proj-desc" data-i18n="p5.desc">교육부와 한국장학재단이 주관하는 고등학생 대상 AI 활용 경진대회예요. ‘내 주변과 사회의 문제를 AI로 풀어라’를 주제로, AI 온이음 플랫폼 BAZE를 활용해 해결책을 직접 구현해요. 서울독일학교 팀의 팀원으로 참가하고 있어요.</p>
+            <dl class="proj-rows">
+              <div><dt data-i18n="proj.kPeriod">기간</dt><dd data-i18n="p5.period">2026.11 — 현재 · 참가 중</dd></div>
+              <div><dt data-i18n="proj.kRole">내 역할</dt><dd data-i18n="p5.role">팀원 · 서울독일학교 팀으로 참가 중</dd></div>
+              <div><dt data-i18n="proj.kWith">함께한 곳</dt><dd>
+                <dl class="credits">
+                  <div><dt data-i18n="proj.cHostOrg">주최 · 주관</dt><dd>
+                    <a href="https://www.moe.go.kr/" target="_blank" rel="noopener"><img class="xl" src="assets/logos/org-moe.svg" alt="교육부"></a>
+                    <a href="https://www.kosaf.go.kr/" target="_blank" rel="noopener"><img class="lg" src="assets/logos/org-kosaf.png" alt="한국장학재단"></a>
+                  </dd></div>
+                  <div><dt data-i18n="proj.cOps">운영</dt><dd>
+                    <a href="https://dream-challenge.baze.cloud/" target="_blank" rel="noopener"><img class="xl" src="assets/logos/org-mindlogic.svg" alt="마인드로직 Mindlogic"></a>
+                  </dd></div>
+                  <div><dt data-i18n="proj.cPlatform">플랫폼</dt><dd>
+                    <a href="https://dream-challenge.baze.cloud/" target="_blank" rel="noopener"><img src="assets/logos/baze.png" alt="BAZE"></a>
+                  </dd></div>
+                  <div><dt data-i18n="proj.cSchool">학교</dt><dd>
+                    <a class="school" href="https://www.dsseoul.org/" target="_blank" rel="noopener"><img class="xl" src="assets/logos/dsseoul-gate.png" alt="서울독일학교"><small>서울독일학교<span>Deutsche Schule Seoul International</span></small></a>
+                  </dd></div>
+                </dl>
+              </dd></div>
+              <div><dt data-i18n="proj.kAward">시상</dt><dd class="award-line"><span class="medal" data-i18n="p5.medal">대상 · 교육부 장관상</span><span data-i18n="p5.award">총상금 3,000만 원 · 본선 12팀 전원 시상</span></dd></div>
+              <div><dt data-i18n="proj.kSchedule">일정</dt><dd><ol class="dream-steps">
+                <li class="now"><b>11.24 — 12.31</b><span data-i18n="p5.s1">신청 접수</span></li>
+                <li><b>1.11</b><span data-i18n="p5.s2">서류 심사 발표</span></li>
+                <li><b>1.12 — 1.31</b><span data-i18n="p5.s3">멘토링 · 고도화</span></li>
+                <li><b>2.4</b><span data-i18n="p5.s4">본선 발표 · 시상식</span></li>
+              </ol></dd></div>
+              <div><dt data-i18n="proj.kField">분야</dt><dd class="pills"><span data-i18n="proj.tComp">대회</span><span>AI</span><span>TEAM</span></dd></div>
+              <div><dt data-i18n="proj.kLink">링크</dt><dd><a class="proj-link" href="https://dream-challenge.baze.cloud/" target="_blank" rel="noopener">dream-challenge.baze.cloud <span class="round">↗</span></a></dd></div>
             </dl>
           </div>
         </article>
@@ -1481,6 +1581,13 @@
         'proj.public': 'Live', 'proj.cService': 'Service', 'proj.cMaker': 'Made by', 'proj.tDesign': 'Design',
         'p4.sub': 'Intro site for DSSI DASHBOARD · web design',
         'p4.desc': 'A website that introduces DSSI DASHBOARD to students and teachers seeing it for the first time. It walks through the overview, screen tour, vocabulary AI, accounts and features, campus photos, speed and security, sign-up and FAQ — in Korean, English and German. I designed the site.',
+        'proj.cHostOrg': 'Hosted & organized by', 'proj.cOps': 'Operated by', 'proj.kAward': 'Awards', 'proj.kSchedule': 'Schedule',
+        'p5.status': 'Competing as a team', 'p5.prizeK': 'Total prize', 'p5.prizeU': 'million KRW', 'p5.prizeN': '30', 'p5.titleB': 'Challenge',
+        'p5.sub': 'Solve problems around you and in society with AI · AI competition for high school students',
+        'p5.desc': 'An AI competition for high school students hosted by the Ministry of Education and the Korea Student Aid Foundation. Under the theme “Solve the problems around you and in society with AI”, teams build real solutions on BAZE, the AI On-Ieum platform. I’m taking part as a member of our team from the German School Seoul.',
+        'p5.period': '2026.11 — now · competing', 'p5.role': 'Team member · competing with the DSSI team',
+        'p5.medal': 'Grand prize · Minister of Education Award', 'p5.award': 'Total prize KRW 30 million · all 12 finalist teams awarded',
+        'p5.s1': 'Applications', 'p5.s2': 'Screening results', 'p5.s3': 'Mentoring · refinement', 'p5.s4': 'Final pitch · awards',
         'p4.period': '2026 · live', 'p4.role': 'Designed the intro site', 'p4.credit': 'Design: Benjamin (Gwanhyeon An)',
         'ach.boardHead': 'Licenses &amp; awards', 'ach.boardSub': 'What I’ve earned — and room for more.',
         'ach.title': 'A growing record.<br><em>What I’ve built, what I’ve earned, and room for more.</em>',
@@ -1585,6 +1692,13 @@
         'proj.public': 'Online', 'proj.cService': 'Dienst', 'proj.cMaker': 'Umsetzung', 'proj.tDesign': 'Design',
         'p4.sub': 'Infoseite zu DSSI DASHBOARD · Webdesign',
         'p4.desc': 'Eine Website, die DSSI DASHBOARD Schüler:innen und Lehrkräften vorstellt, die es zum ersten Mal sehen: Überblick, Rundgang durch die Ansichten, Vokabel-KI, Konten und Funktionen, Schulfotos, Tempo und Sicherheit, Registrierung und FAQ – auf Koreanisch, Englisch und Deutsch. Ich war für das Design der Website verantwortlich.',
+        'proj.cHostOrg': 'Veranstalter', 'proj.cOps': 'Durchführung', 'proj.kAward': 'Preise', 'proj.kSchedule': 'Zeitplan',
+        'p5.status': 'Im Team dabei', 'p5.prizeK': 'Preisgeld', 'p5.prizeU': 'Mio. KRW', 'p5.prizeN': '30', 'p5.titleB': 'Challenge',
+        'p5.sub': 'Probleme im eigenen Umfeld und in der Gesellschaft mit KI lösen · KI-Wettbewerb für Oberstufenschüler:innen',
+        'p5.desc': 'Ein KI-Wettbewerb für Oberstufenschüler:innen, veranstaltet vom koreanischen Bildungsministerium und der Korea Student Aid Foundation. Unter dem Motto „Löse Probleme in deinem Umfeld und in der Gesellschaft mit KI“ setzen Teams echte Lösungen auf BAZE um, der Plattform von AI On-Ieum. Ich bin Mitglied unseres Teams der Deutschen Schule Seoul International.',
+        'p5.period': '11/2026 — heute · im Wettbewerb', 'p5.role': 'Teammitglied · im Team der DSSI',
+        'p5.medal': 'Hauptpreis · Preis des Bildungsministers', 'p5.award': 'Preisgeld insgesamt 30 Mio. KRW · alle 12 Finalteams werden ausgezeichnet',
+        'p5.s1': 'Anmeldung', 'p5.s2': 'Ergebnis der Vorauswahl', 'p5.s3': 'Mentoring · Ausbau', 'p5.s4': 'Finale · Preisverleihung',
         'p4.period': '2026 · online', 'p4.role': 'Design der Infoseite', 'p4.credit': 'Design: Benjamin (Gwanhyeon An)',
         'ach.boardHead': 'Lizenzen &amp; Preise', 'ach.boardSub': 'Was ich erreicht habe – und Platz für mehr.',
         'ach.title': 'Eine wachsende Liste.<br><em>Was ich gebaut und erreicht habe – und Platz für mehr.</em>',
