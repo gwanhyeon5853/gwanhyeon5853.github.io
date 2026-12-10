@@ -1,7 +1,7 @@
 /* GA. — 배경음 엔진. 오디오 파일 없이 Web Audio API 로 그 자리에서 합성한다.
    분위기: 차분하고 평온한 라운지 앰비언트 — 따뜻한 패드 · 부드러운 일렉트릭 피아노 · 낮은 베이스 · 멀리서 들리는 파도.
    D 메이저(maj9 · m11 · maj7#11 · sus2) 8코드 진행, 66 BPM, 코드 하나 ≈ 7.3초. 멜로디는 매번 새로 즉흥 연주된다.
-   밖으로 내보내는 것: window.GaSound = { isOn, setOn, toggle, ui, onChange, bands }
+   밖으로 내보내는 것: window.GaSound = { isOn, setOn, toggle, hold, ui, onChange, bands }
    자동 재생 규칙: AudioContext 는 사용자 제스처 안에서만 만든다. 기본은 꺼짐, 켜 둔 상태는 localStorage 'ga-sound' 에 기억. */
 (function (W, D) {
   'use strict';
@@ -250,7 +250,7 @@
 
   /* ---------- 켜기 · 끄기 ---------- */
   var on = loadOn(), ctx = null, G = null, E = null, playing = false, timer = 0, tOff = 0, tVis = 0;
-  var subs = [], lastGest = -1e9, lastWake = -1e9, hoverAt = 0, fbuf = null;
+  var subs = [], lastGest = -1e9, lastWake = -1e9, hoverAt = 0, fbuf = null, held = false;
 
   function fade(param, v, sec) {
     var t = ctx.currentTime;
@@ -293,7 +293,7 @@
       E.start(ctx.currentTime + 0.08);
       clearInterval(timer); timer = setInterval(loop, TICK_MS); loop();
     }
-    fade(G.music.gain, 1, 2.5);
+    fade(G.music.gain, held ? 0 : 1, 2.5);
   }
   function halt() {
     clearInterval(timer); timer = 0;
@@ -436,6 +436,11 @@
     isOn: function () { return on; },
     setOn: setOn,
     toggle: function () { return setOn(!on); },
+    // 인트로의 클럽 비트가 나오는 동안 배경음을 잠시 무음으로 붙잡아 둔다(hold(true)) → 끝나면 hold(false) 로 천천히 들어옴
+    hold: function (v, sec) {
+      held = !!v;
+      if (ctx && G && playing) fade(G.music.gain, held ? 0 : 1, sec || (held ? 0.3 : 3));
+    },
     ui: ui,
     onChange: function (cb) {
       if (typeof cb !== 'function') return noop;

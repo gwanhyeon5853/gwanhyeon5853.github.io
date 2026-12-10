@@ -15,13 +15,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
   <script>
-    // 처음 들어올 때 약 3초 인트로(assets/js/ga-hero.js). 움직임 줄이기 설정이거나 #주소로 바로 온 경우엔 건너뜀
+    // 처음 들어올 때 약 5초 인트로(assets/js/ga-hero.js + 클럽 비트 ga-club.js). 움직임 줄이기 설정이거나 #주소로 바로 온 경우엔 건너뜀
     (function (d) {
       try {
         if (matchMedia('(prefers-reduced-motion: reduce)').matches || location.hash) return;
         d.classList.add('intro-on');
         if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-        setTimeout(function () { d.classList.remove('intro-on'); }, 7000);
+        setTimeout(function () { if (!window.GaIntroRunning) d.classList.remove('intro-on'); }, 7000);
       } catch (e) {}
     })(document.documentElement);
   </script>
@@ -211,7 +211,7 @@
     .intro::after { background: radial-gradient(ellipse 42% 48% at 50% 36%, rgba(58, 72, 255, .2), transparent 72%); }
     .intro-fig { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; }
     .intro-words {
-      position: absolute; z-index: 2; left: 0; right: 0; bottom: max(6vh, 30px);
+      position: absolute; z-index: 2; left: 0; right: 0; bottom: max(10vh, 64px);
       display: flex; flex-direction: column; align-items: center;
       pointer-events: none;
       transition: transform .8s var(--ease), opacity .6s ease, filter .6s ease;
@@ -220,6 +220,33 @@
     .intro-line { display: flex; align-items: flex-end; justify-content: center; gap: clamp(8px, 1.6vw, 26px); }
     .intro-line + .intro-line { margin-top: calc(-.012 * min(100vw, 1600px)); }
     .intro-words canvas { display: block; }
+    /* 킥(박)마다 글씨와 빛이 살짝 튄다 — --kick 은 ga-hero.js 가 매 프레임 넣어 줌 */
+    .intro-words { transform: scale(calc(1 + var(--kick, 0) * .022)); }
+    .intro::after { opacity: calc(.55 + var(--kick, 0) * .45); }
+    .intro-ui {
+      position: absolute; z-index: 4; left: var(--margin); right: var(--margin); bottom: calc(var(--margin) * .7 + 14px);
+      display: flex; justify-content: center; align-items: center; pointer-events: none;
+    }
+    .intro-ui button { pointer-events: auto; font: 500 .7rem/1 "Geist Mono", ui-monospace, monospace; letter-spacing: .16em; text-transform: uppercase; }
+    .intro-sound {
+      display: inline-flex; align-items: center; gap: .6rem; padding: .62rem 1rem; border-radius: 999px;
+      color: #fff; background: rgba(255,255,255,.07); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2);
+      opacity: 0; transition: opacity .5s ease, background .3s, box-shadow .3s;
+    }
+    .intro.snd-ask .intro-sound, .intro.snd-on .intro-sound { opacity: 1; }
+    .intro.snd-ask .intro-sound { animation: askPulse 1.6s ease-in-out infinite; }
+    @keyframes askPulse { 50% { box-shadow: inset 0 0 0 1px rgba(255,255,255,.45), 0 0 18px rgba(143, 220, 255, .35); } }
+    .intro-sound .eq { display: flex; align-items: flex-end; gap: 2px; height: 11px; }
+    .intro-sound .eq i { width: 2px; height: 3px; border-radius: 1px; background: #9be6ff; }
+    .intro.snd-on .intro-sound .eq i { animation: eq .48s ease-in-out infinite alternate; }
+    .intro.snd-on .intro-sound .eq i:nth-child(2) { animation-delay: -.12s; background: #fff; }
+    .intro.snd-on .intro-sound .eq i:nth-child(3) { animation-delay: -.3s; background: #ff8fdc; }
+    .intro.snd-on .intro-sound .eq i:nth-child(4) { animation-delay: -.2s; }
+    @keyframes eq { to { height: 11px; } }
+    .intro-sound .on, .intro.snd-on .intro-sound .ask { display: none; }
+    .intro.snd-on .intro-sound .on { display: inline; }
+    .intro-skip { position: absolute; right: 0; color: rgba(255,255,255,.55); padding: .62rem 0 .62rem 1rem; transition: color .3s; }
+    .intro-skip:hover { color: #fff; }
     .w-sky { filter: drop-shadow(0 0 3px rgba(130, 225, 255, .95)) drop-shadow(0 0 16px rgba(56, 170, 255, .65)); }
     .w-pink { filter: drop-shadow(0 0 3px rgba(255, 140, 225, .95)) drop-shadow(0 0 16px rgba(255, 56, 170, .65)); }
     .intro-meta {
@@ -232,13 +259,14 @@
     .intro-bar { position: absolute; z-index: 3; left: var(--margin); right: var(--margin); bottom: calc(var(--margin) * .7); height: 1px; background: rgba(255,255,255,.1); }
     .intro-bar i { display: block; height: 100%; background: linear-gradient(90deg, #7fdcff, #fff 50%, #ff7fd6); transform: scaleX(0); transform-origin: left; }
     .intro.run .intro-meta { animation: introMeta 1s ease .25s forwards; }
-    .intro.run .intro-bar i { animation: introBar 2.7s linear forwards; }
+    .intro.run .intro-bar i { animation: introBar 5s linear forwards; }
     @keyframes introMeta { to { opacity: 1; } }
     @keyframes introBar { to { transform: none; } }
     .intro.out { opacity: 0; pointer-events: none; transition: opacity .9s ease .15s; }
+    .intro.out .intro-ui { opacity: 0; transition: opacity .3s; }
     .intro.out .intro-words { transform: translateY(-4vh); opacity: 0; filter: blur(6px); }
 
-    /* ---------- Hero (검정 배경 + 파티클 남자 전신) ---------- */
+    /* ---------- Hero (검정 배경 · 왼쪽 이름과 소개 · 오른쪽 팔짱 낀 파티클 남자) ---------- */
     .hero {
       position: relative;
       isolation: isolate;
@@ -251,7 +279,7 @@
       gap: 3rem;
       background: #000;
       color: var(--white);
-      --fx: 67%;
+      --fx: 71%;
     }
     .hero::before, .hero::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; }
     .hero::before { background: radial-gradient(ellipse 30% 50% at var(--fx) 48%, rgba(52, 66, 255, .22), transparent 72%); }
@@ -268,7 +296,7 @@
     }
     .hero-name {
       font-family: var(--font-display);
-      font-size: var(--text-xl);
+      font-size: clamp(3rem, 8.1vw, 12rem);
       font-weight: 800;
       line-height: .82;
       letter-spacing: -.055em;
@@ -286,8 +314,8 @@
     /* 인트로가 도는 동안엔 첫 화면 애니메이션을 멈춰 두었다가, 인트로가 걷히면 시작 */
     html.intro-on .hero-name span, html.intro-on .hero-top, html.intro-on .hero-bottom { animation-play-state: paused; }
 
-    /* 파티클 남자(전신): assets/js/ga-hero.js — 'GWANHYEON' 앞, 'AN.' 뒤 */
-    .hero-fig { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; pointer-events: none; }
+    /* 파티클 남자(팔짱): assets/js/ga-hero.js — 화면 오른쪽을 채운다 */
+    .hero-fig { position: absolute; top: 0; bottom: 0; left: 42%; z-index: 2; width: 58%; height: 100%; pointer-events: none; }
     .hero.no-gl .hero-fig { display: none; }
     .hero-bottom {
       display: flex;
@@ -955,7 +983,8 @@
       .nav { display: none; }
       .hero { gap: 1.5rem; }
       .hero { --fx: 50%; }
-      .hero-fig { position: relative; inset: auto; flex: 1 0 auto; height: auto; min-height: 56svh; margin: -6vw calc(-1 * var(--margin)) -2rem; width: calc(100% + 2 * var(--margin)); }
+      .hero-name { font-size: 16.2vw; }
+      .hero-fig { position: relative; inset: auto; left: auto; flex: 1 0 auto; height: auto; min-height: 62svh; margin: -2vw calc(-1 * var(--margin)) -2rem; width: calc(100% + 2 * var(--margin)); }
       .hero-bottom { max-width: none; }
       .section-head, .langs { display: block; }
       .section-head .label { display: block; margin-bottom: 1rem; }
@@ -1001,11 +1030,11 @@
 </head>
 <body>
 
-  <!-- 인트로(약 3초) — 클릭 · 키 · 휠로 건너뛰기 -->
-  <div class="intro" aria-hidden="true">
-    <canvas class="intro-fig"></canvas>
-    <div class="intro-meta"><span>Gwanhyeon An</span><span>Portfolio — 2026</span></div>
-    <div class="intro-words">
+  <!-- 인트로(약 5초) — 아무 데나 누르면 소리, SKIP · 스크롤 · Esc 로 건너뛰기 -->
+  <div class="intro">
+    <canvas class="intro-fig" aria-hidden="true"></canvas>
+    <div class="intro-meta" aria-hidden="true"><span>Gwanhyeon An</span><span>Portfolio — 2026</span></div>
+    <div class="intro-words" role="img" aria-label="$tudy Hard and Party Harder.">
       <div class="intro-line">
         <canvas class="w-sky" data-word="$tudy Hard" data-color="#9be6ff"></canvas>
         <canvas class="w-and" data-word="and" data-solid data-delay=".25" data-color="#ffffff"></canvas>
@@ -1014,7 +1043,11 @@
         <canvas class="w-pink" data-word="Party Harder." data-delay=".4" data-color="#ff8fdc"></canvas>
       </div>
     </div>
-    <div class="intro-bar"><i></i></div>
+    <div class="intro-ui">
+      <button type="button" class="intro-sound"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="ask">Tap for sound</span><span class="on">Sound on</span></button>
+      <button type="button" class="intro-skip">Skip ↓</button>
+    </div>
+    <div class="intro-bar" aria-hidden="true"><i></i></div>
   </div>
 
   <header class="header">
@@ -1482,6 +1515,7 @@
   </footer>
 
   <script src="assets/js/ga-sound.js"></script>
+  <script src="assets/js/ga-club.js"></script>
   <script src="assets/js/ga-hero.js"></script>
   <script>
     /* ---------- i18n: Korean text lives in the HTML; English and German are here ---------- */
@@ -1872,13 +1906,13 @@
       });
     }
 
-    /* ---------- 첫 화면: 파티클 남자(전신) — 인트로가 걷히면 모여들며 나타남 ---------- */
+    /* ---------- 첫 화면: 팔짱 낀 파티클 남자 — 인트로가 걷히면 모여들며 나타남 ---------- */
     (function () {
       const hero = document.querySelector('.hero'), cv = hero && hero.querySelector('.hero-fig');
       if (!cv) return;
       const begin = () => {
         let f = null;
-        try { if (window.GaFigure && window.GaFigure.supported()) f = window.GaFigure.create(cv, { frame: 'full', shift: () => (innerWidth > 900 ? 0.34 : 0), interactive: true }); } catch (e) { f = null; }
+        try { if (window.GaFigure && window.GaFigure.supported()) f = window.GaFigure.create(cv, { pose: 'cross', yaw: -0.22, interactive: true }); } catch (e) { f = null; }
         if (!f) { hero.classList.add('no-gl'); return; }
         f.start().assemble(1, 1.7);
         new IntersectionObserver(([e]) => f.setVisible(e.isIntersecting)).observe(hero);
