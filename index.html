@@ -284,16 +284,16 @@
       gap: 1rem;
       color: var(--dark-grey);
     }
+    /* 가로 화면(노트북 · 컴퓨터 · 가로 아이패드): 이름은 왼쪽 절반 안에 다 보이고, 사진은 오른쪽 절반 — 서로 안 겹친다 */
     .hero-name {
       font-family: var(--font-display);
-      font-size: var(--text-xl);
+      font-size: clamp(3rem, 8.2vw, 12rem);
       font-weight: 800;
       line-height: .82;
       letter-spacing: -.055em;
       text-transform: uppercase;
     }
-    .hero-mask { overflow: hidden; position: relative; z-index: 1; }
-    .hero-mask.front { z-index: 3; }
+    .hero-mask { overflow: hidden; position: relative; z-index: 3; }
     .hero-name span { display: block; transform: translateY(105%); animation: rise 1.2s var(--ease) forwards; }
     .hero-mask:nth-child(2) span { animation-delay: .12s; }
     .hero-name .blue { color: var(--blue); }
@@ -303,13 +303,13 @@
     /* 인트로가 도는 동안엔 첫 화면 애니메이션을 멈춰 두었다가, 인트로가 걷히면 시작 */
     html.intro-on .hero-name span, html.intro-on .hero-figure img, html.intro-on .hero-orb::before { animation-play-state: paused; }
 
-    /* 누끼 사진: 'GWANHYEON' 앞, 'AN.' 뒤 */
+    /* 누끼 사진: 화면 오른쪽 절반(이름 뒤로 가지 않게) */
     .hero-figure, .hero-orb {
       position: absolute;
       z-index: 2;
-      right: clamp(0rem, 6vw, 8rem);
+      right: clamp(0rem, 4vw, 6rem);
       bottom: 0;
-      height: min(96svh, 74vw);
+      height: min(94svh, 54vw);
       aspect-ratio: 1728 / 2092;
       pointer-events: none;
       will-change: transform;
@@ -1032,19 +1032,23 @@
       .hobbies { grid-template-columns: repeat(2, 1fr); }
       .board { grid-template-columns: repeat(2, 1fr); }
     }
-    @media (max-width: 900px) {
-      .nav { display: none; }
+    /* 휴대폰 · 세로 아이패드: 이름(화면 폭에 꽉) → 사진 → 소개 순서로 위아래 */
+    @media (max-width: 900px), (max-aspect-ratio: 5/6) {
       .hero { gap: 1.5rem; }
+      .hero-name { font-size: 16.4vw; }
       .hero-orb { display: none; }
       .hero-figure {
         position: relative;
         right: auto;
         align-self: center;
         height: auto;
-        width: min(100%, 460px);
-        margin: -14vw 0 0;
+        width: min(100%, 600px);
+        margin: max(-14vw, -60px) 0 0;
       }
       .hero-bottom { max-width: none; }
+    }
+    @media (max-width: 900px) {
+      .nav { display: none; }
       .section-head, .langs { display: block; }
       .section-head .label { display: block; margin-bottom: 1rem; }
       .langs h3 { margin-bottom: 1.2rem; }
@@ -1586,9 +1590,9 @@
   </footer>
 
   <!-- ?v= : 고칠 때마다 숫자를 바꿔서 브라우저가 옛 파일을 쓰지 않게 -->
-  <script src="assets/js/ga-sound.js?v=20261210c"></script>
-  <script src="assets/js/ga-club.js?v=20261210c"></script>
-  <script src="assets/js/ga-hero.js?v=20261210c"></script>
+  <script src="assets/js/ga-sound.js?v=20261210d"></script>
+  <script src="assets/js/ga-club.js?v=20261210d"></script>
+  <script src="assets/js/ga-hero.js?v=20261210d"></script>
   <script>
     /* ---------- i18n: Korean text lives in the HTML; English and German are here ---------- */
     const DICT = {
@@ -1983,7 +1987,7 @@
     /* ---------- Subtle photo parallax ---------- */
     const fig = document.querySelector('.hero-figure');
     const orb = document.querySelector('.hero-orb');
-    if (fig && !matchMedia('(prefers-reduced-motion: reduce)').matches && innerWidth > 900) {
+    if (fig && !matchMedia('(prefers-reduced-motion: reduce)').matches && !matchMedia('(max-width: 900px), (max-aspect-ratio: 5/6)').matches) {
       addEventListener('scroll', () => {
         const y = Math.min(scrollY, innerHeight);
         fig.style.transform = `translateY(${y * 0.12}px)`;

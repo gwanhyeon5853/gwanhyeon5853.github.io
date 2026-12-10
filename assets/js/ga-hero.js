@@ -555,8 +555,8 @@
       gl.uniformMatrix4fv(U.uM, false, mats);
       gl.uniformMatrix4fv(U.uView, false, new Float32Array(view));
       gl.uniformMatrix4fv(U.uProj, false, new Float32Array(mPersp(fov, asp, 0.1, 30)));
-      // 작은 화면에서는 같은 크기 점이 좁은 곳에 몰려 하얗게 뭉개진다 → 화면에 덮이는 정도(cov)에 맞춰 점 크기 · 밝기를 줄인다
-      var ppm = H_ / (2 * th * dist), cov = bld.count * fr.size * fr.size * DPR * DPR / (ppm * ppm), fk = Math.min(1, 0.9 / Math.max(cov, 1e-3));
+      // 작은 화면에선 점이 몰려 하얗게 뭉개지고, 큰 화면(아이패드 등)에선 듬성듬성해진다 → 화면에 덮이는 정도(cov)에 맞춰 점 크기 · 밝기를 조절
+      var ppm = H_ / (2 * th * dist), cov = bld.count * fr.size * fr.size * DPR * DPR / (ppm * ppm), fk = Math.min(2, 0.9 / Math.max(cov, 1e-3));
       gl.uniform1f(U.uTime, t); gl.uniform1f(U.uSize, fr.size * Math.pow(fk, 0.3)); gl.uniform1f(U.uDpr, DPR); gl.uniform1f(U.uRef, dist);
       gl.uniform1f(U.uAsm, asm); gl.uniform1f(U.uAspect, asp); gl.uniform1f(U.uMouseAmt, mouse.amt); gl.uniform2f(U.uMouse, mouse.x, mouse.y); gl.uniform1f(U.uBig, mouse.big);
       gl.uniform1f(U.uCut, fr.cut || -9);
