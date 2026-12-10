@@ -1,8 +1,8 @@
 /* GA. — 첫 화면 그래픽
-   1) GaFigure: 빛나는 파티클로 만든 남자(WebGL2) — 흰 볼캡 · 선글라스 · 콧수염 · 금 귀걸이, 검정 수트 · 금시계.
+   1) GaFigure: 빛나는 파티클로 만든 남자(WebGL2) — 짧은 머리 · 선글라스 · 콧수염 · 금 귀걸이, 검정 수트 · 금시계.
       사람 스캔 파일 없이, 타원체 · 캡슐 · 도넛 · 회전체를 이어 붙인 몸의 표면에서 점을 뽑아 만든다(전부 이 파일 안에서 계산).
       자세 두 가지: 'dance' — 두 팔을 90도로 들고 손을 활짝 편 채 비트에 맞춰 위아래로 펌핑(인트로, 가슴까지)
-                   'cross' — 팔짱 끼고 가만히 선 모습(첫 화면 오른쪽)
+                   'cross' — 팔짱 끼고 가만히 선 모습(페이지 맨 아래)
    2) GaDots: 글자를 LED 도트로 바꿔 아래에서 위로 떠오르게 그린다.
    3) 인트로(약 5초): 클럽 비트(assets/js/ga-club.js)에 맞춰 춤추는 남자 + "$tudy Hard and Party Harder." → 첫 화면으로. */
 (function (W, D) {
@@ -41,10 +41,10 @@
 
   /* =====================================================================
      몸 모델 — 단위 미터, y 위 · z 앞(보는 사람 쪽) · +x 화면 오른쪽(= 본인 왼쪽, 시계 찬 팔)
-     재질: 0 피부 · 1 수트 · 2 셔츠 · 3 넥타이 · 4 금 · 5 시계판 · 6 선글라스 렌즈 · 7 머리카락 · 8 구두 · 9 라펠 · 10 흰 모자 · 11 콧수염
+     재질: 0 피부 · 1 수트 · 2 셔츠 · 3 넥타이 · 4 금 · 5 시계판 · 6 선글라스 렌즈 · 7 머리카락 · 8 구두 · 9 라펠 · 10 흰 모자(지금은 안 씀) · 11 콧수염 · 12 머리카락 결(밝은 가닥)
      뼈대: 0 몸통 · 1 머리 · 2 위팔(+x) · 3 위팔(-x) · 4 아래팔(+x) · 5 아래팔(-x) · 6 다리(+x) · 7 다리(-x)
      ===================================================================== */
-  var SK = 0, SU = 1, SH = 2, TI = 3, GO = 4, DI = 5, LE = 6, HA = 7, SO = 8, LA = 9, CA = 10, MU = 11;
+  var SK = 0, SU = 1, SH = 2, TI = 3, GO = 4, DI = 5, LE = 6, HA = 7, SO = 8, LA = 9, CA = 10, MU = 11, HS = 12;
   var SHX = 0.205, SHY = 1.41, ELX = 0.49, NECK = [0, 1.5, 0], HIP = [0, 0.95, 0];
 
   function ell(c, r, o) { var p = { t: 'e', c: c, r: r }; for (var k in o) p[k] = o[k]; return p; }
@@ -115,7 +115,7 @@
       cut: function (p) { return p[2] > 0.03 && Math.abs(p[0]) < 0.014; }
     }));
 
-    /* ---------- 머리(볼캡 · 선글라스 · 콧수염 · 금 귀걸이) — 몸에 비해 살짝 작게(8등신 느낌) ---------- */
+    /* ---------- 머리(짧은 머리 · 선글라스 · 콧수염 · 금 귀걸이) — 몸에 비해 살짝 작게(8등신 느낌) ---------- */
     var hk = 0.95, HB = 1.56;
     function hp(x, y, z) { return [x * hk, HB + (y - HB) * hk, z * hk]; }
     function hr(a, b, c) { return [a * hk, b * hk, c * hk]; }
@@ -138,13 +138,31 @@
       add(cap(hp(s * 0.059, 1.657, 0.083), hp(s * 0.083, 1.655, 0.004), 0.0026 * hk, 0.0024 * hk, { mat: GO, bone: 1, w: 1, dens: 3, overlay: true }));
     });
     add(cap(hp(-0.011, 1.657, 0.099), hp(0.011, 1.657, 0.099), 0.0028 * hk, 0.0028 * hk, { mat: GO, bone: 1, w: 1, dens: 3, overlay: true }));
-    add(ell(hp(0, 1.712, -0.012), hr(0.091, 0.086, 0.1), { mat: CA, bone: 1, w: 1, dens: 1.15, cut: function (p) { return p[1] < hy(1.69); } }));
-    add(ell(hp(0, 1.698, 0.104), hr(0.081, 0.0075, 0.066), { mat: CA, bone: 1, w: 1, dens: 1.4, cut: function (p) { return p[2] < 0.046 * hk; } }));
-    add(ell(hp(0, 1.799, -0.012), hr(0.01, 0.0055, 0.01), { mat: CA, bone: 1, w: 1, dens: 3, overlay: true }));
-    add(ell(hp(0, 1.66, -0.024), hr(0.086, 0.052, 0.094), {
-      mat: HA, bone: 1, w: 1, dens: 1.1,
-      cut: function (p) { return p[2] > 0.025 * hk || p[1] < hy(1.618); }
-    }));
+    // 짧은 머리(사진처럼): 위는 살짝 볼륨 · 옆과 뒤는 짧게 · 앞머리가 이마를 반쯤 덮는다. 머리카락은 어두운 색 + 결마다 반짝임
+    function hairCut(p) {
+      var y = HB + (p[1] - HB) / hk, fz = (p[2] / hk + 0.012) / 0.1;
+      var hl = 1.61 + 0.055 * smooth(-0.8, -0.15, fz);   // 뒤(목덜미) → 옆(귀 위)
+      hl += (1.69 - hl) * smooth(0.4, 0.62, fz);          // 앞: 이마 중간까지
+      return y < hl;
+    }
+    var hair = { mat: HA, bone: 1, w: 1, dens: 1.5, fuzz: 0.0035 };
+    var fringeCut = function (p) { return p[1] < hy(1.684); };
+    var scalp = add(ell(hp(0, 1.692, -0.012), hr(0.0885, 0.097, 0.1), Object.assign({ cut: hairCut }, hair)));
+    var fringe = add(ell(hp(0, 1.712, 0.052), hr(0.072, 0.034, 0.042), Object.assign({ cut: fringeCut }, hair)));
+    // 머리카락 결: 정수리에서 바깥쪽으로 빗어 내린 짧은 가닥(밝은 점 줄) 수백 개를 어두운 바탕 위에 얹는다
+    var RH = rng(1717), crown = hp(0, 1.795, -0.035), strand = { mat: HS, bone: 1, w: 1, dens: 1.15, overlay: true };
+    for (var hs = 0, tries = 0; hs < 620 && tries < 6000; tries++) {
+      var onF = RH() < 0.22, base = onF ? fringe : scalp, sm = sample(base, RH);
+      if ((onF ? fringeCut : hairCut)(sm.p)) continue;
+      var dd = sub3(sm.p, crown), tg = norm3(sub3(dd, mul3(sm.n, dot3(dd, sm.n))));
+      tg = norm3(add3(tg, [(RH() - 0.5) * 0.5, (RH() - 0.5) * 0.3, (RH() - 0.5) * 0.5]));
+      var L = 0.011 + RH() * 0.012, r0 = add3(sm.p, mul3(sm.n, 0.0012));
+      var tip = add3(add3(r0, mul3(tg, L)), mul3(sm.n, 0.0025)), lo = hy(1.683);
+      if (tip[1] < lo && r0[1] > lo) tip = lerp3(r0, tip, (r0[1] - lo) / (r0[1] - tip[1]));   // 앞머리 끝은 선글라스 위에서 멈춤
+      if (tip[1] < lo && sm.p[2] > 0.03) continue;
+      add(cap(r0, tip, 0.0014, 0.0009, strand));
+      hs++;
+    }
 
     /* ---------- 팔 ---------- */
     if (dance) {
@@ -344,6 +362,7 @@
             var bone = typeof pr.bone === 'function' ? pr.bone(p) : pr.bone;
             var w = typeof pr.w === 'function' ? pr.w(p) : pr.w;
             var mat = typeof pr.mat === 'function' ? pr.mat(p, s.n) : pr.mat;
+            if (pr.fuzz) p = add3(p, mul3(s.n, pr.fuzz * R()));
             var dir = randDir(R), o = n * STRIDE;
             out[o] = p[0]; out[o + 1] = p[1]; out[o + 2] = p[2];
             out[o + 3] = s.n[0]; out[o + 4] = s.n[1]; out[o + 5] = s.n[2];
@@ -387,7 +406,7 @@
     'layout(location=0) in vec3 aPos; layout(location=1) in vec3 aNrm; layout(location=2) in vec4 aInfo; layout(location=3) in vec3 aDir;\n' +
     'uniform mat4 uM[8]; uniform mat4 uView; uniform mat4 uProj;\n' +
     'uniform float uTime, uSize, uDpr, uAsm, uAspect, uMouseAmt, uRef, uPass, uCut;\n' +
-    'uniform vec2 uMouse;\n' +
+    'uniform vec2 uMouse; uniform float uBig;\n' +
     'out vec3 vCol; out float vA;\n' +
     'void main(){\n' +
     '  int bone = int(aInfo.x + .5); float w = aInfo.y; int mat = int(aInfo.z + .5); float rnd = aInfo.w;\n' +
@@ -402,8 +421,8 @@
     '  vec4 vp = uView * p; vec3 vn = normalize(mat3(uView) * n); vec3 V = normalize(-vp.xyz);\n' +
     '  vec4 cp = uProj * vp;\n' +
     '  vec2 d = (cp.xy / cp.w - uMouse) * vec2(uAspect, 1.);\n' +
-    '  float f = uMouseAmt * exp(-dot(d, d) / .018);\n' +
-    '  cp.xy += normalize(d + aDir.xy * .8 + 1e-4) * f * .1 * cp.w;\n' +
+    '  float f = uMouseAmt * exp(-dot(d, d) / (.018 + .05 * uBig));\n' +
+    '  cp.xy += normalize(d + aDir.xy * .8 + 1e-4) * f * (.1 + .16 * uBig) * cp.w;\n' +
     '  gl_Position = cp;\n' +
     '  float big = mat == 4 ? 1.35 : (mat == 2 || mat == 10 || mat == 11 ? 1.1 : 1.);\n' +
     '  float ps = uSize * uDpr * uRef / cp.w * big;\n' +
@@ -423,7 +442,8 @@
     '  else if (mat == 4) c = vec3(1., .72, .25) * (.6 + .8 * d1 + .4 * d2) + sp * vec3(1., .95, .75) * 1.8 + glint * vec3(1., .88, .55) * 1.6;\n' +
     '  else if (mat == 5) c = vec3(.01, .01, .03) + sp * vec3(.25, .25, .4);\n' +
     '  else if (mat == 6) c = vec3(.01, .012, .03) + sp * vec3(.8, .9, 1.) * 2. + rim * iri * .9 + d2 * vec3(.08, .03, .14);\n' +
-    '  else if (mat == 7) c = vec3(.05, .03, .16) + d1 * vec3(.2, .18, .55) + d2 * vec3(.45, .15, .55) + rim * iri * .5;\n' +
+    '  else if (mat == 7) c = vec3(.014, .012, .035) + d1 * vec3(.06, .06, .16) + d2 * vec3(.11, .05, .16) + rim * iri * .45;\n' +
+    '  else if (mat == 12) c = vec3(.04, .04, .1) + d1 * vec3(.17, .19, .4) + d2 * vec3(.25, .12, .34) + rim * iri * .42 + sp * vec3(.7, .75, 1.) * .55;\n' +
     '  else if (mat == 8) c = vec3(.01, .01, .02) + sp * vec3(.7, .8, 1.) * 1.5 + rim * iri * .4;\n' +
     '  else if (mat == 10) c = vec3(.4, .43, .58) + d1 * vec3(.42, .46, .52) + d2 * vec3(.32, .24, .42) + rim * iri * .45 + sp * .35;\n' +
     '  else if (mat == 11) c = vec3(.62, .56, .46) + d1 * vec3(.38, .34, .26) + rim * .25;\n' +
@@ -440,8 +460,8 @@
 
   /* 화면 구도: cy 가운데 높이 · h 보이는 높이 · w(세로 화면 wN) 보이는 폭 · cut 이 높이 아래는 어둠 속으로 */
   var FRAMES = {
-    bust: { cy: 1.5, h: 1.0, w: 1.42, wN: 1.28, size: 2.0, bright: 1.1, cut: 1.12 },
-    cross: { cy: 1.47, h: 0.98, w: 0.84, wN: 0.8, size: 1.85, bright: 1.1, cut: 1.07 }
+    bust: { cy: 1.5, cyN: 1.3, h: 1.0, w: 1.42, wN: 1.17, size: 2.0, bright: 1.1, cut: 1.12 },
+    cross: { cy: 1.47, h: 1.06, w: 0.84, wN: 0.74, size: 1.85, bright: 1.1, cut: 1.05 }
   };
 
   /* =====================================================================
@@ -472,11 +492,11 @@
     gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 4, gl.FLOAT, false, S4, 24);
     gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 3, gl.FLOAT, false, S4, 40);
     var U = {};
-    ['uM', 'uView', 'uProj', 'uTime', 'uSize', 'uDpr', 'uAsm', 'uAspect', 'uMouseAmt', 'uMouse', 'uBright', 'uRef', 'uPass', 'uOcc', 'uCut'].forEach(function (k) { U[k] = gl.getUniformLocation(prog, k); });
+    ['uM', 'uView', 'uProj', 'uTime', 'uSize', 'uDpr', 'uAsm', 'uAspect', 'uMouseAmt', 'uMouse', 'uBig', 'uBright', 'uRef', 'uPass', 'uOcc', 'uCut'].forEach(function (k) { U[k] = gl.getUniformLocation(prog, k); });
 
     var fr = opts.frame || (pose === 'cross' ? FRAMES.cross : FRAMES.bust);
     var asm = 0, asmFrom = 0, asmTo = 0, asmT0 = 0, asmDur = 1;
-    var mouse = { x: 9, y: 9, tx: 9, ty: 9, amt: 0, last: 0 };
+    var mouse = { x: 9, y: 9, tx: 9, ty: 9, amt: 0, last: 0, big: 0 };
     var running = false, raf = 0, t0 = now(), visible = true, mats = new Float32Array(128), W_ = 0, H_ = 0, lastT = 0;
     var J = { th: 0, nod: 0, alt: 0, bob: 0, amp: 0 };
 
@@ -512,7 +532,7 @@
       setMats([body, head, body, body, body, body, mI(), mI()]);
       return null;
     }
-    var info = null;
+    var info = null, yawS = null;
     function frame(nw) {
       raf = running ? requestAnimationFrame(frame) : 0;
       if (!visible || D.hidden) return;
@@ -520,11 +540,13 @@
       var t = (nw - t0) / 1000, dt = clamp(t - lastT, 0, 0.1); lastT = t;
       if (asmT0) { var e = clamp((nw - asmT0) / (asmDur * 1000), 0, 1); asm = asmFrom + (asmTo - asmFrom) * (e < 0.5 ? 4 * e * e * e : 1 - Math.pow(-2 * e + 2, 3) / 2); }
       mouse.x += (mouse.tx - mouse.x) * 0.18; mouse.y += (mouse.ty - mouse.y) * 0.18;
-      mouse.amt *= 0.94;
+      mouse.amt *= 0.94; mouse.big *= 0.965;
       var asp = W_ / H_, fov = 26 * Math.PI / 180, th = Math.tan(fov / 2);
       var dist = Math.max(fr.h / 2 / th, (asp < 0.8 && fr.wN ? fr.wN : fr.w) / 2 / (th * asp)) + 0.25;
       var yaw = opts.yaw != null ? opts.yaw : (REDUCE ? 0.12 : 0.13 * Math.sin(t * 0.6));
-      var view = mMul(mT(0, -fr.cy, -dist), mRy(yaw));
+      var cyF = asp < 0.8 && fr.cyN != null ? fr.cyN : fr.cy;
+      yawS = yawS == null ? yaw : yawS + (yaw - yawS) * Math.min(1, dt * 5);
+      var view = mMul(mT(0, -cyF, -dist), mRy(yawS));
       info = pose === 'cross' ? poseCross(t) : poseDance(t, dt);
       gl.viewport(0, 0, W_, H_);
       gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
@@ -536,7 +558,7 @@
       // 작은 화면에서는 같은 크기 점이 좁은 곳에 몰려 하얗게 뭉개진다 → 화면에 덮이는 정도(cov)에 맞춰 점 크기 · 밝기를 줄인다
       var ppm = H_ / (2 * th * dist), cov = bld.count * fr.size * fr.size * DPR * DPR / (ppm * ppm), fk = Math.min(1, 0.9 / Math.max(cov, 1e-3));
       gl.uniform1f(U.uTime, t); gl.uniform1f(U.uSize, fr.size * Math.pow(fk, 0.3)); gl.uniform1f(U.uDpr, DPR); gl.uniform1f(U.uRef, dist);
-      gl.uniform1f(U.uAsm, asm); gl.uniform1f(U.uAspect, asp); gl.uniform1f(U.uMouseAmt, mouse.amt); gl.uniform2f(U.uMouse, mouse.x, mouse.y);
+      gl.uniform1f(U.uAsm, asm); gl.uniform1f(U.uAspect, asp); gl.uniform1f(U.uMouseAmt, mouse.amt); gl.uniform2f(U.uMouse, mouse.x, mouse.y); gl.uniform1f(U.uBig, mouse.big);
       gl.uniform1f(U.uCut, fr.cut || -9);
       gl.uniform1f(U.uBright, fr.bright * Math.pow(fk, 0.4)); gl.uniform1f(U.uOcc, opts.occlude == null ? 0.3 : opts.occlude);
       if (opts.glow !== false) { gl.uniform1f(U.uPass, 1); gl.drawArrays(gl.POINTS, 0, bld.count); }
@@ -556,6 +578,9 @@
         if (opts.interactive && !REDUCE) mouse.amt = Math.min(1, mouse.amt + sp * 6 + 0.04);
       },
       leave: function () { mouse.tx = 9; mouse.ty = 9; },
+      // 톡 건드리기(터치 · 클릭): 그 자리의 점들이 확 흩어졌다가 다시 모인다
+      poke: function (nx, ny, a) { mouse.x = mouse.tx = nx; mouse.y = mouse.ty = ny; mouse.last = now(); if (!REDUCE) { mouse.amt = Math.max(mouse.amt, a == null ? 0.9 : a); mouse.big = 1; } },
+      setYaw: function (v) { opts.yaw = v; },
       destroy: function () {
         api.stop();
         try { gl.deleteBuffer(buf); gl.deleteProgram(prog); var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch (e) { /* 무시 */ }
