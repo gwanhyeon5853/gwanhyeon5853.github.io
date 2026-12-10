@@ -14,6 +14,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+  <script>
+    // 처음 들어올 때 약 3초 인트로(assets/js/ga-hero.js). 움직임 줄이기 설정이거나 #주소로 바로 온 경우엔 건너뜀
+    (function (d) {
+      try {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches || location.hash) return;
+        d.classList.add('intro-on');
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        setTimeout(function () { d.classList.remove('intro-on'); }, 7000);
+      } catch (e) {}
+    })(document.documentElement);
+  </script>
   <style>
     :root {
       --black: #000;
@@ -182,7 +193,52 @@
       padding-bottom: 2px;
     }
 
-    /* ---------- Hero ---------- */
+    /* ---------- Intro (처음 약 3초: 파티클 남자 + 도트 글씨) ---------- */
+    .intro { display: none; }
+    html.intro-on, html.intro-on body { overflow: hidden; }
+    html.intro-on .intro, .intro.out {
+      display: block;
+      position: fixed; inset: 0; z-index: 100;
+      background: #000; color: #fff;
+      overflow: hidden; cursor: pointer;
+    }
+    .intro::before, .intro::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+    .intro::before {
+      background: radial-gradient(circle, rgba(255,255,255,.075) 1px, transparent 1.6px) 0 0 / 14px 14px;
+      -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 30%, transparent 85%);
+      mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 30%, transparent 85%);
+    }
+    .intro::after { background: radial-gradient(ellipse 42% 48% at 50% 36%, rgba(58, 72, 255, .2), transparent 72%); }
+    .intro-fig { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; }
+    .intro-words {
+      position: absolute; z-index: 2; left: 0; right: 0; bottom: max(6vh, 30px);
+      display: flex; flex-direction: column; align-items: center;
+      pointer-events: none;
+      transition: transform .8s var(--ease), opacity .6s ease, filter .6s ease;
+    }
+    @media (max-aspect-ratio: 4/5) { .intro-words { bottom: 17svh; } }
+    .intro-line { display: flex; align-items: flex-end; justify-content: center; gap: clamp(8px, 1.6vw, 26px); }
+    .intro-line + .intro-line { margin-top: calc(-.012 * min(100vw, 1600px)); }
+    .intro-words canvas { display: block; }
+    .w-sky { filter: drop-shadow(0 0 3px rgba(130, 225, 255, .95)) drop-shadow(0 0 16px rgba(56, 170, 255, .65)); }
+    .w-pink { filter: drop-shadow(0 0 3px rgba(255, 140, 225, .95)) drop-shadow(0 0 16px rgba(255, 56, 170, .65)); }
+    .intro-meta {
+      position: absolute; z-index: 3; top: var(--margin); left: var(--margin); right: var(--margin);
+      display: flex; justify-content: space-between; gap: 1rem;
+      font: 500 .72rem/1 "Geist Mono", ui-monospace, monospace;
+      letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.5);
+      opacity: 0;
+    }
+    .intro-bar { position: absolute; z-index: 3; left: var(--margin); right: var(--margin); bottom: calc(var(--margin) * .7); height: 1px; background: rgba(255,255,255,.1); }
+    .intro-bar i { display: block; height: 100%; background: linear-gradient(90deg, #7fdcff, #fff 50%, #ff7fd6); transform: scaleX(0); transform-origin: left; }
+    .intro.run .intro-meta { animation: introMeta 1s ease .25s forwards; }
+    .intro.run .intro-bar i { animation: introBar 2.7s linear forwards; }
+    @keyframes introMeta { to { opacity: 1; } }
+    @keyframes introBar { to { transform: none; } }
+    .intro.out { opacity: 0; pointer-events: none; transition: opacity .9s ease .15s; }
+    .intro.out .intro-words { transform: translateY(-4vh); opacity: 0; filter: blur(6px); }
+
+    /* ---------- Hero (검정 배경 + 파티클 남자 전신) ---------- */
     .hero {
       position: relative;
       isolation: isolate;
@@ -193,12 +249,22 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 3rem;
+      background: #000;
+      color: var(--white);
+      --fx: 67%;
+    }
+    .hero::before, .hero::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+    .hero::before { background: radial-gradient(ellipse 30% 50% at var(--fx) 48%, rgba(52, 66, 255, .22), transparent 72%); }
+    .hero::after {
+      background: radial-gradient(circle, rgba(255,255,255,.07) 1px, transparent 1.6px) 0 0 / 16px 16px;
+      -webkit-mask-image: radial-gradient(ellipse 45% 75% at var(--fx) 50%, #000 20%, transparent 80%);
+      mask-image: radial-gradient(ellipse 45% 75% at var(--fx) 50%, #000 20%, transparent 80%);
     }
     .hero-top {
       display: flex;
       justify-content: space-between;
       gap: 1rem;
-      color: var(--dark-grey);
+      color: rgba(241, 240, 238, .55);
     }
     .hero-name {
       font-family: var(--font-display);
@@ -215,43 +281,14 @@
     .hero-name .blue { color: var(--blue); }
     @keyframes rise { to { transform: none; } }
 
-    .hero-top, .hero-bottom { position: relative; z-index: 3; }
+    .hero-top, .hero-bottom { position: relative; z-index: 3; animation: heroUp 1.2s var(--ease) .45s both; }
+    @keyframes heroUp { from { opacity: 0; transform: translateY(16px); } }
+    /* 인트로가 도는 동안엔 첫 화면 애니메이션을 멈춰 두었다가, 인트로가 걷히면 시작 */
+    html.intro-on .hero-name span, html.intro-on .hero-top, html.intro-on .hero-bottom { animation-play-state: paused; }
 
-    /* 누끼 사진: 'GWANHYEON' 앞, 'AN.' 뒤 */
-    .hero-figure, .hero-orb {
-      position: absolute;
-      z-index: 2;
-      right: clamp(0rem, 6vw, 8rem);
-      bottom: 0;
-      height: min(96svh, 74vw);
-      aspect-ratio: 1728 / 2092;
-      pointer-events: none;
-      will-change: transform;
-    }
-    .hero-figure img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      object-position: bottom center;
-      opacity: 0;
-      transform: translateY(5%) scale(.98);
-      animation: figIn 1.5s var(--ease) .35s forwards;
-    }
-    @keyframes figIn { to { opacity: 1; transform: none; } }
-    /* 이름 글자 뒤에 깔리는 하늘색 원 */
-    .hero-orb { z-index: 0; }
-    .hero-orb::before {
-      content: "";
-      position: absolute;
-      left: 50%; top: 40%;
-      width: 80%; aspect-ratio: 1;
-      transform: translate(-50%, -50%) scale(.6);
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #d3e0ff, #a9c4ff 70%);
-      opacity: 0;
-      animation: orbIn 1.6s var(--ease) .2s forwards;
-    }
-    @keyframes orbIn { to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+    /* 파티클 남자(전신): assets/js/ga-hero.js — 'GWANHYEON' 앞, 'AN.' 뒤 */
+    .hero-fig { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; pointer-events: none; }
+    .hero.no-gl .hero-fig { display: none; }
     .hero-bottom {
       display: flex;
       flex-direction: column;
@@ -259,8 +296,9 @@
       align-items: flex-start;
       max-width: min(40%, 520px);
     }
-    .hero-text { font-size: var(--body-lg); line-height: 1.5; }
+    .hero-text { font-size: var(--body-lg); line-height: 1.5; color: rgba(241, 240, 238, .78); }
     .hero-actions { display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap; }
+    .logo { box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); }
 
     /* ---------- Panels ---------- */
     .panel {
@@ -904,7 +942,7 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
       .reveal, .section-head.reveal .label, .section-head.reveal h2 em { opacity: 1; transform: none; filter: none; }
-      .hero-name span, .hero-figure img { transform: none; opacity: 1; }
+      .hero-name span, .hero-top, .hero-bottom { transform: none; opacity: 1; }
     }
 
     /* ---------- Responsive ---------- */
@@ -916,15 +954,8 @@
     @media (max-width: 900px) {
       .nav { display: none; }
       .hero { gap: 1.5rem; }
-      .hero-orb { display: none; }
-      .hero-figure {
-        position: relative;
-        right: auto;
-        align-self: center;
-        height: auto;
-        width: min(100%, 460px);
-        margin: -14vw 0 0;
-      }
+      .hero { --fx: 50%; }
+      .hero-fig { position: relative; inset: auto; flex: 1 0 auto; height: auto; min-height: 56svh; margin: -6vw calc(-1 * var(--margin)) -2rem; width: calc(100% + 2 * var(--margin)); }
       .hero-bottom { max-width: none; }
       .section-head, .langs { display: block; }
       .section-head .label { display: block; margin-bottom: 1rem; }
@@ -970,6 +1001,22 @@
 </head>
 <body>
 
+  <!-- 인트로(약 3초) — 클릭 · 키 · 휠로 건너뛰기 -->
+  <div class="intro" aria-hidden="true">
+    <canvas class="intro-fig"></canvas>
+    <div class="intro-meta"><span>Gwanhyeon An</span><span>Portfolio — 2026</span></div>
+    <div class="intro-words">
+      <div class="intro-line">
+        <canvas class="w-sky" data-word="$tudy Hard" data-color="#9be6ff"></canvas>
+        <canvas class="w-and" data-word="and" data-solid data-delay=".25" data-color="#ffffff"></canvas>
+      </div>
+      <div class="intro-line">
+        <canvas class="w-pink" data-word="Party Harder." data-delay=".4" data-color="#ff8fdc"></canvas>
+      </div>
+    </div>
+    <div class="intro-bar"><i></i></div>
+  </div>
+
   <header class="header">
     <a href="#top" class="logo">GA.</a>
     <nav class="nav glass">
@@ -1007,10 +1054,7 @@
         <div class="hero-mask front"><span class="blue">An.</span></div>
       </h1>
 
-      <div class="hero-orb" aria-hidden="true"></div>
-      <div class="hero-figure">
-        <img src="assets/profile-cutout.png" alt="안관현 프로필 사진" data-i18n-alt="hero.alt" fetchpriority="high">
-      </div>
+      <canvas class="hero-fig" aria-hidden="true"></canvas>
 
       <div class="hero-bottom">
         <p class="hero-text" data-i18n="hero.text">
@@ -1018,7 +1062,7 @@
           지금은 독일학교 서울(DSSI)에서 공부하고 있어요.
         </p>
         <div class="hero-actions">
-          <a href="#contact" class="btn btn-dark"><span data-i18n="hero.cta">연락하기</span> <span class="arrow">→</span></a>
+          <a href="#contact" class="btn btn-light"><span data-i18n="hero.cta">연락하기</span> <span class="arrow">→</span></a>
           <a href="#about" class="link-under" data-i18n="hero.more">더 알아보기</a>
         </div>
       </div>
@@ -1438,6 +1482,7 @@
   </footer>
 
   <script src="assets/js/ga-sound.js"></script>
+  <script src="assets/js/ga-hero.js"></script>
   <script>
     /* ---------- i18n: Korean text lives in the HTML; English and German are here ---------- */
     const DICT = {
@@ -1445,7 +1490,6 @@
         'nav.about': 'About', 'nav.edu': 'Education', 'nav.ach': 'Achievements', 'nav.awards': 'Awards',
         'nav.hobbies': 'Hobbies', 'nav.contact': 'Contact',
         'hero.role': 'Student · Seoul, South Korea',
-        'hero.alt': 'Portrait of Gwanhyeon An',
         'hero.text': 'A student who grew up in Seoul, Manila and Augsburg, learning in three languages. I currently study at the German School Seoul International (DSSI).',
         'hero.cta': 'Get in touch', 'hero.more': 'Learn more',
         'about.label': '01 — About',
@@ -1549,7 +1593,6 @@
         'nav.about': 'Über mich', 'nav.edu': 'Bildung', 'nav.ach': 'Erfolge', 'nav.awards': 'Preise',
         'nav.hobbies': 'Hobbys', 'nav.contact': 'Kontakt',
         'hero.role': 'Schüler · Seoul, Südkorea',
-        'hero.alt': 'Porträt von Gwanhyeon An',
         'hero.text': 'Ich bin in Seoul, Manila und Augsburg aufgewachsen und habe in drei Sprachen gelernt. Zurzeit besuche ich die Deutsche Schule Seoul International (DSSI).',
         'hero.cta': 'Kontakt aufnehmen', 'hero.more': 'Mehr erfahren',
         'about.label': '01 — Über mich',
@@ -1829,16 +1872,26 @@
       });
     }
 
-    /* ---------- Subtle photo parallax ---------- */
-    const fig = document.querySelector('.hero-figure');
-    const orb = document.querySelector('.hero-orb');
-    if (fig && !matchMedia('(prefers-reduced-motion: reduce)').matches && innerWidth > 900) {
-      addEventListener('scroll', () => {
-        const y = Math.min(scrollY, innerHeight);
-        fig.style.transform = `translateY(${y * 0.12}px)`;
-        orb.style.transform = `translateY(${y * 0.22}px)`;
-      }, { passive: true });
-    }
+    /* ---------- 첫 화면: 파티클 남자(전신) — 인트로가 걷히면 모여들며 나타남 ---------- */
+    (function () {
+      const hero = document.querySelector('.hero'), cv = hero && hero.querySelector('.hero-fig');
+      if (!cv) return;
+      const begin = () => {
+        let f = null;
+        try { if (window.GaFigure && window.GaFigure.supported()) f = window.GaFigure.create(cv, { frame: 'full', shift: () => (innerWidth > 900 ? 0.34 : 0), interactive: true }); } catch (e) { f = null; }
+        if (!f) { hero.classList.add('no-gl'); return; }
+        f.start().assemble(1, 1.7);
+        new IntersectionObserver(([e]) => f.setVisible(e.isIntersecting)).observe(hero);
+        if (matchMedia('(pointer: fine)').matches) {
+          hero.addEventListener('pointermove', (e) => {
+            const r = cv.getBoundingClientRect();
+            f.pointer((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2);
+          }, { passive: true });
+          hero.addEventListener('pointerleave', () => f.leave());
+        }
+      };
+      if (window.GaIntro) window.GaIntro.onExit(begin); else begin();
+    })();
   </script>
 </body>
 </html>
