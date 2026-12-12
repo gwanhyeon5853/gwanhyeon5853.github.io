@@ -15,14 +15,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
   <script>
-    // 처음 들어올 때 약 5초 인트로(assets/js/ga-hero.js + 클럽 비트 ga-club.js). 움직임 줄이기 설정이거나 #주소로 바로 온 경우엔 건너뜀
+    // 첫 로딩 화면: 페이지(사진 · 글꼴)가 실제로 불러와지는 동안에만 점 지구본을 띄운다 — 아래 .loader
     (function (d) {
-      try {
-        if (matchMedia('(prefers-reduced-motion: reduce)').matches || location.hash) return;
-        d.classList.add('intro-on');
-        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-        setTimeout(function () { if (!window.GaIntroRunning) d.classList.remove('intro-on'); }, 7000);
-      } catch (e) {}
+      d.classList.add('loading');
+      setTimeout(function () { d.classList.remove('loading'); }, 9000);   // 만약을 위한 안전장치
     })(document.documentElement);
   </script>
   <style>
@@ -193,78 +189,43 @@
       padding-bottom: 2px;
     }
 
-    /* ---------- Intro (처음 약 3초: 파티클 남자 + 도트 글씨) ---------- */
-    .intro { display: none; }
-    html.intro-on, html.intro-on body { overflow: hidden; }
-    html.intro-on .intro, .intro.out {
+    /* ---------- 로딩 화면: 불러오는 동안에만 — 점으로 된 지구본 위에 자라 온 세 도시(서울 · 마닐라 · 아우크스부르크) ---------- */
+    .loader { display: none; }
+    html.loading .loader, .loader.out {
       display: block;
-      position: fixed; inset: 0; z-index: 100;
-      background: #000; color: #fff;
-      overflow: hidden; cursor: pointer;
+      position: fixed; inset: 0; z-index: 200;
+      background: radial-gradient(ellipse 62% 70% at 50% 46%, #0c0f17 0%, #050609 55%, #000 100%);
+      color: var(--white);
+      overflow: hidden;
     }
-    .intro::before, .intro::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
-    .intro::before {
-      background: radial-gradient(circle, rgba(255,255,255,.075) 1px, transparent 1.6px) 0 0 / 14px 14px;
-      -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 30%, transparent 85%);
-      mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 30%, transparent 85%);
+    .loader-globe {
+      position: absolute; left: 50%; top: 50%;
+      width: min(66svh, 82vw); height: min(66svh, 82vw);
+      transform: translate(-50%, -51%);
     }
-    .intro::after { background: radial-gradient(ellipse 42% 48% at 50% 36%, rgba(58, 72, 255, .2), transparent 72%); }
-    .intro-fig { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; }
-    .intro-words {
-      position: absolute; z-index: 2; left: 0; right: 0; bottom: max(10vh, 64px);
-      display: flex; flex-direction: column; align-items: center;
-      pointer-events: none;
-      transition: transform .8s var(--ease), opacity .6s ease, filter .6s ease;
+    .loader-side {
+      position: absolute; top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--font-display); font-weight: 500;
+      font-size: clamp(1rem, 1.75vw, 1.9rem); letter-spacing: -.02em; text-transform: uppercase;
+      color: rgba(241, 240, 238, .78); white-space: nowrap;
     }
-    @media (max-aspect-ratio: 4/5) { .intro-words { bottom: 17svh; } }
-    .intro-line { display: flex; align-items: flex-end; justify-content: center; gap: clamp(8px, 1.6vw, 26px); }
-    .intro-line + .intro-line { margin-top: calc(-.012 * min(100vw, 1600px)); }
-    .intro-words canvas { display: block; }
-    /* 킥(박)마다 글씨와 빛이 살짝 튄다 — --kick 은 ga-hero.js 가 매 프레임 넣어 줌 */
-    .intro-words { transform: scale(calc(1 + var(--kick, 0) * .022)); }
-    .intro::after { opacity: calc(.55 + var(--kick, 0) * .45); }
-    .intro-ui {
-      position: absolute; z-index: 4; left: var(--margin); right: var(--margin); bottom: calc(var(--margin) * .7 + 14px);
-      display: flex; justify-content: center; align-items: center; pointer-events: none;
+    .loader-name { left: clamp(1.25rem, 6vw, 7rem); }
+    .loader-role { right: clamp(1.25rem, 6vw, 7rem); }
+    .loader-count {
+      position: absolute; left: 0; right: 0; bottom: calc(var(--margin) + 4px);
+      text-align: center; font: 500 .7rem/1 "Geist Mono", ui-monospace, monospace; letter-spacing: .22em;
+      color: rgba(241, 240, 238, .42);
     }
-    .intro-ui button { pointer-events: auto; font: 500 .7rem/1 "Geist Mono", ui-monospace, monospace; letter-spacing: .16em; text-transform: uppercase; }
-    .intro-sound {
-      display: inline-flex; align-items: center; gap: .6rem; padding: .62rem 1rem; border-radius: 999px;
-      color: #fff; background: rgba(255,255,255,.07); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2);
-      opacity: 0; transition: opacity .5s ease, background .3s, box-shadow .3s;
+    .loader-side, .loader-count { opacity: 0; animation: ldIn .9s ease .1s forwards; }
+    @keyframes ldIn { to { opacity: 1; } }
+    .loader.out { opacity: 0; pointer-events: none; transition: opacity .75s ease .12s; }
+    /* 세로 화면: 이름은 지구본 위, 세 도시는 아래 */
+    @media (max-aspect-ratio: 1/1) {
+      .loader-side { left: 0; right: 0; text-align: center; transform: none; font-size: clamp(1rem, 4.6vw, 1.6rem); }
+      .loader-name { top: calc(50% - min(33svh, 41vw) - 2.6rem); }
+      .loader-role { top: calc(50% + min(33svh, 41vw) + 1.1rem); }
     }
-    .intro.snd-ask .intro-sound, .intro.snd-on .intro-sound { opacity: 1; }
-    .intro.snd-ask .intro-sound { animation: askPulse 1.6s ease-in-out infinite; }
-    @keyframes askPulse { 50% { box-shadow: inset 0 0 0 1px rgba(255,255,255,.45), 0 0 18px rgba(143, 220, 255, .35); } }
-    .intro-sound .eq { display: flex; align-items: flex-end; gap: 2px; height: 11px; }
-    .intro-sound .eq i { width: 2px; height: 3px; border-radius: 1px; background: #9be6ff; }
-    .intro.snd-on .intro-sound .eq i { animation: eq .48s ease-in-out infinite alternate; }
-    .intro.snd-on .intro-sound .eq i:nth-child(2) { animation-delay: -.12s; background: #fff; }
-    .intro.snd-on .intro-sound .eq i:nth-child(3) { animation-delay: -.3s; background: #ff8fdc; }
-    .intro.snd-on .intro-sound .eq i:nth-child(4) { animation-delay: -.2s; }
-    @keyframes eq { to { height: 11px; } }
-    .intro-sound .on, .intro.snd-on .intro-sound .ask { display: none; }
-    .intro.snd-on .intro-sound .on { display: inline; }
-    .intro-skip { position: absolute; right: 0; color: rgba(255,255,255,.55); padding: .62rem 0 .62rem 1rem; transition: color .3s; }
-    .intro-skip:hover { color: #fff; }
-    .w-sky { filter: drop-shadow(0 0 3px rgba(130, 225, 255, .95)) drop-shadow(0 0 16px rgba(56, 170, 255, .65)); }
-    .w-pink { filter: drop-shadow(0 0 3px rgba(255, 140, 225, .95)) drop-shadow(0 0 16px rgba(255, 56, 170, .65)); }
-    .intro-meta {
-      position: absolute; z-index: 3; top: var(--margin); left: var(--margin); right: var(--margin);
-      display: flex; justify-content: space-between; gap: 1rem;
-      font: 500 .72rem/1 "Geist Mono", ui-monospace, monospace;
-      letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.5);
-      opacity: 0;
-    }
-    .intro-bar { position: absolute; z-index: 3; left: var(--margin); right: var(--margin); bottom: calc(var(--margin) * .7); height: 1px; background: rgba(255,255,255,.1); }
-    .intro-bar i { display: block; height: 100%; background: linear-gradient(90deg, #7fdcff, #fff 50%, #ff7fd6); transform: scaleX(0); transform-origin: left; }
-    .intro.run .intro-meta { animation: introMeta 1s ease .25s forwards; }
-    .intro.run .intro-bar i { animation: introBar 5s linear forwards; }
-    @keyframes introMeta { to { opacity: 1; } }
-    @keyframes introBar { to { transform: none; } }
-    .intro.out { opacity: 0; pointer-events: none; transition: opacity .9s ease .15s; }
-    .intro.out .intro-ui { opacity: 0; transition: opacity .3s; }
-    .intro.out .intro-words { transform: translateY(-4vh); opacity: 0; filter: blur(6px); }
 
     /* ---------- Hero ---------- */
     .hero {
@@ -300,8 +261,8 @@
     @keyframes rise { to { transform: none; } }
 
     .hero-top, .hero-bottom { position: relative; z-index: 3; }
-    /* 인트로가 도는 동안엔 첫 화면 애니메이션을 멈춰 두었다가, 인트로가 걷히면 시작 */
-    html.intro-on .hero-name span, html.intro-on .hero-figure img, html.intro-on .hero-orb::before { animation-play-state: paused; }
+    /* 로딩 화면이 떠 있는 동안엔 첫 화면 애니메이션을 멈춰 두었다가, 걷히면 시작 */
+    html.loading .hero-name span, html.loading .hero-figure img, html.loading .hero-orb::before { animation-play-state: paused; }
 
     /* 누끼 사진: 화면 오른쪽 절반(이름 뒤로 가지 않게) */
     .hero-figure, .hero-orb {
@@ -1095,25 +1056,153 @@
 </head>
 <body>
 
-  <!-- 인트로(약 5초) — 아무 데나 누르면 소리, SKIP · 스크롤 · Esc 로 건너뛰기 -->
-  <div class="intro">
-    <canvas class="intro-fig" aria-hidden="true"></canvas>
-    <div class="intro-meta" aria-hidden="true"><span>Gwanhyeon An</span><span>Portfolio — 2026</span></div>
-    <div class="intro-words" role="img" aria-label="$tudy Hard and Party Harder.">
-      <div class="intro-line">
-        <canvas class="w-sky" data-word="$tudy Hard" data-color="#9be6ff"></canvas>
-        <canvas class="w-and" data-word="and" data-solid data-delay=".25" data-color="#ffffff"></canvas>
-      </div>
-      <div class="intro-line">
-        <canvas class="w-pink" data-word="Party Harder." data-delay=".4" data-color="#ff8fdc"></canvas>
-      </div>
-    </div>
-    <div class="intro-ui">
-      <button type="button" class="intro-sound"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="ask">Tap for sound</span><span class="on">Sound on</span></button>
-      <button type="button" class="intro-skip">Skip ↓</button>
-    </div>
-    <div class="intro-bar" aria-hidden="true"><i></i></div>
+  <!-- 로딩 화면(불러오는 동안에만): 점 지구본 — 자라 온 세 도시를 잇는다 -->
+  <div class="loader" aria-hidden="true">
+    <canvas class="loader-globe"></canvas>
+    <div class="loader-side loader-name">Gwanhyeon An</div>
+    <div class="loader-side loader-role">3 Cities · 3 Languages</div>
+    <div class="loader-count">000</div>
   </div>
+  <script>
+    /* 로딩 화면 — 사진 · 글꼴이 다 불러와질 때까지만 뜬다(이미 받아 둔 경우엔 짧게).
+       점 지구본이 돌며 땅 점이 채워지고(=불러온 만큼), 서울 → 마닐라 → 아우크스부르크가 선으로 이어지면 걷힌다.
+       window.GaLoader.onDone(fn): 걷힐 때 할 일(맨 아래 남자 미리 만들기 등) */
+    (function () {
+      var html = document.documentElement, el = document.querySelector('.loader');
+      var api = window.GaLoader = { done: false, cb: [], onDone: function (f) { if (api.done) setTimeout(f, 0); else api.cb.push(f); } };
+      function finish() {
+        if (api.done) return;
+        api.done = true; html.classList.remove('loading');
+        api.cb.forEach(function (f) { try { f(); } catch (e) { /* 무시 */ } }); api.cb = [];
+      }
+      if (!el || !html.classList.contains('loading')) { finish(); return; }
+      var cv = el.querySelector('canvas'), ctx = cv.getContext('2d'), cnt = el.querySelector('.loader-count');
+      if (!ctx) { addEventListener('load', finish); return; }
+      var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var DPR = Math.min(devicePixelRatio || 1, 2), small = Math.min(innerWidth, innerHeight) < 700;
+
+      // 땅 지도: Natural Earth 1:110m 를 1.5도 칸(240×120, 북 → 남)의 비트로
+      var LW = 240, LH = 120, LB = atob('AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFVrgCX/yAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAL///////+8AAAAAAAAAAAMAAAAAAAAAAAAAAAAAAf////////wAAv/gBeAAAA/gAAAAAAAAAAAAAAAOf/////////AAAf8AAAAAAAN+AAAAAAAAAAAAAAHvB+/4//////AAAH6AAAAMAAA/oAAAAAAAAAAAAAP/3//gdf///+AAAAAAAAf0AC//+AAf6AAAAAAAAA9ux/7wAH////AAAAAAAB4ABv//9TgOsAAAAAAAAA/////8AB///+AAAAAAADwD9/////4PEAAAwAfoAA//5+//oD///8AAAADgAD4P/////////MABAB//9//////f8B///8AAAA/+gAD///////////99wP/////////P+A///AAAAH//7////////////////L/////////P/g//wNYAAP//////////////////+/////////+f/Af/Af4AAf7/////////////////Dz/////////r+Af4APoAB///////////////////An////////D/uAPwAAAAH/P/////////////////AP///////8APyAFwAAAAH/v//////////////7/gAP/8v////8Af/AAAAAAMH/n/////////////vz5AAAfgD/////AP/gAAAAAOD/P////////////8APgAAA/AAf////4P/wAAAAAeB+P////////////wAfgAADgAAf///////8AAAAA/B///////////////AfgAAAAAAf/////f/+AAAAB/3///////////////AeAAAAAAAL////////AAAAB/////////////////AMAAAAAAAD///////3AAAAAP////////////////AAAAAAAAAA///////vgAAAAP////////////////gAAAAAAAAAf//////fgAAAAH///////////////7AAAAAAAAAAf//////4AAAAAB/////7/////////7AAAAAAAAAAf//////AAAAAA5///zf3/////////jgAAAAAAAAA//////wAAAAAB//9/jPz/////////HwAAAAAAAAAf/////wAAAAAB/5v///9////////4HAAAAAAAAAAf////+AAAAAAB/hn///9////////4GAAAAAAAAAAf////+AAAAAAB/hPf//5///////5wOAAAAAAAAAAP////8AAAAAAA//2M//////////848AAAAAAAAAAH////8AAAAAAAf/wHH/////////w/8AAAAAAAAAAH////wAAAAAAA//wAB/////////4vgAAAAAAAAAAB////gAAAAAAB//+fL/////////8OAAAAAAAAAAAA////AAAAAAAB//////////////8MAAAAAAAAAAAA///ngAAAAAAD//////////////8AAAAAAAAAAAAAf/wDoAAAAAAH//////7///////8AAAAAAAAAAAAAP/wB4AAAAAAP////+/////////wAAAAAAAAAAAAAH/gB4AAAAAAf///////3f/////8AAAAAAAAAAAAAD/gH4AAAAAAf/////f/8P/////oAAAAAAAAcAAAAAfw/8AAAAAA//////v/8D////+IAAAAAAAAGAAAAAfx4fwAAAAA//////v/4D/+f/4AAAAAAAAACAAAAAP/wf+AAAAAf/////3/4A/4P+wMAAAAAAAAAAAAAAH/wMmAAAAA//////3/wA/wH/AMAAAAAAAAAAAAAAA/+AAAAAAA//////7+AAfgP/gcAAAAAAAAAAAAAAAD+AAAAAAA///////8AAfAB/gOAAAAAAAAAAAAAAAA+AwAAAAA///////2AAfAB/gPAAAAAAAAAAAAAAAAOH9wAAAAf//////+AAPABvgXAAAAAAAAAAAAAAAAP3/wAAAAP//////8AAPABnA3gAAAAAAAAAAAAAAAD//4AAAAH//////8AAHgBiAngAAAAAAAAAAAAAAAAv/9AAAAH//////4AABgA4BngAAAAAAAAAAAAAAAAP//wAAAB/n////4AABAG4DxAAAAAAAAAAAAAAAAAP//wAAAAgH////wAAAAD4HwAAAAAAAAAAAAAAAAAf//4AAAAAA////wAAAAB8fhQAAAAAAAAAAAAAAAA///4AAAAAA////AAAAAB8//wAAAAAAAAAAAAAAAA///+AAAAAB///+AAAAAA8/+XAAAAAAAAAAAAAAAA////8AAAAA///8AAAAAAefcf+DAAAAAAAAAAAAAB////+AAAAAf//4AAAAAAOPd//jgAAAAAAAAAAAAB/////gAAAAf//4AAAAAAHAeB//QAAAAAAAAAAAAB/////gAAAAP//4AAAAAAD8ABP+cAAAAAAAAAAAAAf////gAAAAP//4AAAAAAA/9gf4HAAAAAAAAAAAAAf////gAAAAP//4AAAAAAAB7ADODgAAAAAAAAAAAAP////AAAAAH//4AAAAAAAAAHjCBgAAAAAAAAAAAAP///+AAAAAP//8MAAAAAAAAPzAAAAAAAAAAAAAAAH///+AAAAAP//8cAAAAAAAB/jgAEAgAAAAAAAAAAH///+AAAAAf//58AAAAAAAD/zgAEBgAAAAAAAAAAA///8AAAAAf//58AAAAAAAH//wAEDAAAAAAAAAAAAf//8AAAAAf//h4AAAAAAAP//4AADAAAAAAAAAAAAf//8AAAAAP//B4AAAAAAB///8AYAAAAAAAAAAAAAf//4AAAAAH//D4AAAAAAH///+AcAAAAAAAAAAAAAf//4AAAAAH//DwAAAAAAH///+AAAAAAAAAAAAAAA///AAAAAAH//BwAAAAAAH////AAAAAAAAAAAAAAA//8AAAAAAH/8AgAAAAAAH////gAAAAAAAAAAAAAA//8AAAAAAD/8AAAAAAAAD////gAAAAAAAAAAAAAA//8AAAAAAD/8AAAAAAAAD////gAAAAAAAAAAAAAA//4AAAAAAB/4AAAAAAAAD////gAAAAAAAAAAAAAA//wAAAAAAB/wAAAAAAAAB/7//AAAAAAAAAAAAAAA//gAAAAAAA/gAAAAAAAAD+B//AAQAAAAAAAAAAAB//AAAAAAAAQAAAAAAAAABwA/+AAYAAAAAAAAAAAD/+AAAAAAAAAAAAAAAAAAAAAH+AAcAAAAAAAAAAAD/8AAAAAAAAAAAAAAAAAAAAAH8AAPAAAAAAAAAAAD/gAAAAAAAAAAAAAAAAAAAAAAQAAeAAAAAAAAAAAD/gAAAAAAAAAAAAAAAAAAAAAA4AA8AAAAAAAAAAAD/AAAAAAAAAAAAAAAAAAAAAAA4ABwAAAAAAAAAAAD+AAAAAAAAAAAAAAAAAAAAAAAQADwAAAAAAAAAAAD+AAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAAAH+AAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAH+AAAAAAAAAAAAAAHAAAAAAAAAAAAAAAAAAAAAAAH4AAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAAAAAH4cAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwAAAAAAAAAAABwAAAAMEAAgAAAAAAAAAAAAAAAAPgAAAAAAAAAAAP8gA///////wAAAAAAAAAAAAAAAfAAAAAAAAAADH//+D////////wAAAAAAAAAAAAAA/gAAAAAADv7////+//////////AAAAAAAAAAHwAH/wAAAAD////////////////////gAAAAABqAP/8r/wAAAAf////////////////////gAAAAH///P////wAAAA////////////////////+AAAAD/////////AAAB/////////////////////wAAAP/////////gACAf/////////////////////wAAD/////////+AAPw//////////////////////8AAAgH///////9n5/wf/////////////////////AAAAH//////////4+///////////////////////wAAgB///////////////////////////////////+A/+qS////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////');
+      function land(lat, lon) {
+        var x = Math.floor((lon + 180) / 360 * LW) % LW, y = Math.min(LH - 1, Math.floor((90 - lat) / 180 * LH)), i = y * LW + x;
+        return (LB.charCodeAt(i >> 3) >> (7 - (i & 7))) & 1;
+      }
+      function v3(lat, lon) { lat *= Math.PI / 180; lon *= Math.PI / 180; return [Math.cos(lat) * Math.sin(lon), Math.sin(lat), Math.cos(lat) * Math.cos(lon)]; }
+      // 피보나치 구 위의 점: 땅은 밝게(가끔 하늘색 · 분홍 점), 바다는 몇 개만 아주 희미하게
+      var N = small ? 4600 : 7600, GA = Math.PI * (3 - Math.sqrt(5)), P = [[], [], []];
+      for (var i = 0; i < N; i++) {
+        var y = 1 - 2 * (i + 0.5) / N, r = Math.sqrt(1 - y * y), a = i * GA, x = Math.cos(a) * r, z = Math.sin(a) * r;
+        var L = land(Math.asin(y) * 180 / Math.PI, Math.atan2(x, z) * 180 / Math.PI);
+        if (!L && i % 3) continue;
+        P[L ? (Math.random() < 0.05 ? 2 : 1) : 0].push([x, y, z, Math.random() * 0.85, Math.random()]);
+      }
+      var CITY = [
+        { n: 'SEOUL', v: v3(37.57, 126.98), c: '#9be6ff' },
+        { n: 'MANILA', v: v3(14.6, 120.98), c: '#ff8fdc' },
+        { n: 'AUGSBURG', v: v3(48.37, 10.9), c: '#b9ccff' }
+      ];
+      // 대권 호(가운데가 살짝 떠오름): 서울 → 마닐라 → 아우크스부르크
+      function arc(A, B, n) {
+        var d = A[0] * B[0] + A[1] * B[1] + A[2] * B[2], w = Math.acos(Math.max(-1, Math.min(1, d))), out = [];
+        for (var k = 0; k <= n; k++) {
+          var t = k / n, s1 = Math.sin((1 - t) * w) / Math.sin(w), s2 = Math.sin(t * w) / Math.sin(w), lift = 1 + Math.sin(Math.PI * t) * (0.05 + w * 0.13);
+          out.push([(A[0] * s1 + B[0] * s2) * lift, (A[1] * s1 + B[1] * s2) * lift, (A[2] * s1 + B[2] * s2) * lift]);
+        }
+        return out;
+      }
+      var ARC = arc(CITY[0].v, CITY[1].v, 34).concat(arc(CITY[1].v, CITY[2].v, 110).slice(1));
+
+      // 불러온 정도: 문서 → 글꼴 → 첫 화면 사진. 셋 다 되면(=첫 화면이 준비되면) 끝. 아무 일 없어도 조금씩은 차오른다
+      var target = 0.05, shown = 0, loaded = false, got = { dom: 0, font: 0, img: 0 };
+      function bump(v) { target = Math.max(target, v); }
+      function have(k, v) { got[k] = 1; bump(v); if (got.dom && got.font && got.img) loaded = true; }
+      document.addEventListener('DOMContentLoaded', function () {
+        have('dom', 0.4);
+        var im = document.querySelector('.hero-figure img');
+        if (!im || im.complete) have('img', 0.7);
+        else { im.addEventListener('load', function () { have('img', 0.7); }); im.addEventListener('error', function () { have('img', 0.7); }); }
+      });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { have('font', 0.55); }); else got.font = 1;
+      addEventListener('load', function () { loaded = true; });
+      setTimeout(function () { loaded = true; }, 7000);
+
+      var t0 = performance.now(), last = t0, outT = 0, doneAt = 0, stopped = false;
+      function size() {
+        var w = Math.round(cv.clientWidth * DPR), h = Math.round(cv.clientHeight * DPR);
+        if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+      }
+      function frame(now) {
+        if (stopped) return;
+        requestAnimationFrame(frame);
+        var t = (now - t0) / 1000, dt = Math.min(0.1, (now - last) / 1000); last = now;
+        bump(0.88 * (1 - Math.exp(-t / 2.4)));
+        if (loaded) target = 1;
+        var stepUp = Math.max(Math.max(0, target - shown) * Math.min(1, dt * 4), loaded ? dt * 1.8 : dt * 0.04);
+        shown = Math.min(target, shown + Math.min(stepUp, (loaded ? 2.6 : 0.9) * dt));
+        shown = Math.min(shown, (loaded ? 2.2 : 1.15) * t);   // 아무리 빨라도 0.5초쯤은 보이게
+        cnt.textContent = ('00' + Math.floor(shown * 100)).slice(-3) + ' %';
+        if (loaded && shown > 0.999 && !doneAt) doneAt = now;
+        if (doneAt && !outT && now - doneAt > 170) { outT = now; el.classList.add('out'); finish(); setTimeout(function () { stopped = true; el.remove(); }, 950); }
+        var ok = outT ? Math.min(1, (now - outT) / 800) : 0, oe = 1 - Math.pow(1 - ok, 3);
+
+        size();
+        var W = cv.width, H = cv.height, cx = W / 2, cy = H / 2, R = Math.min(W, H) * 0.41 * (1 + oe * 0.14);
+        ctx.clearRect(0, 0, W, H);
+        var lon0 = (40 + (reduce ? 22 : t * 15)) * Math.PI / 180, tilt = 0.4;
+        var cY = Math.cos(lon0), sY = Math.sin(lon0), cT = Math.cos(tilt), sT = Math.sin(tilt);
+        function pr(p) {
+          var x1 = p[0] * cY - p[2] * sY, z1 = p[0] * sY + p[2] * cY;
+          var y2 = p[1] * cT - z1 * sT, z2 = p[1] * sT + z1 * cT, k = 1 + z2 * 0.07;
+          return [cx + R * x1 * k, cy - R * y2 * k, z2];
+        }
+        // 점: 바다 → 땅 → 강조 점 순서로(색 바꾸는 횟수 최소)
+        var COL = ['rgb(110,128,180)', 'rgb(226,232,248)', null];
+        for (var g = 0; g < 3; g++) {
+          var L = P[g];
+          if (g < 2) ctx.fillStyle = COL[g];
+          for (var j = 0; j < L.length; j++) {
+            var q = L[j], ap = Math.min(1, Math.max(0, (shown * 1.18 - q[3]) / 0.22));
+            if (ap <= 0) continue;
+            var s = pr(q), z = s[2], al;
+            if (z < 0) { if (g === 0) continue; al = 0.07 + 0.05 * (1 + z); } else al = g === 0 ? 0.16 + 0.2 * z : 0.32 + 0.68 * z;
+            al *= ap * (1 - oe);
+            if (al < 0.01) continue;
+            if (g === 2) ctx.fillStyle = q[4] < 0.5 ? '#8fdcff' : '#ff8fdc';
+            var d = (g === 0 ? 1.1 : g === 2 ? 2.3 : 1.7) * DPR * (0.75 + 0.45 * Math.max(0, z));
+            if (oe) { s[0] += (s[0] - cx) * oe * 0.25 * q[4]; s[1] += (s[1] - cy) * oe * 0.25 * q[4]; }
+            ctx.globalAlpha = al; ctx.fillRect(s[0] - d / 2, s[1] - d / 2, d, d);
+          }
+        }
+        // 세 도시를 잇는 선(앞면만, 그어지는 끝이 반짝)
+        var ak = Math.max(0, Math.min(1, (shown - 0.45) / 0.5)), upto = Math.floor(ak * (ARC.length - 1));
+        for (var m = 0; m <= upto; m++) {
+          var sp = pr(ARC[m]); if (sp[2] < -0.05) continue;
+          var f = m / (ARC.length - 1), head = m > upto - 5 ? 1 : 0;
+          ctx.globalAlpha = (0.35 + 0.5 * Math.max(0, sp[2]) + head * 0.3) * (1 - oe);
+          ctx.fillStyle = f < 0.24 ? '#bfefff' : f < 0.5 ? '#ffb3e6' : '#cfdcff';
+          var dd = (head ? 2.6 : 1.6) * DPR;
+          ctx.fillRect(sp[0] - dd / 2, sp[1] - dd / 2, dd, dd);
+        }
+        // 도시 표시: 맥박 치는 고리 + 이름
+        var ck = Math.max(0, Math.min(1, (shown - 0.32) / 0.2));
+        ctx.font = '500 ' + Math.round(Math.max(9.5, Math.min(13, W / DPR * 0.022)) * DPR) + 'px "Geist Mono", ui-monospace, monospace';   // 지구본이 크면 글자도 조금 크게
+        CITY.forEach(function (c, n) {
+          var sp = pr(c.v); if (sp[2] < 0.05 || !ck) return;
+          var vis = ck * Math.min(1, sp[2] * 3) * (1 - oe), ph = reduce ? 0.4 : (t * 0.9 + n * 0.33) % 1;
+          ctx.globalAlpha = vis * (1 - ph) * 0.8; ctx.strokeStyle = c.c; ctx.lineWidth = DPR;
+          ctx.beginPath(); ctx.arc(sp[0], sp[1], (3 + 11 * ph) * DPR, 0, Math.PI * 2); ctx.stroke();
+          ctx.globalAlpha = vis; ctx.fillStyle = c.c;
+          ctx.beginPath(); ctx.arc(sp[0], sp[1], 2.6 * DPR, 0, Math.PI * 2); ctx.fill();
+          ctx.globalAlpha = vis * 0.85; ctx.fillStyle = '#e8ecf6';
+          var tw = ctx.measureText(c.n).width, tx = sp[0] + 8 * DPR;
+          if (tx + tw > W - 2 * DPR) tx = sp[0] - 8 * DPR - tw;   // 오른쪽 끝에 걸리면 점 왼쪽에
+          ctx.fillText(c.n, tx, sp[1] - 7 * DPR);
+        });
+        ctx.globalAlpha = 1;
+      }
+      requestAnimationFrame(frame);
+    })();
+  </script>
 
   <header class="header">
     <a href="#top" class="logo">GA.</a>
@@ -1590,9 +1679,8 @@
   </footer>
 
   <!-- ?v= : 고칠 때마다 숫자를 바꿔서 브라우저가 옛 파일을 쓰지 않게 -->
-  <script src="assets/js/ga-sound.js?v=20261210d"></script>
-  <script src="assets/js/ga-club.js?v=20261210d"></script>
-  <script src="assets/js/ga-hero.js?v=20261210d"></script>
+  <script src="assets/js/ga-sound.js?v=20261212a"></script>
+  <script src="assets/js/ga-hero.js?v=20261212a"></script>
   <script>
     /* ---------- i18n: Korean text lives in the HTML; English and German are here ---------- */
     const DICT = {
@@ -2006,7 +2094,7 @@
       const idle = window.requestIdleCallback ? (fn) => requestIdleCallback(fn, { timeout: 500 }) : (fn) => setTimeout(fn, 40);
       const pump = () => { if (!prep.step(6)) idle(pump); };
       const kick = () => setTimeout(() => idle(pump), 800);
-      if (window.GaIntro) window.GaIntro.onExit(kick); else kick();
+      if (window.GaLoader && !window.GaLoader.done) window.GaLoader.onDone(kick); else kick();
 
       let f = null, dead = false, shown = false;
       const make = () => {

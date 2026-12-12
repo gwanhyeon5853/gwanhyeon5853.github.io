@@ -436,7 +436,7 @@
     isOn: function () { return on; },
     setOn: setOn,
     toggle: function () { return setOn(!on); },
-    // 인트로의 클럽 비트가 나오는 동안 배경음을 잠시 무음으로 붙잡아 둔다(hold(true)) → 끝나면 hold(false) 로 천천히 들어옴
+    // 다른 소리가 나오는 동안 배경음을 잠시 무음으로 붙잡아 둔다(hold(true)) → 끝나면 hold(false) 로 천천히 들어옴(지금은 쓰는 곳 없음)
     hold: function (v, sec) {
       held = !!v;
       if (ctx && G && playing) fade(G.music.gain, held ? 0 : 1, sec || (held ? 0.3 : 3));
