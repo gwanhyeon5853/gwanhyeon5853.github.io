@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PilotAi 파일럿 에이아이 · 버스 나갈 시간 알림 서비스</title>
+  <meta name="description" content="집 주소와 타는 시간만 저장하면, 정류장까지 걷는 시간을 계산해 ‘지금 출발하세요’를 알려 주는 버스 출발 알림 서비스 PilotAi(파일럿 에이아이)의 소개서입니다. 서울 기준으로 준비 중입니다.">
+  <meta name="theme-color" content="#0b0c0e">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://pilotai-kr.pages.dev/">
+  <!-- 사이트 주소를 바꾸면(예: pilotai.kr) 이 파일의 https://pilotai-kr.pages.dev/ 를 새 주소로 모두 바꾸세요. sitemap.xml, robots.txt 도 같이. -->
+  <!-- 검색엔진 소유 확인용 메타 태그(구글 Search Console, 네이버 서치어드바이저)를 받으면 이 줄 아래에 붙여 넣으세요. -->
+
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PilotAi">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="PilotAi 파일럿 에이아이 · 버스 나갈 시간 알림 서비스">
+  <meta property="og:description" content="집 주소와 타는 시간만 저장하면, 정류장까지 걷는 시간을 계산해 ‘지금 출발하세요’를 알려 주는 버스 출발 알림 서비스 PilotAi(파일럿 에이아이)의 소개서입니다. 서울 기준으로 준비 중입니다.">
+  <meta property="og:url" content="https://pilotai-kr.pages.dev/">
+  <meta property="og:image" content="https://pilotai-kr.pages.dev/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PilotAi: 버스를 기다리지 마세요. 나갈 시간만 기억하세요.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PilotAi 파일럿 에이아이 · 버스 나갈 시간 알림 서비스">
+  <meta name="twitter:description" content="집 주소와 타는 시간만 저장하면, 정류장까지 걷는 시간을 계산해 ‘지금 출발하세요’를 알려 주는 버스 출발 알림 서비스 PilotAi(파일럿 에이아이)의 소개서입니다. 서울 기준으로 준비 중입니다.">
+  <meta name="twitter:image" content="https://pilotai-kr.pages.dev/og.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "PilotAi",
+    "alternateName": ["파일럿 에이아이", "PilotAi 소개서"],
+    "url": "https://pilotai-kr.pages.dev/",
+    "inLanguage": ["ko", "en"],
+    "description": "집 주소와 타는 시간만 저장하면, 정류장까지 걷는 시간을 계산해 ‘지금 출발하세요’를 알려 주는 버스 출발 알림 서비스 PilotAi(파일럿 에이아이)의 소개서입니다. 서울 기준으로 준비 중입니다."
+  }
+  </script>
+  <noscript><style>.gate { display: none !important; }</style></noscript>
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main" data-i="skip">본문으로 건너뛰기</a>
+
+  <!-- ============ 입장 화면: 언어 + 소리 선택 ============ -->
+  <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+    <canvas class="gate-cv" id="gateCv" aria-hidden="true"></canvas>
+    <div class="gate-in">
+      <p class="brand big"><span class="brand-mark" aria-hidden="true"></span>PilotAi</p>
+      <p id="gateTitle" class="gate-title">Language <span>·</span> 언어</p>
+      <div class="gate-langs">
+        <button type="button" class="gate-lang" data-lang="ko"><b>한국어</b><small>Korean</small></button>
+        <button type="button" class="gate-lang" data-lang="en"><b>English</b><small>영어</small></button>
+      </div>
+      <button type="button" class="gate-sound" id="gateSound" aria-pressed="true">
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span id="gateSoundLabel">Sound on · 소리 켜기</span>
+      </button>
+      <p class="gate-hint">클래식 합주와 함께 보면 더 좋아요. 언제든 끌 수 있어요.<br>Best enjoyed with a little orchestra. You can turn it off any time.</p>
+    </div>
+  </div>
+
+  <div class="progress" aria-hidden="true"><i id="progress"></i></div>
+  <div class="cursor" aria-hidden="true"></div>
+
+  <!-- ============ 상단 바: 로고 · 알약 내비 · 언어/소리 ============ -->
+  <header class="topbar" id="nav">
+    <a class="brand" href="#top" aria-label="PilotAi"><span class="brand-mark" aria-hidden="true"></span><span class="brand-t">PilotAi</span></a>
+    <nav class="pill" data-ia="aria-label:nav.aria" aria-label="주요 섹션">
+      <div class="pill-links">
+        <a href="#problem" data-i="nav.problem">문제</a>
+        <a href="#how" data-i="nav.how">작동 방식</a>
+        <a href="#demo" data-i="nav.setup">설정 방법</a>
+        <a href="#compare" data-i="nav.compare">비교</a>
+        <a href="#roadmap" data-i="nav.roadmap">계획</a>
+        <a href="#faq" data-i="nav.faq">FAQ</a>
+      </div>
+      <span class="pill-sep" aria-hidden="true"></span>
+      <button type="button" class="pill-cta" data-open-contact>
+        <span data-i="nav.contact">문의</span>
+        <i class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></i>
+      </button>
+    </nav>
+    <div class="tools">
+      <div class="langsw" role="group" aria-label="Language">
+        <button type="button" data-lang="ko" aria-pressed="true">KO</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button class="sound" id="soundBtn" type="button" aria-pressed="false">
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="soundLabel">소리 켜기</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= HERO ================= -->
+    <section class="hero dark" id="top" data-p>
+      <canvas id="routes" aria-hidden="true"></canvas>
+      <div class="fx-layer" aria-hidden="true">
+        <i class="fx ring" data-depth="0.6" style="--x:46%;--y:12%;--s:110px"></i>
+        <i class="fx dot" data-depth="1.2" style="--x:52%;--y:74%;--s:16px"></i>
+        <i class="fx cross" data-depth="0.8" style="--x:6%;--y:80%;--s:38px"></i>
+        <i class="fx arc" data-depth="0.5" style="--x:90%;--y:8%;--s:150px"></i>
+      </div>
+      <div class="hero-copy" id="heroCopy">
+        <p class="chip-top reveal"><i></i><span data-i="hero.chip">아이디어 소개서 · 서울 1차 목표</span></p>
+        <h1 class="split" data-split data-ih="hero.h1">버스를 기다리지 마세요.<br><em>나갈 시간</em>만<br>기억하세요.</h1>
+        <p class="lead reveal" data-ih="hero.lead">집 주소와 타는 시간을 한 번만 저장하세요. PilotAi가 정류장까지 걷는 시간과 버스 도착 시간을 맞춰 계산해서, <strong>집에서 나갈 바로 그 시간</strong>에 알려 줍니다.</p>
+        <div class="hero-cta reveal">
+          <a class="btn primary magnetic" href="#demo" data-i="hero.cta1">나갈 시간 계산해 보기</a>
+          <a class="btn ghost" href="#how" data-i="hero.cta2">작동 방식 보기</a>
+        </div>
+        <ul class="hero-facts reveal" data-ia="aria-label:hero.facts.aria" aria-label="핵심 특징">
+          <li><b data-i="hero.f1b">내 요일</b><span data-i="hero.f1">원하는 요일 반복 알림</span></li>
+          <li><b data-i="hero.f2b">자동</b><span data-i="hero.f2">도보 시간 계산</span></li>
+          <li><b data-i="hero.f3b">실시간</b><span data-i="hero.f3">도착 변화 반영</span></li>
+        </ul>
+      </div>
+      <div class="hero-phone reveal" id="heroPhone">
+        <div class="phone-glow" aria-hidden="true"></div>
+        <div class="phone tilt" data-screens="lock" data-anim="hero"></div>
+        <p class="hero-note" data-i="hero.note">화면과 숫자는 이해를 돕기 위한 예시입니다.</p>
+      </div>
+      <div class="scroll-hint" aria-hidden="true"><span></span>SCROLL</div>
+    </section>
+
+    <!-- ================= TICKER ================= -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track" id="tickerTrack">
+        <span class="tk-set"><span data-i="tk.1">07:52 <b>지금 출발하세요</b></span><span data-i="tk.2">08:00 버스 도착</span><span data-i="tk.3">도보 8분</span><span data-i="tk.4">내가 정한 요일</span><span data-i="tk.5">여유 2분</span><span data-i="tk.6">다음 버스 08:12</span></span>
+      </div>
+    </div>
+
+    <!-- ================= PROBLEM ================= -->
+    <section class="sec" id="problem" data-p>
+      <div class="fx-layer" aria-hidden="true">
+        <i class="fx ring" data-depth="0.7" style="--x:88%;--y:6%;--s:140px"></i>
+        <i class="fx plus" data-depth="1" style="--x:4%;--y:34%;--s:30px"></i>
+      </div>
+      <div class="wrap">
+        <p class="eyebrow reveal">01 · <span data-i="problem.eyebrow">문제</span></p>
+        <h2 class="split" data-split data-ih="problem.h2">같은 시간, 같은 버스.<br>그런데 <em>매번 계산</em>하고, 가끔 놓칩니다.</h2>
+        <p class="sub reveal" data-ih="problem.sub">버스 앱은 “버스가 언제 오는지”를 알려 줍니다. 하지만 내가 정말 알고 싶은 건 <b>“몇 시에 집에서 나가야 하는지”</b>입니다.</p>
+
+        <div class="tangle reveal" id="tangle">
+          <canvas id="tangleCv" aria-hidden="true"></canvas>
+          <span class="tg-l" data-i="problem.tg.l">머릿속 계산</span>
+          <span class="tg-r" data-i="problem.tg.r">알림 하나</span>
+          <p class="tg-hint" data-i="problem.tg.hint">스크롤하거나 마우스를 올려 보세요. 흩어진 계산이 하나로 조립됩니다.</p>
+        </div>
+
+        <div class="duo">
+          <article class="lane bad spot reveal">
+            <header><span class="lane-tag" data-i="lane.bad.tag">지금까지</span><h3 data-i="lane.bad.h">머릿속으로 계산하기</h3></header>
+            <ol class="lane-line">
+              <li><time>07:44</time><p data-i="lane.bad.1">앱을 열고 “08:00 도착 예정” 확인</p></li>
+              <li><time>07:46</time><p data-i="lane.bad.2">“정류장까지 몇 분이더라?”</p></li>
+              <li><time>07:50</time><p data-i="lane.bad.3">아직 여유 있겠지, 하고 출발</p></li>
+              <li><time>07:58</time><p data-i="lane.bad.4">걸어서 8분, 정류장 도착</p></li>
+              <li class="end"><time>07:58</time><p data-i="lane.bad.5">버스가 예정보다 일찍 와서 07:57에 이미 출발</p></li>
+            </ol>
+          </article>
+          <article class="lane good spot reveal">
+            <header><span class="lane-tag">PilotAi</span><h3 data-i="lane.good.h">알림 하나로 끝내기</h3></header>
+            <ol class="lane-line">
+              <li><time data-i="lane.good.t0">어제</time><p data-i="lane.good.1">요일·시간·버스를 한 번 저장</p></li>
+              <li><time>07:52</time><p data-i="lane.good.2">“지금 출발하세요!” 알림</p></li>
+              <li><time>07:52</time><p data-i="lane.good.3">걷는 시간 8분, 그대로 출발</p></li>
+              <li><time>08:00</time><p data-i="lane.good.4">정류장 도착</p></li>
+              <li class="end"><time>08:00</time><p data-i="lane.good.5">버스 탑승</p></li>
+            </ol>
+          </article>
+        </div>
+        <p class="legend reveal" data-i="lane.legend">두 흐름의 시각과 문구는 이해를 돕기 위한 예시입니다.</p>
+
+        <div class="cards three">
+          <article class="card spot reveal"><span class="num">A</span><h3 data-i="pain.a.h">도착 시간만 보인다</h3><p data-i="pain.a.p">“5분 뒤 도착”은 알려 주지만, 내가 정류장까지 몇 분 걸리는지는 모릅니다.</p></article>
+          <article class="card spot reveal"><span class="num">B</span><h3 data-i="pain.b.h">매일 같은 계산을 한다</h3><p data-i="pain.b.p">출근·등교는 시간도 버스도 거의 같은데, 앱을 열고 빼기를 하는 건 매번 나입니다.</p></article>
+          <article class="card spot reveal"><span class="num">C</span><h3 data-i="pain.c.h">버스는 계속 달라진다</h3><p data-i="pain.c.p">교통 상황에 따라 도착 시간이 바뀝니다. 한 번 맞춰 둔 알람은 그 변화를 모릅니다.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STORY (HOW) ================= -->
+    <section class="sec dark story" id="how" data-p>
+      <div class="story-glow" aria-hidden="true"></div>
+      <div class="wrap">
+        <p class="eyebrow reveal">02 · <span data-i="how.eyebrow">작동 방식</span></p>
+        <h2 class="split" data-split data-ih="how.h2">한 번 설정하면,<br><em>매일</em> 알아서 계산합니다.</h2>
+        <p class="sub reveal" data-i="how.sub">예를 들어 “평일 아침 8시 버스”를 한 번 저장하면 이렇게 움직입니다. 스크롤하면 앱 화면이 바뀝니다.</p>
+
+        <div class="story-grid">
+          <div class="story-col-phone">
+            <div class="story-phone">
+              <div class="phone tilt" id="storyPhone" data-screens="addr,stop,repeat,alert"></div>
+              <ul class="dots" id="storyDots" aria-hidden="true"><li class="on"></li><li></li><li></li><li></li></ul>
+            </div>
+          </div>
+          <ol class="story-steps" id="storySteps">
+            <li class="story-step on" data-step="0">
+              <span class="step-n">01</span>
+              <h3 data-i="how.s1.h">집 주소를 저장합니다</h3>
+              <p data-i="how.s1.p">우편번호나 도로명 주소를 검색해서 집을 한 번만 저장합니다. 우편번호만으로는 건물 위치를 알 수 없어서, 정확한 위치는 주소 검색으로 받는 것을 목표로 합니다.</p>
+              <div class="phone-inline" data-screens="addr"></div>
+            </li>
+            <li class="story-step" data-step="1">
+              <span class="step-n">02</span>
+              <h3 data-i="how.s2.h">정류장과 버스를 고릅니다</h3>
+              <p data-i="how.s2.p">집에서 가까운 정류장을 추천받고, 걷는 거리와 시간을 확인한 뒤, 그 정류장에서 탈 버스 번호를 고릅니다. 걷는 시간은 등록할 때 한 번만 계산해 저장합니다.</p>
+              <div class="phone-inline" data-screens="stop"></div>
+            </li>
+            <li class="story-step" data-step="2">
+              <span class="step-n">03</span>
+              <h3 data-i="how.s3.h">요일과 시간을 정합니다</h3>
+              <p data-i="how.s3.p">원하는 요일과 버스 출발 시각을 정해 둡니다. 평일 아침이든, 주말 오후든, 내 생활에 맞게 알람처럼 설정합니다.</p>
+              <div class="phone-inline" data-screens="repeat"></div>
+            </li>
+            <li class="story-step" data-step="3">
+              <span class="step-n">04</span>
+              <h3 data-i="how.s4.h">나갈 시간에 알려 줍니다</h3>
+              <p data-i="how.s4.p">버스 도착 예정과 걷는 시간을 계산해서, 집에서 나갈 시간에 “지금 출발하세요”를 보냅니다. 버스가 빨라지거나 늦어지면 다시 계산하는 것이 2단계 목표입니다.</p>
+              <div class="phone-inline" data-screens="alert"></div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="formula reveal" data-ia="aria-label:how.formula.aria" aria-label="계산 방식">
+          <span data-i="how.f1">버스 도착 예정</span><b>−</b><span data-i="how.f2">정류장까지 걷는 시간</span><b>−</b><span data-i="how.f3">여유 시간</span><b>=</b><strong data-i="how.f4">집에서 나갈 시간</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FEATURES ================= -->
+    <section class="sec" id="features" data-p>
+      <div class="fx-layer" aria-hidden="true">
+        <i class="fx arc" data-depth="0.6" style="--x:-3%;--y:10%;--s:180px"></i>
+        <i class="fx dot" data-depth="1.1" style="--x:93%;--y:46%;--s:14px"></i>
+        <i class="fx ring" data-depth="0.9" style="--x:84%;--y:88%;--s:90px"></i>
+      </div>
+      <div class="wrap">
+        <p class="eyebrow reveal">03 · <span data-i="feat.eyebrow">만들려는 기능</span></p>
+        <h2 class="split" data-split data-ih="feat.h2">알림 하나에 <em>필요한 것만</em> 담습니다.</h2>
+
+        <div class="bento">
+          <article class="b b-wide spot reveal" data-par="0">
+            <span class="tag" data-i="stage.1">1단계</span>
+            <h3 data-i="feat.walk.h">걷는 시간 계산</h3>
+            <p data-i="feat.walk.p">직선거리가 아니라 실제로 걷는 경로를 기준으로 계산합니다. 사용자가 직접 고칠 수도 있습니다.</p>
+            <svg class="mini-path" viewBox="0 0 420 96" aria-hidden="true">
+              <path class="route" d="M18 62 C 90 62, 90 24, 160 24 S 250 70, 320 44 S 380 40, 402 30" />
+              <circle cx="18" cy="62" r="8" class="pin home"/><circle cx="402" cy="30" r="8" class="pin stop"/>
+              <circle r="5" class="walker"><animateMotion dur="3.6s" repeatCount="indefinite" path="M18 62 C 90 62, 90 24, 160 24 S 250 70, 320 44 S 380 40, 402 30"/></circle>
+              <text x="18" y="86" text-anchor="start" data-i="feat.walk.home">집</text><text x="402" y="86" text-anchor="end" data-i="feat.walk.stop">정류장 · 도보 8분</text>
+            </svg>
+          </article>
+          <article class="b spot reveal" data-par="1">
+            <span class="tag" data-i="stage.1">1단계</span>
+            <h3 data-i="feat.days.h">요일 반복 알림</h3>
+            <p data-i="feat.days.p">원하는 요일과 시간을 정하면 매주 같은 방식으로 알려 줍니다.</p>
+            <div class="mini-days" aria-hidden="true"><i class="on" data-day="0"></i><i class="on" data-day="1"></i><i data-day="2"></i><i class="on" data-day="3"></i><i data-day="4"></i><i data-day="5"></i><i data-day="6"></i></div>
+          </article>
+          <article class="b spot reveal" data-par="2">
+            <span class="tag" data-i="stage.1">1단계</span>
+            <h3 data-i="feat.stop.h">가까운 정류장 추천</h3>
+            <p data-i="feat.stop.p">집에서 가까운 정류장과 그곳에 서는 버스 중 탈 번호를 쉽게 고릅니다.</p>
+            <div class="mini-bus" aria-hidden="true"><i class="on">142</i><i>241</i><i>4212</i></div>
+          </article>
+          <article class="b b-wide dark-card spot reveal" data-par="1">
+            <span class="tag" data-i="stage.2">2단계</span>
+            <h3 data-i="feat.recalc.h">실시간 재계산</h3>
+            <p data-i="feat.recalc.p">버스 도착 예정이 바뀌면 나갈 시간도 함께 바꿔서 다시 알려 줍니다.</p>
+            <div class="mini-recalc" aria-hidden="true">
+              <span class="old">07:52</span><b>→</b><span class="new" id="recalcNew">07:50</span><small id="recalcWhy" data-i="feat.recalc.w1">버스가 2분 일찍 와요</small>
+            </div>
+          </article>
+          <article class="b spot reveal" data-par="0">
+            <span class="tag" data-i="stage.2">2단계</span>
+            <h3 data-i="feat.next.h">놓쳤을 때 다음 버스</h3>
+            <p data-i="feat.next.p">이번 버스를 놓쳤다면 다음 버스 기준의 나갈 시간을 바로 안내합니다.</p>
+          </article>
+          <article class="b spot reveal" data-par="2">
+            <span class="tag" data-i="stage.3">3단계</span>
+            <h3 data-i="feat.voice.h">말로 하는 설정</h3>
+            <p data-i="feat.voice.p">“평일 8시 버스”처럼 말하듯 입력하면 설정으로 바꿔 주는 AI 입력을 검토합니다.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SETUP / DEMO ================= -->
+    <section class="sec dark" id="demo" data-p>
+      <div class="demo-glow" id="demoGlow" aria-hidden="true"></div>
+      <div class="fx-layer" aria-hidden="true">
+        <i class="fx ring" data-depth="0.5" style="--x:92%;--y:5%;--s:200px"></i>
+        <i class="fx cross" data-depth="1" style="--x:2%;--y:60%;--s:34px"></i>
+        <i class="fx dot" data-depth="1.3" style="--x:48%;--y:96%;--s:12px"></i>
+      </div>
+      <div class="wrap">
+        <p class="eyebrow reveal">04 · <span data-i="setup.eyebrow">설정 방법</span></p>
+        <h2 class="split" data-split data-ih="setup.h2">알람 맞추듯,<br><em>여섯 가지</em>만 정하세요.</h2>
+        <p class="sub reveal" data-i="setup.sub">요일, 시간, 집, 정류장, 도보 거리, 버스 번호. 모두 사용자가 직접 정합니다. 한 번 정해 두면 PilotAi가 매번 계산해서 알림을 보냅니다.</p>
+
+        <ol class="six" id="six">
+          <li><span>1</span><div><b data-i="six.1">요일</b><small data-i="six.1s">알림을 받을 요일</small></div></li>
+          <li><span>2</span><div><b data-i="six.2">시간</b><small data-i="six.2s">타려는 버스의 출발 시각</small></div></li>
+          <li><span>3</span><div><b data-i="six.3">집</b><small data-i="six.3s">주소 검색으로 위치 저장</small></div></li>
+          <li><span>4</span><div><b data-i="six.4">정류장</b><small data-i="six.4s">집 근처 정류장 중 선택</small></div></li>
+          <li><span>5</span><div><b data-i="six.5">도보 거리</b><small data-i="six.5s">걷는 시간은 자동 계산</small></div></li>
+          <li><span>6</span><div><b data-i="six.6">버스 번호</b><small data-i="six.6s">탈 버스 (여러 개 가능)</small></div></li>
+        </ol>
+        <p class="six-end reveal"><i aria-hidden="true">→</i><span data-i="six.end">여기까지만 정하면 끝. 이후 알림은 자동으로 갑니다.</span></p>
+
+        <h3 class="try reveal" data-i="setup.try">직접 해 보기</h3>
+        <p class="sub small reveal" data-i="setup.try.sub">아래 값은 모두 예시이고 바꿔 볼 수 있습니다. 이 화면에 입력한 내용은 어디에도 저장하거나 보내지 않습니다.</p>
+
+        <div class="presets reveal" role="group" data-ia="aria-label:setup.presets.aria" aria-label="상황 예시">
+          <button type="button" class="preset on" data-preset="0" data-i="preset.0">출근 · 08:00</button>
+          <button type="button" class="preset" data-preset="1" data-i="preset.1">등교 · 07:30</button>
+          <button type="button" class="preset" data-preset="2" data-i="preset.2">퇴근 · 18:40 (3분 늦음)</button>
+        </div>
+
+        <div class="demo reveal">
+          <form class="controls" onsubmit="return false" data-ia="aria-label:setup.form.aria" aria-label="알림 설정">
+            <fieldset class="days">
+              <legend><span data-i="set.days">① 요일</span>
+                <span class="quick"><button type="button" data-quick="weekday" data-i="set.weekday">평일</button><button type="button" data-quick="weekend" data-i="set.weekend">주말</button><button type="button" data-quick="all" data-i="set.all">매일</button></span>
+              </legend>
+              <div class="chips" id="days"></div>
+            </fieldset>
+
+            <label class="field"><span data-i="set.time">② 버스 출발 시각</span><input type="time" id="busTime" value="08:00"></label>
+
+            <label class="field"><span data-i="set.home">③ 집</span>
+              <input type="text" id="homeAddr" class="txt" data-ia="placeholder:set.home.ph" placeholder="도로명 주소 또는 우편번호" autocomplete="off">
+            </label>
+
+            <label class="field"><span data-i="set.stop">④ 정류장</span>
+              <select id="stopSel" class="txt"></select>
+            </label>
+
+            <label class="field"><span><i data-i="set.dist">⑤ 도보 거리</i> <output id="distOut">520m · 약 8분</output></span>
+              <input type="range" id="dist" min="50" max="1500" step="10" value="520">
+            </label>
+
+            <div class="field"><span data-i="set.bus">⑥ 버스 번호</span>
+              <div class="busrow2" id="busRow"></div>
+              <input type="text" id="busCustom" class="txt small" data-ia="placeholder:set.bus.ph" placeholder="직접 입력 (예: 7016)" inputmode="numeric" maxlength="8" autocomplete="off">
+            </div>
+
+            <details class="adv">
+              <summary data-i="set.adv">더 정확하게 (선택)</summary>
+              <label class="field"><span><i data-i="set.buf">여유 시간</i> <output id="bufOut">0분</output></span><input type="range" id="buf" min="0" max="10" value="0"></label>
+              <label class="field"><span><i data-i="set.delay">버스 도착 변화</i> <output id="delayOut">예정대로</output></span><input type="range" id="delay" min="-3" max="10" value="0"></label>
+            </details>
+          </form>
+
+          <div class="result" aria-live="polite">
+            <p class="result-k" data-i="res.k">집에서 나갈 시간</p>
+            <p class="led" id="departLed">07:52</p>
+            <p class="result-sum" id="summary"></p>
+            <div class="timeline" aria-hidden="true">
+              <div class="tl-track"><i class="tl-walk" id="tlWalk"></i><i class="tl-wait" id="tlWait"></i></div>
+              <div class="tl-labels"><span id="tlA"></span><span id="tlB"></span></div>
+            </div>
+            <div class="push" id="push">
+              <div class="push-app"><span class="brand-mark" aria-hidden="true"></span>PilotAi<em data-i="res.now">지금</em></div>
+              <p class="push-t" id="pushT" data-i="res.go">지금 출발하세요!</p>
+              <p class="push-b" id="pushB"></p>
+            </div>
+            <button type="button" class="btn primary save" id="saveBtn" data-i="res.save">알람 저장 (예시)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= COMPARE ================= -->
+    <section class="sec" id="compare" data-p>
+      <div class="fx-layer" aria-hidden="true">
+        <i class="fx plus" data-depth="0.9" style="--x:94%;--y:12%;--s:34px"></i>
+        <i class="fx ring" data-depth="0.5" style="--x:-2%;--y:70%;--s:120px"></i>
+      </div>
+      <div class="wrap">
+        <p class="eyebrow reveal">05 · <span data-i="cmp.eyebrow">이미 있는 서비스</span></p>
+        <h2 class="split" data-split data-ih="cmp.h2">비슷한 서비스는 있습니다.<br><em>그래서 차별점을 정했습니다.</em></h2>
+        <p class="sub reveal" data-i="cmp.sub">공개된 앱 설명과 서비스 화면을 기준으로 정리했습니다. 확인하지 못한 항목은 “—”로 두었습니다.</p>
+
+        <div class="table-wrap reveal" id="cmpWrap">
+          <table>
+            <thead><tr><th scope="col" data-i="cmp.th0">기능</th><th scope="col">카카오버스</th><th scope="col" data-i="cmp.th2">전국 스마트 버스</th><th scope="col" data-i="cmp.th3">버스각</th><th scope="col" class="us" data-i="cmp.th4">PilotAi 목표</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" data-i="cmp.r1">실시간 버스 도착 정보</th><td>●</td><td>●</td><td>●</td><td class="us">◎</td></tr>
+              <tr><th scope="row" data-i="cmp.r2">정해 둔 시간의 반복 알람</th><td>—</td><td>●</td><td>●</td><td class="us">◎</td></tr>
+              <tr><th scope="row" data-i="cmp.r3">걷는 시간을 뺀 출발 알림</th><td>—</td><td>—</td><td>● <small data-i="cmp.manual">직접 입력</small></td><td class="us">◎</td></tr>
+              <tr><th scope="row" data-i="cmp.r4">걷는 시간 자동 계산</th><td>—</td><td>—</td><td>—</td><td class="us">◎</td></tr>
+              <tr><th scope="row" data-i="cmp.r5">버스 변화에 따라 나갈 시간 재계산</th><td>—</td><td>—</td><td>—</td><td class="us">◎</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="legend reveal" data-i="cmp.legend">● 공개 설명에서 확인됨 · — 확인하지 못함 · ◎ PilotAi가 목표로 하는 기능(아직 만들어지지 않음)</p>
+        <p class="note reveal" data-i="cmp.note">버스각은 개인이 만든 웹앱으로, 핵심 아이디어가 가장 가깝습니다. PilotAi는 “걷는 시간 자동 계산”과 “변화에 따른 재계산”으로 차이를 만들려고 합니다.</p>
+      </div>
+    </section>
+
+    <!-- ================= BUILD ================= -->
+    <section class="sec alt" id="build" data-p>
+      <div class="wrap">
+        <p class="eyebrow reveal">06 · <span data-i="build.eyebrow">어떻게 만들까</span></p>
+        <h2 class="split" data-split data-ih="build.h2">데이터는 <em>공공 API</em>에서,<br>알림은 <em>무료 방식</em>부터.</h2>
+
+        <div class="flow" id="flow" data-ia="aria-label:build.flow.aria" aria-label="데이터 흐름">
+          <div class="node" style="--k:0"><small data-i="build.n1s">버스 도착정보</small><b data-i="build.n1">서울시 공공데이터</b></div>
+          <div class="wire"><i></i></div>
+          <div class="node core" style="--k:1"><small data-i="build.n2s">모아서 나눠 쓰기</small><b>PilotAi <span data-i="build.n2">서버</span></b></div>
+          <div class="wire"><i></i></div>
+          <div class="node" style="--k:2"><small data-i="build.n3s">웹 푸시</small><b data-i="build.n3">내 휴대폰</b></div>
+          <div class="node side" style="--k:3"><small data-i="build.n4s">등록할 때 1회</small><b data-i="build.n4">도보 경로 API</b></div>
+        </div>
+
+        <div class="cards three">
+          <article class="card spot reveal">
+            <span class="tag line" data-i="build.c1.tag">버스 도착정보</span><h3 data-i="build.c1.h">서울시 공공데이터</h3>
+            <p data-i="build.c1.p">서울특별시 버스도착정보조회 서비스를 씁니다. 무료이고 출처를 표시하면 되며, 개발 단계의 호출 한도는 하루 1,000건입니다. 그래서 정류장·노선 단위로 한 번 조회한 결과를 여러 사용자가 나눠 쓰는 구조로 설계합니다.</p>
+          </article>
+          <article class="card spot reveal">
+            <span class="tag line" data-i="build.c2.tag">걷는 시간</span><h3 data-i="build.c2.h">도보 경로 API</h3>
+            <p data-i="build.c2.p">집과 정류장은 고정이라, 등록할 때 한 번만 계산해 저장하면 됩니다. 카카오맵 도보 경로 API는 첫 앱 기준 하루 1,000건까지 무료입니다. 사용자가 직접 고칠 수도 있게 합니다.</p>
+          </article>
+          <article class="card spot reveal">
+            <span class="tag line" data-i="build.c3.tag">알림</span><h3 data-i="build.c3.h">웹 푸시부터</h3>
+            <p data-i="build.c3.p">웹 푸시는 무료로 시작할 수 있습니다. 토스 앱 안의 미니앱 푸시는 건당 비용과 조건을 확인한 뒤 결정합니다.</p>
+          </article>
+        </div>
+        <p class="note reveal" data-i="build.note">1차 범위는 서울입니다. 이후 경기·인천 등 다른 지역의 버스 정보 시스템을 추가로 연동합니다.</p>
+      </div>
+    </section>
+
+    <!-- ================= ROADMAP ================= -->
+    <section class="sec dark" id="roadmap" data-p>
+      <div class="fx-layer" aria-hidden="true">
+        <i class="fx arc" data-depth="0.7" style="--x:86%;--y:6%;--s:170px"></i>
+        <i class="fx dot" data-depth="1.2" style="--x:10%;--y:90%;--s:14px"></i>
+      </div>
+      <div class="wrap">
+        <p class="eyebrow reveal">07 · <span data-i="road.eyebrow">계획</span></p>
+        <h2 class="split" data-split data-ih="road.h2">작게 시작해서 <em>정확하게</em> 키웁니다.</h2>
+
+        <div class="road-track" aria-hidden="true"><i id="roadFill"></i></div>
+        <div class="road" id="road">
+          <article class="road-item done spot reveal">
+            <span class="road-n" data-i="road.0.n">지금</span>
+            <h3 data-i="road.0.h">조사와 소개서</h3>
+            <ul><li data-i="road.0.1">기존 서비스와 데이터 조사</li><li data-i="road.0.2">이 소개서 만들기</li><li data-i="road.0.3">개발 공부와 준비</li></ul>
+          </article>
+          <article class="road-item spot reveal">
+            <span class="road-n">1</span>
+            <h3 data-i="road.1.h">프로토타입 · 서울</h3>
+            <ul><li data-i="road.1.1">주소 저장, 정류장·버스 선택</li><li data-i="road.1.2">걷는 시간 계산</li><li data-i="road.1.3">요일·시간 알림</li></ul>
+          </article>
+          <article class="road-item spot reveal">
+            <span class="road-n">2</span>
+            <h3 data-i="road.2.h">정확도 높이기</h3>
+            <ul><li data-i="road.2.1">도착 변화에 따른 재계산</li><li data-i="road.2.2">놓쳤을 때 다음 버스 안내</li><li data-i="road.2.3">알림 방식 확대 검토</li></ul>
+          </article>
+          <article class="road-item spot reveal">
+            <span class="road-n">3</span>
+            <h3 data-i="road.3.h">지역 확대와 AI</h3>
+            <ul><li data-i="road.3.1">경기·인천 등 지역 확대</li><li data-i="road.3.2">말로 하는 설정</li><li data-i="road.3.3">앱 출시 검토</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="sec" id="faq" data-p>
+      <div class="wrap narrow">
+        <p class="eyebrow reveal">08 · <span data-i="faq.eyebrow">자주 묻는 질문</span></p>
+        <h2 class="split" data-split data-i="faq.h2">궁금한 점</h2>
+        <div class="faq">
+          <details class="reveal" open><summary data-i="faq.1q">지금 바로 쓸 수 있나요?</summary><p data-i="faq.1a">아직 아닙니다. 지금은 아이디어와 조사를 정리한 소개서 단계이고, 서울 기준 프로토타입을 먼저 개발할 계획입니다.</p></details>
+          <details class="reveal"><summary data-i="faq.2q">알람은 어떻게 설정하나요?</summary><p data-i="faq.2a">휴대폰 알람을 맞추듯 요일, 시간, 집, 정류장, 도보 거리, 버스 번호를 정하면 됩니다. 한 번 정해 두면 PilotAi가 매번 계산해서 알림을 보내는 것이 목표입니다.</p></details>
+          <details class="reveal"><summary data-i="faq.3q">어느 지역에서 쓸 수 있게 되나요?</summary><p data-i="faq.3a">1차 목표는 서울입니다. 이후 경기·인천 등 다른 지역의 버스 정보 시스템을 추가로 연동해 넓혀 갑니다.</p></details>
+          <details class="reveal"><summary data-i="faq.4q">왜 우편번호만 받지 않나요?</summary><p data-i="faq.4a">5자리 우편번호는 한 구역에 건물이 여러 개라서 “가장 가까운 정류장”과 걷는 시간을 정확히 계산할 수 없습니다. 우편번호가 함께 나오는 주소 검색으로 집 위치를 받는 것을 목표로 합니다.</p></details>
+          <details class="reveal"><summary data-i="faq.5q">버스가 예정과 다르게 오면요?</summary><p data-i="faq.5a">실시간 정보도 교통 상황에 따라 계속 바뀌어서 정확한 도착을 보장할 수는 없습니다. 그래서 여유 시간을 직접 정할 수 있게 하고, 도착이 바뀌면 나갈 시간을 다시 계산해 알려 주는 기능을 2단계로 계획하고 있습니다.</p></details>
+          <details class="reveal"><summary data-i="faq.6q">이미 비슷한 앱이 있지 않나요?</summary><p data-i="faq.6a">있습니다. 카카오버스, 전국 스마트 버스가 있고, 걷는 시간을 빼서 알려 주는 개인 웹앱(버스각)도 있습니다. PilotAi는 걷는 시간을 자동으로 계산하고 도착 변화에 맞춰 다시 계산하는 데 집중합니다.</p></details>
+          <details class="reveal"><summary data-i="faq.7q">내 위치 정보는 어떻게 쓰이나요?</summary><p data-i="faq.7a">집 주소는 정류장 추천과 걷는 시간 계산에만 쓰도록 설계할 계획입니다. 개인정보 처리 방침은 실제 서비스를 열기 전에 마련합니다.</p></details>
+          <details class="reveal"><summary data-i="faq.8q">무료인가요?</summary><p data-i="faq.8a">가격은 아직 정하지 않았습니다. 버스 정보는 무료 공공 데이터를 기반으로 하므로, 기본 기능을 가볍게 시작할 수 있게 설계하는 것이 목표입니다.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section class="sec dark cta" id="cta" data-p>
+      <div class="cta-glow" aria-hidden="true"></div>
+      <div class="fx-layer" aria-hidden="true">
+        <i class="fx ring" data-depth="0.8" style="--x:12%;--y:20%;--s:130px"></i>
+        <i class="fx ring" data-depth="1.1" style="--x:82%;--y:62%;--s:80px"></i>
+        <i class="fx cross" data-depth="0.9" style="--x:74%;--y:14%;--s:34px"></i>
+        <i class="fx dot" data-depth="1.4" style="--x:24%;--y:78%;--s:14px"></i>
+      </div>
+      <div class="wrap">
+        <p class="eyebrow reveal">PILOTAI</p>
+        <h2 class="cta-h" id="ctaH" data-ih="cta.h2">다음 버스는,<br><em>놓치지 마세요.</em></h2>
+        <p class="sub reveal" data-i="cta.sub">Pilot은 공항의 탑승 안내 방송에서 따온 이름입니다. 비행기 시간이 바뀌면 바로 방송하듯, 버스 시간이 미뤄지거나 당겨져도 실시간으로 받아 나갈 시간을 알려 드립니다.</p>
+        <div class="hero-cta reveal">
+          <button type="button" class="btn primary magnetic" data-open-contact data-i="cta.contact">문의하기</button>
+          <a class="btn ghost" href="#demo" data-i="cta.try">설정해 보기</a>
+        </div>
+        <p class="cta-note reveal" data-i="cta.note">출시 소식 신청은 준비 중입니다. 지금은 문의로 의견을 남겨 주세요.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER / CREDITS ================= -->
+  <footer class="foot" id="credits">
+    <div class="wrap">
+      <ol class="foot-notes">
+        <li data-i="foot.n1">PilotAi는 아직 출시되지 않은 서비스입니다. 이 페이지의 화면, 시각, 정류장·버스 이름은 모두 이해를 돕기 위한 예시이며 실제 버스 정보가 아닙니다.</li>
+        <li data-i="foot.n2">실제 서비스에서 버스 도착 정보는 교통 상황에 따라 달라질 수 있으며, 정확한 도착을 보장하지 않습니다.</li>
+        <li data-i="foot.n3">버스 도착정보: 서울특별시 버스도착정보조회 서비스(공공데이터포털, 공공저작물 제1유형 출처표시).</li>
+        <li data-i="foot.n4">다른 서비스와의 비교는 공개된 앱 설명과 서비스 화면을 기준으로 했으며, 확인하지 못한 항목은 “—”로 표시했습니다.</li>
+        <li data-i="foot.n5">설정 체험 화면에 입력한 내용은 저장되거나 전송되지 않습니다.</li>
+      </ol>
+
+      <div class="crumb"><span class="brand-mark" aria-hidden="true"></span><i>›</i><span>PilotAi</span><i>›</i><span data-i="foot.crumb">소개</span></div>
+
+      <div class="foot-cols">
+        <div>
+          <h4 data-i="foot.browse">둘러보기</h4>
+          <ul>
+            <li><a href="#top" data-i="foot.b1">한눈에 보기</a></li>
+            <li><a href="#problem" data-i="foot.b2">문제</a></li>
+            <li><a href="#how" data-i="foot.b3">작동 방식</a></li>
+            <li><a href="#features" data-i="foot.b4">기능</a></li>
+            <li><a href="#demo" data-i="foot.b5">설정 방법</a></li>
+            <li><a href="#compare" data-i="foot.b6">기존 서비스와 비교</a></li>
+            <li><a href="#build" data-i="foot.b7">어떻게 만들까</a></li>
+            <li><a href="#roadmap" data-i="foot.b8">계획</a></li>
+            <li><a href="#faq" data-i="foot.b9">자주 묻는 질문</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 data-i="foot.contact">문의</h4>
+          <ul>
+            <li><a href="mailto:gwanhyeon5853@gmail.com">gwanhyeon5853@gmail.com</a></li>
+            <li><button type="button" class="linkbtn" data-open-contact="idea" data-i="foot.c1">아이디어 피드백</button></li>
+            <li><button type="button" class="linkbtn" data-open-contact="invest" data-i="foot.c2">지원 및 투자</button></li>
+            <li><button type="button" class="linkbtn" data-open-contact="visit" data-i="foot.c3">구경하러 왔어요</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4 data-i="foot.made">제작</h4>
+          <dl class="credits">
+            <div><dt data-i="foot.dev">개발</dt><dd data-i="foot.dev.n">김은율 · 안관현</dd></div>
+            <div><dt data-i="foot.idea">아이디어</dt><dd data-i="foot.idea.n">김은율 · 안관현</dd></div>
+            <div><dt data-i="foot.design">디자인</dt><dd data-i="foot.design.n">안관현</dd></div>
+          </dl>
+        </div>
+        <div>
+          <h4 data-i="foot.ref">디자인 참고</h4>
+          <ul>
+            <li><a href="https://www.eylabs.co.kr/" target="_blank" rel="noopener">EY LABS</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="copy">Copyright © 2026 PilotAi</p>
+    </div>
+  </footer>
+
+  <!-- ================= 문의 창 ================= -->
+  <dialog class="contact" id="contact" aria-labelledby="ctTitle">
+    <form method="dialog" class="ct-close"><button aria-label="닫기" data-ia="aria-label:ct.close">✕</button></form>
+    <div class="ct-step" id="ctStep1">
+      <p class="eyebrow">CONTACT</p>
+      <h2 id="ctTitle" data-i="ct.title">문의해 주세요</h2>
+      <p class="ct-sub" data-i="ct.sub">어떤 이야기를 나누고 싶으신가요?</p>
+      <div class="ct-opts">
+        <button type="button" class="ct-opt" data-kind="idea"><i>1</i><div><b data-i="ct.o1">아이디어 피드백</b><small data-i="ct.o1s">불편했던 경험, 바라는 기능, 아이디어에 대한 생각을 들려주세요.</small></div><em>→</em></button>
+        <button type="button" class="ct-opt" data-kind="invest"><i>2</i><div><b data-i="ct.o2">지원 및 투자</b><small data-i="ct.o2s">지원, 협업, 투자 제안을 보내 주세요.</small></div><em>→</em></button>
+        <button type="button" class="ct-opt" data-kind="visit"><i>3</i><div><b data-i="ct.o3">구경하러 왔어요</b><small data-i="ct.o3s">그냥 둘러보러 오셨나요? 인사 한마디도 반갑습니다.</small></div><em>→</em></button>
+      </div>
+    </div>
+    <form class="ct-step" id="ctStep2" hidden onsubmit="return false">
+      <button type="button" class="ct-back" id="ctBack" data-i="ct.back">← 다시 고르기</button>
+      <h2 id="ctKindTitle"></h2>
+      <label class="ct-f"><span data-i="ct.msg">메시지</span><textarea id="ctMsg" rows="5" data-ia="placeholder:ct.msg.ph" placeholder="자유롭게 적어 주세요."></textarea></label>
+      <label class="ct-f"><span data-i="ct.reply">답장 받을 이메일 (선택)</span><input type="email" id="ctReply" data-ia="placeholder:ct.reply.ph" placeholder="name@example.com" autocomplete="email"></label>
+      <div class="ct-act">
+        <button type="submit" class="btn primary" id="ctSend" data-i="ct.send">메일로 보내기</button>
+        <button type="button" class="btn ghost light" id="ctCopy" data-i="ct.copy">주소 복사</button>
+      </div>
+      <p class="ct-note" id="ctNote" data-i="ct.note">‘메일로 보내기’를 누르면 내 메일 앱이 열리고, 내용이 미리 채워집니다. 메일 앱에서 보내기를 눌러야 전달됩니다.</p>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="i18n.js"></script>
+  <script src="audio.js"></script>
+  <script src="fx.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
