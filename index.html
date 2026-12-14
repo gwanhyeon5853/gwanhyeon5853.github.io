@@ -517,6 +517,52 @@
     .proj-mark .x { font-size: 1.4rem; color: var(--p-mute); font-weight: 300; }
     .proj--about .proj-title { font-size: clamp(2.2rem, 3.8vw, 3.4rem); text-shadow: 0 0 40px rgba(255,255,255,.25); }
     .proj--about .proj-link:hover .round { color: #0d0d0d; }
+    /* BREATH — 앱처럼 짙은 숲색 + 민트 숨쉬기 구슬 */
+    .proj--breath {
+      --p-bg: #142321; --p-acc: #77b995; --p-fg: #eaf3ee;
+      --p-line: rgba(216,235,221,.12); --p-pill: rgba(216,235,221,.08); --p-mute: rgba(216,235,221,.6);
+    }
+    .proj--breath .proj-cover {
+      background:
+        radial-gradient(60% 55% at 78% 52%, rgba(119,185,149,.3), transparent 68%),
+        linear-gradient(160deg, #1b302c, #0f1c1a);
+    }
+    .proj--breath .proj-cover::before { background: repeating-linear-gradient(90deg, rgba(216,235,221,.05) 0 1px, transparent 1px 72px); }
+    .proj--breath .proj-link:hover .round { color: #0f1c1a; }
+    .breath-mark { display: inline-flex; align-items: center; gap: .9rem; }
+    .breath-mark svg { width: 64px; height: 64px; border-radius: 16px; box-shadow: 0 0 0 1px rgba(216,235,221,.14), 0 14px 36px rgba(119,185,149,.28); }
+    .breath-mark small { font-family: "Geist Mono", ui-monospace, Menlo, monospace; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--p-mute); line-height: 1.5; }
+    .proj--breath .proj-title .dot { color: var(--p-acc); }
+    .breath-tag { font-family: var(--font-display); font-size: 1.02rem; font-weight: 600; letter-spacing: -.01em; color: #cfe6d7; margin-bottom: .35rem; }
+    .breath-orb { position: absolute; z-index: -1; right: -36px; top: 50%; width: 300px; height: 300px; transform: translateY(-50%); pointer-events: none; }
+    .breath-orb i { position: absolute; border-radius: 50%; border: 1px solid rgba(119,185,149,.28); animation: breathRing 8s ease-in-out infinite; }
+    .breath-orb i:nth-of-type(1) { inset: 0; animation-delay: -1.2s; border-color: rgba(119,185,149,.14); }
+    .breath-orb i:nth-of-type(2) { inset: 26px; animation-delay: -.8s; border-color: rgba(119,185,149,.2); }
+    .breath-orb i:nth-of-type(3) { inset: 52px; animation-delay: -.4s; }
+    .breath-orb i:nth-of-type(4) { inset: 76px; border-color: rgba(119,185,149,.4); }
+    .breath-orb b {
+      position: absolute; inset: 102px; border-radius: 50%;
+      display: grid; place-items: center; font-size: .78rem; font-weight: 700; color: #133126;
+      background: radial-gradient(circle at 35% 30%, #d4f3de, #8fd0a8 45%, #3e8a63 100%);
+      box-shadow: 0 0 50px rgba(119,185,149,.55), inset 0 -8px 20px rgba(20,35,33,.25);
+      animation: breathCore 8s ease-in-out infinite;
+    }
+    @keyframes breathCore { 0%, 100% { transform: scale(.9); } 45% { transform: scale(1.08); } }
+    @keyframes breathRing { 0%, 100% { transform: scale(.96); opacity: .7; } 45% { transform: scale(1.04); opacity: 1; } }
+    .breath-chip {
+      position: absolute; padding: .42rem .75rem; border-radius: 12px;
+      background: #fff; color: #1f5a40; font-weight: 800; font-size: .95rem; letter-spacing: -.01em;
+      box-shadow: 0 12px 28px rgba(0,0,0,.28);
+    }
+    .breath-chip.d { top: 6%; left: -2%; }
+    .breath-chip.hp { bottom: 22%; left: -16%; display: inline-flex; align-items: center; gap: .5rem; font-size: .68rem; color: #6b7a74; }
+    .breath-chip.hp s { display: block; width: 58px; height: 6px; border-radius: 6px; background: linear-gradient(90deg, #f1735a 62%, #e7ece9 62%); }
+    .breath-chip.st { bottom: 2%; left: 30%; background: #142321; color: #fff; font-size: .8rem; box-shadow: 0 0 0 1px rgba(216,235,221,.18), 0 12px 28px rgba(0,0,0,.3); }
+    .who-list { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .who { display: inline-flex; align-items: center; gap: .5rem; padding: .25rem .8rem .25rem .25rem; border-radius: 999px; background: var(--p-pill); font-weight: 600; font-size: .9rem; }
+    .who i { width: 1.7rem; height: 1.7rem; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: .66rem; font-weight: 700; letter-spacing: .02em; background: var(--p-acc); color: #0f1c1a; }
+    .who.alt i { background: #d8ebdd; }
+    .proj-links { display: flex; flex-wrap: wrap; gap: .9rem 1.8rem; }
     .credit-chip {
       display: inline-flex; align-items: center; gap: .6rem;
       margin-left: .6rem; padding: .3rem .75rem .3rem .35rem;
@@ -1018,6 +1064,10 @@
       .award-feature, .award-feature.dark { grid-template-columns: 1fr; }
       .proj { grid-template-columns: 1fr; }
       .proj-cover { min-height: 280px; }
+      .breath-orb { width: 230px; height: 230px; right: -50px; }
+      .breath-orb i:nth-of-type(2) { inset: 20px; } .breath-orb i:nth-of-type(3) { inset: 40px; } .breath-orb i:nth-of-type(4) { inset: 58px; }
+      .breath-orb b { inset: 78px; font-size: .68rem; }
+      .breath-chip.hp { display: none; }
       .proj--dssi .proj-cover, .proj--about .proj-cover { border-right: 0; border-bottom: 1px solid var(--p-line); }
       .credit-chip { margin: .5rem 0 0; }
       .proj-rows > div { grid-template-columns: 1fr; gap: .6rem; }
@@ -1324,7 +1374,7 @@
 
       <!-- Projects -->
       <div class="sub-head reveal">
-        <h3><span data-i18n="proj.head">프로젝트</span><span class="count">04</span></h3>
+        <h3><span data-i18n="proj.head">프로젝트</span><span class="count">05</span></h3>
         <p data-i18n="proj.headSub">직접 만들고, 팀으로 겨루는 중.</p>
       </div>
       <div class="projects">
@@ -1452,6 +1502,49 @@
               </dd></div>
               <div><dt data-i18n="proj.kField">분야</dt><dd class="pills"><span data-i18n="proj.tDesign">디자인</span><span>WEB</span><span data-i18n="proj.tSchool">학교</span></dd></div>
               <div><dt data-i18n="proj.kLink">링크</dt><dd><a class="proj-link" href="https://about.dssi.kr/" target="_blank" rel="noopener">about.dssi.kr <span class="round">↗</span></a></dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="proj proj--breath reveal" id="proj-breath">
+          <div class="proj-cover">
+            <span class="proj-status"><span class="dot"></span><span data-i18n="proj.public">공개 중</span></span>
+            <div class="breath-orb" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><b data-i18n="p5.orb">내쉬세요</b>
+              <span class="breath-chip d">D-30</span>
+              <span class="breath-chip hp">HP <s></s></span>
+              <span class="breath-chip st" data-i18n="p5.streak">7일 연속</span>
+            </div>
+            <div class="proj-mark">
+              <span class="breath-mark">
+                <svg viewBox="0 0 32 32" aria-label="BREATH 로고" role="img"><rect width="32" height="32" rx="8" fill="#0f1c1a"/><g fill="none" stroke="#D8EBDD" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 7v18"/><path d="M10 7h4a4.5 4.5 0 0 1 0 9h-4"/><path d="M10 16h5a4.5 4.5 0 0 1 0 9h-5"/></g><circle cx="24" cy="8" r="1.8" fill="#77B995"/></svg>
+                <small data-i18n="p5.markSub">Solo project<br>Web app</small>
+              </span>
+            </div>
+            <div>
+              <h4 class="proj-title">BREATH<span class="dot">.</span></h4>
+              <p class="breath-tag">Take a breath. Take back control.</p>
+              <p class="proj-sub" data-i18n="p5.sub">전자담배 끊기 도우미 · 혼자 만든 웹 서비스</p>
+            </div>
+          </div>
+          <div class="proj-body">
+            <p class="proj-desc" data-i18n="p5.desc">요즘 전자담배가 학생과 많은 사람들에게 주는 피해와 문제가 커지고 있어요. 이걸 끊고 회복할 수 있는 재미있는 방법과 아이디어를 조사해서, 제 힘으로 직접 개발한 웹사이트예요. 내가 쓰던 전담을 나만의 캐릭터로 만들고 디자인해, 그 캐릭터와 함께 하루씩 끊어 가요. 오늘의 체크리스트, 팁, 전담의 위험을 알려 주는 사실과 글, D-day 같은 시스템을 내 상황에 맞춰 추천하고 함께 이겨 내요. 하나의 경험으로 처음부터 끝까지 혼자 만들었어요.</p>
+            <dl class="proj-rows">
+              <div><dt data-i18n="proj.kPeriod">기간</dt><dd data-i18n="p5.period">2026.12 · 공개 중</dd></div>
+              <div><dt data-i18n="proj.kRole">내 역할</dt><dd data-i18n="p5.role">혼자 개발 · 디자인 · 기획</dd></div>
+              <div><dt data-i18n="proj.kTeam">만든 사람</dt><dd>
+                <dl class="credits">
+                  <div><dt data-i18n="proj.cDev">개발</dt><dd><span class="who"><i>GA</i><span data-i18n="p5.me">안관현</span></span></dd></div>
+                  <div><dt data-i18n="proj.cDesign">디자인</dt><dd><span class="who"><i>GA</i><span data-i18n="p5.me">안관현</span></span></dd></div>
+                  <div><dt data-i18n="proj.cIdea">아이디어</dt><dd class="who-list"><span class="who"><i>GA</i><span data-i18n="p5.me">안관현</span></span><span class="who alt"><i>JY</i><span data-i18n="p5.jy">윤준혁</span></span></dd></div>
+                </dl>
+              </dd></div>
+              <div><dt data-i18n="proj.kFeatures">주요 기능</dt><dd class="pills" data-i18n="p5.feats"><span>나의 vape 캐릭터</span><span>오늘의 체크리스트</span><span>D-day · HP</span><span>충동 SOS</span><span>코치와 대화</span><span>하루 체크인</span><span>알아보기 글 30편</span><span>배지 9개</span></dd></div>
+              <div><dt data-i18n="proj.kField">분야</dt><dd class="pills"><span data-i18n="proj.tProd">서비스</span><span>WEB</span><span data-i18n="proj.tHealth">건강</span><span>SOLO</span></dd></div>
+              <div><dt data-i18n="proj.kLink">링크</dt><dd class="proj-links">
+                <a class="proj-link" href="https://gwanhyeon.kr/breath/" target="_blank" rel="noopener">gwanhyeon.kr/breath <span class="round">↗</span></a>
+                <a class="proj-link" href="https://gwanhyeon.kr/breath/about/" target="_blank" rel="noopener">breath/about <span class="round">↗</span></a>
+              </dd></div>
             </dl>
           </div>
         </article>
@@ -1724,6 +1817,13 @@
         'proj.public': 'Live', 'proj.cService': 'Service', 'proj.cMaker': 'Made by', 'proj.tDesign': 'Design',
         'p4.sub': 'Intro site for DSSI DASHBOARD · web design',
         'p4.desc': 'A website that introduces DSSI DASHBOARD to students and teachers seeing it for the first time. It walks through the overview, screen tour, vocabulary AI, accounts and features, campus photos, speed and security, sign-up and FAQ — in Korean, English and German. I designed the site.',
+        'proj.kTeam': 'Credits', 'proj.cDev': 'Development', 'proj.cDesign': 'Design', 'proj.cIdea': 'Idea', 'proj.kFeatures': 'Features', 'proj.tHealth': 'Health',
+        'p5.orb': 'Breathe out', 'p5.streak': '7-day streak', 'p5.markSub': 'Solo project<br>Web app',
+        'p5.sub': 'Quit-vaping companion · a web app I built solo',
+        'p5.desc': 'Vaping is doing more and more harm to students and many others. I researched fun ways to quit and recover — then built this website on my own. You turn the vape you used into your own character and design it, then quit day by day together with it. A daily checklist, tips, facts and articles about the risks of vaping, and a D-day system are suggested to fit your situation, so you beat it together. I built it from start to finish as a hands-on project.',
+        'p5.period': '2026.12 · live', 'p5.role': 'Built, designed and planned it solo',
+        'p5.me': 'Gwanhyeon An', 'p5.jy': 'Junhyuk Youn',
+        'p5.feats': '<span>My vape character</span><span>Daily checklist</span><span>D-day · HP</span><span>Craving SOS</span><span>Chat with a coach</span><span>Daily check-in</span><span>30 articles</span><span>9 badges</span>',
         'p4.period': '2026 · live', 'p4.role': 'Designed the intro site', 'p4.credit': 'Design: Benjamin (Gwanhyeon An)',
         'ach.boardHead': 'Licenses &amp; awards', 'ach.boardSub': 'What I’ve earned — and room for more.',
         'ach.title': 'A growing record.<br><em>What I’ve built, what I’ve earned, and room for more.</em>',
@@ -1828,6 +1928,13 @@
         'proj.public': 'Online', 'proj.cService': 'Dienst', 'proj.cMaker': 'Umsetzung', 'proj.tDesign': 'Design',
         'p4.sub': 'Infoseite zu DSSI DASHBOARD · Webdesign',
         'p4.desc': 'Eine Website, die DSSI DASHBOARD Schüler:innen und Lehrkräften vorstellt, die es zum ersten Mal sehen: Überblick, Rundgang durch die Ansichten, Vokabel-KI, Konten und Funktionen, Schulfotos, Tempo und Sicherheit, Registrierung und FAQ – auf Koreanisch, Englisch und Deutsch. Ich war für das Design der Website verantwortlich.',
+        'proj.kTeam': 'Mitwirkende', 'proj.cDev': 'Entwicklung', 'proj.cDesign': 'Design', 'proj.cIdea': 'Idee', 'proj.kFeatures': 'Funktionen', 'proj.tHealth': 'Gesundheit',
+        'p5.orb': 'Ausatmen', 'p5.streak': '7 Tage am Stück', 'p5.markSub': 'Soloprojekt<br>Web-App',
+        'p5.sub': 'Begleiter zum Vape-Ausstieg · allein entwickelte Web-App',
+        'p5.desc': 'Vapen richtet bei Schüler:innen und vielen anderen immer mehr Schaden an. Ich habe nach unterhaltsamen Wegen gesucht, davon loszukommen und sich zu erholen – und diese Website selbst entwickelt. Man verwandelt die eigene Vape in eine selbst gestaltete Figur und hört mit ihr Tag für Tag auf. Eine tägliche Checkliste, Tipps, Fakten und Artikel über die Risiken sowie ein D-Day-System werden passend zur eigenen Situation vorgeschlagen – man schafft es gemeinsam. Ich habe sie als eigenes Projekt von Anfang bis Ende gebaut.',
+        'p5.period': '12/2026 · online', 'p5.role': 'Allein entwickelt, gestaltet und geplant',
+        'p5.me': 'Gwanhyeon An', 'p5.jy': 'Junhyuk Youn',
+        'p5.feats': '<span>Meine Vape-Figur</span><span>Tägliche Checkliste</span><span>D-Day · HP</span><span>Craving-SOS</span><span>Chat mit dem Coach</span><span>Täglicher Check-in</span><span>30 Artikel</span><span>9 Abzeichen</span>',
         'p4.period': '2026 · online', 'p4.role': 'Design der Infoseite', 'p4.credit': 'Design: Benjamin (Gwanhyeon An)',
         'ach.boardHead': 'Lizenzen &amp; Preise', 'ach.boardSub': 'Was ich erreicht habe – und Platz für mehr.',
         'ach.title': 'Eine wachsende Liste.<br><em>Was ich gebaut und erreicht habe – und Platz für mehr.</em>',
