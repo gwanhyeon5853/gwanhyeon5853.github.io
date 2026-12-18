@@ -12,7 +12,7 @@
   <meta name="description" content="Gwanhyeon An — student at Deutsche Schule Seoul International. Portfolio.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Geist+Mono:wght@500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
   <script>
     // 첫 로딩 화면: 페이지(사진 · 글꼴)가 실제로 불러와지는 동안에만 점 지구본을 띄운다 — 아래 .loader
@@ -517,47 +517,54 @@
     .proj-mark .x { font-size: 1.4rem; color: var(--p-mute); font-weight: 300; }
     .proj--about .proj-title { font-size: clamp(2.2rem, 3.8vw, 3.4rem); text-shadow: 0 0 40px rgba(255,255,255,.25); }
     .proj--about .proj-link:hover .round { color: #0d0d0d; }
-    /* BREATH — 앱처럼 짙은 숲색 + 민트 숨쉬기 구슬 */
+    /* BREATH — 실제 사이트처럼: 짙은 숲색 + 숨 쉬는 10조각 링(한 조각은 코랄) + 실제 앱 홈 화면 */
     .proj--breath {
-      --p-bg: #142321; --p-acc: #77b995; --p-fg: #eaf3ee;
-      --p-line: rgba(216,235,221,.12); --p-pill: rgba(216,235,221,.08); --p-mute: rgba(216,235,221,.6);
+      --p-bg: #0E1A16; --p-acc: #19B374; --p-fg: #EAF2EC;
+      --p-line: rgba(234,242,236,.1); --p-pill: rgba(234,242,236,.07); --p-mute: #9FB2A8;
+      box-shadow: inset 0 0 0 1px rgba(234,242,236,.05);
     }
     .proj--breath .proj-cover {
+      container-type: inline-size;
+      min-height: 600px;
+      justify-content: flex-start;
       background:
-        radial-gradient(60% 55% at 78% 52%, rgba(119,185,149,.3), transparent 68%),
-        linear-gradient(160deg, #1b302c, #0f1c1a);
+        radial-gradient(58% 46% at 70% 50%, rgba(25,179,116,.24), transparent 70%),
+        radial-gradient(130% 95% at 55% 42%, #1A3D31, #0F1D18 55%, #070D0B);
+      border-right: 1px solid var(--p-line);
     }
-    .proj--breath .proj-cover::before { background: repeating-linear-gradient(90deg, rgba(216,235,221,.05) 0 1px, transparent 1px 72px); }
-    .proj--breath .proj-link:hover .round { color: #0f1c1a; }
+    .proj--breath .proj-cover::before { background: repeating-linear-gradient(90deg, rgba(234,242,236,.035) 0 1px, transparent 1px 72px); }
+    .proj--breath .proj-link:hover .round { color: #0E1A16; }
     .breath-mark { display: inline-flex; align-items: center; gap: .9rem; }
-    .breath-mark svg { width: 64px; height: 64px; border-radius: 16px; box-shadow: 0 0 0 1px rgba(216,235,221,.14), 0 14px 36px rgba(119,185,149,.28); }
+    .breath-mark img { width: 64px; height: 64px; border-radius: 15px; box-shadow: 0 0 0 1px rgba(234,242,236,.12), 0 16px 40px rgba(25,179,116,.32); }
     .breath-mark small { font-family: "Geist Mono", ui-monospace, Menlo, monospace; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--p-mute); line-height: 1.5; }
+    .bx-head { max-width: 50cqw; margin-top: auto; }
+    .proj--breath .proj-title { font-family: "Space Grotesk", var(--font-display); font-weight: 700; letter-spacing: -.035em; }
     .proj--breath .proj-title .dot { color: var(--p-acc); }
-    .breath-tag { font-family: var(--font-display); font-size: 1.02rem; font-weight: 600; letter-spacing: -.01em; color: #cfe6d7; margin-bottom: .35rem; }
-    .breath-orb { position: absolute; z-index: -1; right: -36px; top: 50%; width: 300px; height: 300px; transform: translateY(-50%); pointer-events: none; }
-    .breath-orb i { position: absolute; border-radius: 50%; border: 1px solid rgba(119,185,149,.28); animation: breathRing 8s ease-in-out infinite; }
-    .breath-orb i:nth-of-type(1) { inset: 0; animation-delay: -1.2s; border-color: rgba(119,185,149,.14); }
-    .breath-orb i:nth-of-type(2) { inset: 26px; animation-delay: -.8s; border-color: rgba(119,185,149,.2); }
-    .breath-orb i:nth-of-type(3) { inset: 52px; animation-delay: -.4s; }
-    .breath-orb i:nth-of-type(4) { inset: 76px; border-color: rgba(119,185,149,.4); }
-    .breath-orb b {
-      position: absolute; inset: 102px; border-radius: 50%;
-      display: grid; place-items: center; font-size: .78rem; font-weight: 700; color: #133126;
-      background: radial-gradient(circle at 35% 30%, #d4f3de, #8fd0a8 45%, #3e8a63 100%);
-      box-shadow: 0 0 50px rgba(119,185,149,.55), inset 0 -8px 20px rgba(20,35,33,.25);
-      animation: breathCore 8s ease-in-out infinite;
+    .breath-tag { font-family: "Space Grotesk", var(--font-display); font-size: 1.15rem; font-weight: 600; letter-spacing: -.01em; color: #CFE9DA; margin-bottom: .35rem; }
+    /* 실제 앱 화면(휴대폰) + 뒤에서 숨 쉬는 링 */
+    .bx-stage { position: absolute; z-index: -1; top: 50%; right: 11cqw; width: clamp(150px, 50cqw, 290px); transform: translateY(-50%); pointer-events: none; }
+    .bx-ring { position: absolute; left: 50%; top: 50%; width: 150%; aspect-ratio: 1; translate: -50% -50%; overflow: visible; }
+    .bx-ring g { transform-origin: 100px 100px; animation: bxBreathe 8s ease-in-out infinite; }
+    .bx-ring .glow { stroke-width: 22; opacity: .1; filter: blur(4px); }
+    .bx-ring .pieces { stroke-width: 9; }
+    .bx-ring path { fill: none; stroke-linecap: round; }
+    .bx-ring circle { fill: none; stroke: rgba(127,224,176,.16); stroke-width: .6; stroke-dasharray: 1 5; }
+    @keyframes bxBreathe { 0%, 100% { transform: scale(.93); } 45% { transform: scale(1.04); } }
+    .bx-phone {
+      position: relative; padding: 6px; border-radius: 15% / 7%;
+      background: linear-gradient(150deg, #2B3B35, #070B09 40%, #101814);
+      box-shadow: 0 0 0 1px rgba(234,242,236,.14), 0 40px 80px -20px rgba(0,0,0,.65), 0 0 90px rgba(25,179,116,.18);
+      rotate: -4deg;
     }
-    @keyframes breathCore { 0%, 100% { transform: scale(.9); } 45% { transform: scale(1.08); } }
-    @keyframes breathRing { 0%, 100% { transform: scale(.96); opacity: .7; } 45% { transform: scale(1.04); opacity: 1; } }
-    .breath-chip {
-      position: absolute; padding: .42rem .75rem; border-radius: 12px;
-      background: #fff; color: #1f5a40; font-weight: 800; font-size: .95rem; letter-spacing: -.01em;
-      box-shadow: 0 12px 28px rgba(0,0,0,.28);
-    }
-    .breath-chip.d { top: 6%; left: -2%; }
-    .breath-chip.hp { bottom: 22%; left: -16%; display: inline-flex; align-items: center; gap: .5rem; font-size: .68rem; color: #6b7a74; }
-    .breath-chip.hp s { display: block; width: 58px; height: 6px; border-radius: 6px; background: linear-gradient(90deg, #f1735a 62%, #e7ece9 62%); }
-    .breath-chip.st { bottom: 2%; left: 30%; background: #142321; color: #fff; font-size: .8rem; box-shadow: 0 0 0 1px rgba(216,235,221,.18), 0 12px 28px rgba(0,0,0,.3); }
+    .bx-phone::before { content: ""; position: absolute; z-index: 1; top: 14px; left: 50%; width: 26%; height: 3.4%; translate: -50% 0; border-radius: 99px; background: #050706; }
+    .bx-phone img { display: block; width: 100%; height: auto; border-radius: 12.5% / 5.8%; }
+    /* 숫자로 보면 · 지키는 것 */
+    .bx-nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+    .bx-nums div { padding: .75rem .9rem .8rem; border-radius: 14px; background: var(--p-pill); }
+    .bx-nums b { display: block; font-family: "Space Grotesk", var(--font-display); font-size: 1.65rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.1; color: #7FE0B0; }
+    .bx-nums span { display: block; margin-top: .15rem; font-size: .8rem; line-height: 1.35; color: var(--p-mute); }
+    .bx-safe span { display: inline-flex; align-items: center; gap: .45rem; }
+    .bx-safe span::before { content: ""; width: .7rem; height: .4rem; margin-top: -.15rem; border: solid var(--p-acc); border-width: 0 0 2px 2px; rotate: -45deg; }
     .who-list { display: flex; flex-wrap: wrap; gap: .5rem; }
     .who { display: inline-flex; align-items: center; gap: .5rem; padding: .25rem .8rem .25rem .25rem; border-radius: 999px; background: var(--p-pill); font-weight: 600; font-size: .9rem; }
     .who i { width: 1.7rem; height: 1.7rem; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: .66rem; font-weight: 700; letter-spacing: .02em; background: var(--p-acc); color: #0f1c1a; }
@@ -1064,11 +1071,13 @@
       .award-feature, .award-feature.dark { grid-template-columns: 1fr; }
       .proj { grid-template-columns: 1fr; }
       .proj-cover { min-height: 280px; }
-      .breath-orb { width: 230px; height: 230px; right: -50px; }
-      .breath-orb i:nth-of-type(2) { inset: 20px; } .breath-orb i:nth-of-type(3) { inset: 40px; } .breath-orb i:nth-of-type(4) { inset: 58px; }
-      .breath-orb b { inset: 78px; font-size: .68rem; }
-      .breath-chip.hp { display: none; }
-      .proj--dssi .proj-cover, .proj--about .proj-cover { border-right: 0; border-bottom: 1px solid var(--p-line); }
+      .proj--breath .proj-cover { min-height: clamp(470px, 128cqw, 660px); }
+      .bx-stage { right: 5cqw; width: clamp(140px, 46cqw, 230px); }
+      .bx-ring { width: 140%; }
+      .bx-head { max-width: 46cqw; }
+      .breath-mark { flex-direction: column; align-items: flex-start; gap: .7rem; }
+      .bx-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .proj--dssi .proj-cover, .proj--about .proj-cover, .proj--breath .proj-cover { border-right: 0; border-bottom: 1px solid var(--p-line); }
       .credit-chip { margin: .5rem 0 0; }
       .proj-rows > div { grid-template-columns: 1fr; gap: .6rem; }
       .sub-head { display: block; }
@@ -1509,29 +1518,27 @@
         <article class="proj proj--breath reveal" id="proj-breath">
           <div class="proj-cover">
             <span class="proj-status"><span class="dot"></span><span data-i18n="proj.public">공개 중</span></span>
-            <div class="breath-orb" aria-hidden="true">
-              <i></i><i></i><i></i><i></i><b data-i18n="p5.orb">내쉬세요</b>
-              <span class="breath-chip d">D-30</span>
-              <span class="breath-chip hp">HP <s></s></span>
-              <span class="breath-chip st" data-i18n="p5.streak">7일 연속</span>
+            <div class="bx-stage">
+              <svg class="bx-ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96"/><g class="glow"><path d="M178.66 85.42A80 80 0 0 1 178.66 114.58" stroke="#19B374"/><path d="M172.21 134.44A80 80 0 0 1 155.07 158.03" stroke="#2FCB8B"/><path d="M138.17 170.31A80 80 0 0 1 110.44 179.32" stroke="#19B374"/><path d="M89.56 179.32A80 80 0 0 1 61.83 170.31" stroke="#FF6A4D"/><path d="M44.93 158.03A80 80 0 0 1 27.79 134.44" stroke="#19B374"/><path d="M21.34 114.58A80 80 0 0 1 21.34 85.42" stroke="#2FCB8B"/><path d="M27.79 65.56A80 80 0 0 1 44.93 41.97" stroke="#19B374"/><path d="M61.83 29.69A80 80 0 0 1 89.56 20.68" stroke="#2FCB8B"/><path d="M110.44 20.68A80 80 0 0 1 138.17 29.69" stroke="#19B374"/><path d="M155.07 41.97A80 80 0 0 1 172.21 65.56" stroke="#2FCB8B"/></g><g class="pieces"><path d="M178.66 85.42A80 80 0 0 1 178.66 114.58" stroke="#19B374"/><path d="M172.21 134.44A80 80 0 0 1 155.07 158.03" stroke="#2FCB8B"/><path d="M138.17 170.31A80 80 0 0 1 110.44 179.32" stroke="#19B374"/><path d="M89.56 179.32A80 80 0 0 1 61.83 170.31" stroke="#FF6A4D"/><path d="M44.93 158.03A80 80 0 0 1 27.79 134.44" stroke="#19B374"/><path d="M21.34 114.58A80 80 0 0 1 21.34 85.42" stroke="#2FCB8B"/><path d="M27.79 65.56A80 80 0 0 1 44.93 41.97" stroke="#19B374"/><path d="M61.83 29.69A80 80 0 0 1 89.56 20.68" stroke="#2FCB8B"/><path d="M110.44 20.68A80 80 0 0 1 138.17 29.69" stroke="#19B374"/><path d="M155.07 41.97A80 80 0 0 1 172.21 65.56" stroke="#2FCB8B"/></g></svg>
+              <div class="bx-phone"><img src="assets/breath/app-home-ko.webp" data-i18n-src="p5.shot" width="600" height="1298" loading="lazy" decoding="async" alt="BREATH 앱 홈 화면 — 나의 vape 캐릭터 Puff, D-12, HP 127/300" data-i18n-alt="p5.shotAlt"></div>
             </div>
             <div class="proj-mark">
               <span class="breath-mark">
-                <svg viewBox="0 0 32 32" aria-label="BREATH 로고" role="img"><rect width="32" height="32" rx="8" fill="#0f1c1a"/><g fill="none" stroke="#D8EBDD" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 7v18"/><path d="M10 7h4a4.5 4.5 0 0 1 0 9h-4"/><path d="M10 16h5a4.5 4.5 0 0 1 0 9h-5"/></g><circle cx="24" cy="8" r="1.8" fill="#77B995"/></svg>
+                <img src="assets/breath/mark.svg" width="64" height="64" alt="BREATH 로고" data-i18n-alt="p5.markAlt">
                 <small data-i18n="p5.markSub">Solo project<br>Web app</small>
               </span>
             </div>
-            <div>
+            <div class="bx-head">
               <h4 class="proj-title">BREATH<span class="dot">.</span></h4>
-              <p class="breath-tag">Take a breath. Take back control.</p>
-              <p class="proj-sub" data-i18n="p5.sub">전자담배 끊기 도우미 · 혼자 만든 웹 서비스</p>
+              <p class="breath-tag">Take a breath.</p>
+              <p class="proj-sub" data-i18n="p5.sub">전자담배 끊기 도우미 · 혼자 만든 웹 앱</p>
             </div>
           </div>
           <div class="proj-body">
-            <p class="proj-desc" data-i18n="p5.desc">요즘 전자담배가 학생과 많은 사람들에게 주는 피해와 문제가 커지고 있어요. 이걸 끊고 회복할 수 있는 재미있는 방법과 아이디어를 조사해서, 제 힘으로 직접 개발한 웹사이트예요. 내가 쓰던 전담을 나만의 캐릭터로 만들고 디자인해, 그 캐릭터와 함께 하루씩 끊어 가요. 오늘의 체크리스트, 팁, 전담의 위험을 알려 주는 사실과 글, D-day 같은 시스템을 내 상황에 맞춰 추천하고 함께 이겨 내요. 하나의 경험으로 처음부터 끝까지 혼자 만들었어요.</p>
+            <p class="proj-desc" data-i18n="p5.desc">전자담배를 끊으려는 사람을 위한 무료 웹 도우미예요. 쓰던 전담을 나만의 캐릭터로 만들고, 오늘의 체크리스트를 하나 끝낼 때마다 그 캐릭터가 한 대씩 맞아 금이 가요. 목표일이 되면 산산조각이 나요. 충동이 오면 갈망 SOS로 호흡과 타이머를, 매일 30초 체크인과 출처가 있는 짧은 글로 하루씩 버텨요. 기획과 디자인, 개발까지 처음부터 혼자 만들었어요.</p>
             <dl class="proj-rows">
               <div><dt data-i18n="proj.kPeriod">기간</dt><dd data-i18n="p5.period">2026.12 · 공개 중</dd></div>
-              <div><dt data-i18n="proj.kRole">내 역할</dt><dd data-i18n="p5.role">혼자 개발 · 디자인 · 기획</dd></div>
+              <div><dt data-i18n="proj.kRole">내 역할</dt><dd data-i18n="p5.role">기획 · 디자인 · 개발 — 전부 혼자</dd></div>
               <div><dt data-i18n="proj.kTeam">만든 사람</dt><dd>
                 <dl class="credits">
                   <div><dt data-i18n="proj.cDev">개발</dt><dd><span class="who"><i>GA</i><span data-i18n="p5.me">안관현</span></span></dd></div>
@@ -1539,8 +1546,10 @@
                   <div><dt data-i18n="proj.cIdea">아이디어</dt><dd class="who-list"><span class="who"><i>GA</i><span data-i18n="p5.me">안관현</span></span><span class="who alt"><i>JY</i><span data-i18n="p5.jy">윤준혁</span></span></dd></div>
                 </dl>
               </dd></div>
-              <div><dt data-i18n="proj.kFeatures">주요 기능</dt><dd class="pills" data-i18n="p5.feats"><span>나의 vape 캐릭터</span><span>오늘의 체크리스트</span><span>D-day · HP</span><span>충동 SOS</span><span>코치와 대화</span><span>하루 체크인</span><span>알아보기 글 30편</span><span>배지 9개</span></dd></div>
-              <div><dt data-i18n="proj.kField">분야</dt><dd class="pills"><span data-i18n="proj.tProd">서비스</span><span>WEB</span><span data-i18n="proj.tHealth">건강</span><span>SOLO</span></dd></div>
+              <div><dt data-i18n="proj.kFeatures">주요 기능</dt><dd class="pills" data-i18n="p5.feats"><span>나의 vape 캐릭터</span><span>갈망 SOS</span><span>오늘의 체크리스트</span><span>30초 체크인</span><span>코치</span><span>나의 여정 · 배지</span><span>알아보기 · 1분 게임</span><span>도움받기</span><span>청소년 가이드</span></dd></div>
+              <div><dt data-i18n="proj.kNums">숫자로 보면</dt><dd class="bx-nums" data-i18n="p5.nums"><div><b>7</b><span>vape 모양</span></div><div><b>54</b><span>맛 · 전부 3D</span></div><div><b>80</b><span>색 · 단색 56 + 투톤 24</span></div><div><b>34</b><span>알아보기 글</span></div><div><b>10</b><span>배지</span></div><div><b>5</b><span>미니 게임</span></div></dd></div>
+              <div><dt data-i18n="proj.kSafe">지키는 것</dt><dd class="pills bx-safe" data-i18n="p5.safe"><span>기록은 내 기기에만</span><span>이름·학교·전화번호 안 받음</span><span>공식 자료와 출처만</span><span>AI인 척하지 않음</span><span>만 14세 이상</span></dd></div>
+              <div><dt data-i18n="proj.kField">분야</dt><dd class="pills"><span data-i18n="proj.tProd">서비스</span><span data-i18n="proj.tHealth">건강</span><span>WEB</span><span>3D</span><span>SOLO</span></dd></div>
               <div><dt data-i18n="proj.kLink">링크</dt><dd class="proj-links">
                 <a class="proj-link" href="https://gwanhyeon.kr/breath/" target="_blank" rel="noopener">gwanhyeon.kr/breath <span class="round">↗</span></a>
                 <a class="proj-link" href="https://gwanhyeon.kr/breath/about/" target="_blank" rel="noopener">breath/about <span class="round">↗</span></a>
@@ -1818,12 +1827,16 @@
         'p4.sub': 'Intro site for DSSI DASHBOARD · web design',
         'p4.desc': 'A website that introduces DSSI DASHBOARD to students and teachers seeing it for the first time. It walks through the overview, screen tour, vocabulary AI, accounts and features, campus photos, speed and security, sign-up and FAQ — in Korean, English and German. I designed the site.',
         'proj.kTeam': 'Credits', 'proj.cDev': 'Development', 'proj.cDesign': 'Design', 'proj.cIdea': 'Idea', 'proj.kFeatures': 'Features', 'proj.tHealth': 'Health',
-        'p5.orb': 'Breathe out', 'p5.streak': '7-day streak', 'p5.markSub': 'Solo project<br>Web app',
-        'p5.sub': 'Quit-vaping companion · a web app I built solo',
-        'p5.desc': 'Vaping is doing more and more harm to students and many others. I researched fun ways to quit and recover — then built this website on my own. You turn the vape you used into your own character and design it, then quit day by day together with it. A daily checklist, tips, facts and articles about the risks of vaping, and a D-day system are suggested to fit your situation, so you beat it together. I built it from start to finish as a hands-on project.',
-        'p5.period': '2026.12 · live', 'p5.role': 'Built, designed and planned it solo',
+        'p5.markSub': 'Solo project<br>Web app', 'p5.markAlt': 'BREATH logo',
+        'p5.shot': 'assets/breath/app-home-en.webp', 'p5.shotAlt': 'BREATH home screen — the vape character Puff, D-12, HP 127/300',
+        'p5.sub': 'Quit-vaping helper · a web app I built solo',
+        'p5.desc': 'A free web helper for people who want to quit vaping. You turn the vape you used into your own character — every item you tick off today’s checklist lands a hit and cracks it, and on your goal day it shatters. When a craving hits, Craving SOS gives you breathing and a timer; a 30-second daily check-in and short, sourced articles get you through one day at a time. I planned, designed and built it from scratch on my own.',
+        'p5.period': '2026.12 · live', 'p5.role': 'Planning, design and development — all solo',
         'p5.me': 'Gwanhyeon An', 'p5.jy': 'Junhyuk Youn',
-        'p5.feats': '<span>My vape character</span><span>Daily checklist</span><span>D-day · HP</span><span>Craving SOS</span><span>Chat with a coach</span><span>Daily check-in</span><span>30 articles</span><span>9 badges</span>',
+        'p5.feats': '<span>My vape character</span><span>Craving SOS</span><span>Today’s checklist</span><span>30-second check-in</span><span>Coach</span><span>Journey · badges</span><span>Learn · 1-minute games</span><span>Get help</span><span>Teen guide</span>',
+        'proj.kNums': 'By the numbers', 'proj.kSafe': 'Ground rules',
+        'p5.nums': '<div><b>7</b><span>vape shapes</span></div><div><b>54</b><span>flavours, all in 3D</span></div><div><b>80</b><span>colours · 56 solid + 24 two-tone</span></div><div><b>34</b><span>articles</span></div><div><b>10</b><span>badges</span></div><div><b>5</b><span>mini games</span></div>',
+        'p5.safe': '<span>Records stay on your device</span><span>No name, school or phone number</span><span>Official sources, cited</span><span>Never pretends to be AI</span><span>Ages 14+</span>',
         'p4.period': '2026 · live', 'p4.role': 'Designed the intro site', 'p4.credit': 'Design: Benjamin (Gwanhyeon An)',
         'ach.boardHead': 'Licenses &amp; awards', 'ach.boardSub': 'What I’ve earned — and room for more.',
         'ach.title': 'A growing record.<br><em>What I’ve built, what I’ve earned, and room for more.</em>',
@@ -1929,12 +1942,16 @@
         'p4.sub': 'Infoseite zu DSSI DASHBOARD · Webdesign',
         'p4.desc': 'Eine Website, die DSSI DASHBOARD Schüler:innen und Lehrkräften vorstellt, die es zum ersten Mal sehen: Überblick, Rundgang durch die Ansichten, Vokabel-KI, Konten und Funktionen, Schulfotos, Tempo und Sicherheit, Registrierung und FAQ – auf Koreanisch, Englisch und Deutsch. Ich war für das Design der Website verantwortlich.',
         'proj.kTeam': 'Mitwirkende', 'proj.cDev': 'Entwicklung', 'proj.cDesign': 'Design', 'proj.cIdea': 'Idee', 'proj.kFeatures': 'Funktionen', 'proj.tHealth': 'Gesundheit',
-        'p5.orb': 'Ausatmen', 'p5.streak': '7 Tage am Stück', 'p5.markSub': 'Soloprojekt<br>Web-App',
-        'p5.sub': 'Begleiter zum Vape-Ausstieg · allein entwickelte Web-App',
-        'p5.desc': 'Vapen richtet bei Schüler:innen und vielen anderen immer mehr Schaden an. Ich habe nach unterhaltsamen Wegen gesucht, davon loszukommen und sich zu erholen – und diese Website selbst entwickelt. Man verwandelt die eigene Vape in eine selbst gestaltete Figur und hört mit ihr Tag für Tag auf. Eine tägliche Checkliste, Tipps, Fakten und Artikel über die Risiken sowie ein D-Day-System werden passend zur eigenen Situation vorgeschlagen – man schafft es gemeinsam. Ich habe sie als eigenes Projekt von Anfang bis Ende gebaut.',
-        'p5.period': '12/2026 · online', 'p5.role': 'Allein entwickelt, gestaltet und geplant',
+        'p5.markSub': 'Soloprojekt<br>Web-App', 'p5.markAlt': 'BREATH-Logo',
+        'p5.shot': 'assets/breath/app-home-en.webp', 'p5.shotAlt': 'BREATH-Startbildschirm – die Vape-Figur Puff, D-12, HP 127/300',
+        'p5.sub': 'Helfer zum Vape-Ausstieg · allein gebaute Web-App',
+        'p5.desc': 'Ein kostenloser Web-Helfer für alle, die mit dem Vapen aufhören wollen. Die eigene Vape wird zur selbst gestalteten Figur – jeder erledigte Punkt der Tages-Checkliste trifft sie und hinterlässt einen Riss, am Zieltag zerspringt sie. Kommt das Verlangen, hilft das Craving-SOS mit Atemübung und Timer; ein 30-Sekunden-Check-in und kurze Artikel mit Quellen tragen durch jeden Tag. Planung, Design und Entwicklung habe ich allein von Grund auf umgesetzt.',
+        'p5.period': '12/2026 · online', 'p5.role': 'Planung, Design und Entwicklung – alles allein',
         'p5.me': 'Gwanhyeon An', 'p5.jy': 'Junhyuk Youn',
-        'p5.feats': '<span>Meine Vape-Figur</span><span>Tägliche Checkliste</span><span>D-Day · HP</span><span>Craving-SOS</span><span>Chat mit dem Coach</span><span>Täglicher Check-in</span><span>30 Artikel</span><span>9 Abzeichen</span>',
+        'p5.feats': '<span>Meine Vape-Figur</span><span>Craving-SOS</span><span>Tages-Checkliste</span><span>30-Sekunden-Check-in</span><span>Coach</span><span>Verlauf · Abzeichen</span><span>Wissen · 1-Minuten-Spiele</span><span>Hilfe holen</span><span>Teen-Guide</span>',
+        'proj.kNums': 'In Zahlen', 'proj.kSafe': 'Grundsätze',
+        'p5.nums': '<div><b>7</b><span>Vape-Formen</span></div><div><b>54</b><span>Geschmäcker, alle in 3D</span></div><div><b>80</b><span>Farben · 56 uni + 24 zweifarbig</span></div><div><b>34</b><span>Artikel</span></div><div><b>10</b><span>Abzeichen</span></div><div><b>5</b><span>Minispiele</span></div>',
+        'p5.safe': '<span>Daten bleiben auf dem Gerät</span><span>Kein Name, keine Schule, keine Nummer</span><span>Offizielle Quellen mit Angabe</span><span>Gibt sich nicht als KI aus</span><span>Ab 14 Jahren</span>',
         'p4.period': '2026 · online', 'p4.role': 'Design der Infoseite', 'p4.credit': 'Design: Benjamin (Gwanhyeon An)',
         'ach.boardHead': 'Lizenzen &amp; Preise', 'ach.boardSub': 'Was ich erreicht habe – und Platz für mehr.',
         'ach.title': 'Eine wachsende Liste.<br><em>Was ich gebaut und erreicht habe – und Platz für mehr.</em>',
@@ -2005,9 +2022,11 @@
     const textEls = document.querySelectorAll('[data-i18n]');
     const altEls = document.querySelectorAll('[data-i18n-alt]');
     const hrefEls = document.querySelectorAll('[data-i18n-href]');
+    const srcEls = document.querySelectorAll('[data-i18n-src]');
     textEls.forEach((el) => (el.dataset.ko = el.innerHTML));
     altEls.forEach((el) => (el.dataset.koAlt = el.alt));
     hrefEls.forEach((el) => (el.dataset.koHref = el.getAttribute('href')));
+    srcEls.forEach((el) => (el.dataset.koSrc = el.getAttribute('src')));
 
     function t(lang, key) { return lang !== 'ko' && DICT[lang] ? DICT[lang][key] : undefined; }
 
@@ -2017,6 +2036,7 @@
       textEls.forEach((el) => { el.innerHTML = t(lang, el.dataset.i18n) ?? el.dataset.ko; });
       altEls.forEach((el) => { el.alt = t(lang, el.dataset.i18nAlt) ?? el.dataset.koAlt; });
       hrefEls.forEach((el) => { el.setAttribute('href', t(lang, el.dataset.i18nHref) ?? el.dataset.koHref); });
+      srcEls.forEach((el) => { const v = t(lang, el.dataset.i18nSrc) ?? el.dataset.koSrc; if (el.getAttribute('src') !== v) el.setAttribute('src', v); });
       document.querySelectorAll('.lang-toggle button').forEach((b) =>
         b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
       try { localStorage.setItem('lang', lang); } catch (e) {}
