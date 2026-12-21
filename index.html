@@ -4,6 +4,30 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Gwanhyeon An · Portfolio</title>
+  <meta name="build" content="20261221b">
+  <script>
+    /* 배포할 때마다 위 build 값을 바꾼다.
+       브라우저가 예전 페이지(최대 10분 보관)를 보여 주면, 새 버전이 있는지 확인하고 한 번 새로 불러온다.
+       탭을 다시 볼 때도 확인한다. 같은 버전으로는 두 번 새로고침하지 않는다. */
+    (function () {
+      if (!window.fetch || location.protocol === 'file:') return;
+      var mine = document.querySelector('meta[name="build"]').content, last = 0;
+      function check() {
+        var now = Date.now();
+        if (now - last < 60000) return;
+        last = now;
+        fetch(location.pathname, { cache: 'reload' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (html) {
+          var m = /<meta name="build" content="([^"]+)"/.exec(html);
+          if (!m || m[1] === mine) return;
+          var key = 'build-' + m[1];
+          try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, '1'); } catch (e) { return; }
+          location.reload();
+        }).catch(function () {});
+      }
+      check();
+      document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') check(); });
+    })();
+  </script>
   <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/favicon/favicon-48.png" sizes="48x48" type="image/png">
@@ -376,13 +400,14 @@
     }
     .acc summary::-webkit-details-marker { display: none; }
     .acc .title {
+      min-width: 0;
       font-family: var(--font-display);
       font-size: var(--text-md);
       font-weight: 700;
       letter-spacing: -.02em;
       line-height: 1.1;
     }
-    .acc .year { font-weight: 500; text-align: right; }
+    .acc .year { font-weight: 500; text-align: right; white-space: nowrap; }
     .acc .plus {
       justify-self: end;
       width: 2.5rem; height: 2.5rem;
@@ -1288,7 +1313,7 @@
           <div class="body"><p data-i18n="edu.1d">Deutsche Schule Seoul International에서 독일 실업학교 졸업 자격(Realschulabschluss) 취득을 목표로 공부하고 있어요.</p></div>
         </details>
         <details>
-          <summary><span class="title">Deutsche Schule Seoul International</span><span class="year" data-i18n="edu.2y">2025 ~ 현재</span><span class="plus">+</span></summary>
+          <summary><span class="title">Deutsche Schule Seoul International</span><span class="year" data-i18n="edu.2y">2025 · 현재</span><span class="plus">+</span></summary>
           <div class="body"><p data-i18n="edu.2d">독일어로 수업하는 서울의 국제학교. 독일식 교육과정에서 공부하고 있어요.</p></div>
         </details>
         <details>
@@ -1300,11 +1325,11 @@
           <div class="body"><p data-i18n="edu.4d">독일 아우크스부르크의 발도르프 학교. 독일에서의 첫 학교였어요. 처음 사귄 독일 친구들과 함께 지내며 새로운 언어와 다양한 문화를 직접 경험했어요.</p></div>
         </details>
         <details>
-          <summary><span class="title">Pungmu Elementary School</span><span class="year" data-i18n="edu.5y">2021 ~ 2022</span><span class="plus">+</span></summary>
+          <summary><span class="title">Pungmu Elementary School</span><span class="year" data-i18n="edu.5y">2021 · 2022</span><span class="plus">+</span></summary>
           <div class="body"><p data-i18n="edu.5d">풍무초등학교. 필리핀 마닐라에서 한국으로 돌아와 다닌 학교예요. 한국식 초등학교 생활 속에서 친구들을 사귀고, 한국어로 소통하는 경험을 쌓았어요.</p></div>
         </details>
         <details>
-          <summary><span class="title">Singapore School · Manila</span><span class="year" data-i18n="edu.6y">2018 ~ 2020</span><span class="plus">+</span></summary>
+          <summary><span class="title">Singapore School · Manila</span><span class="year" data-i18n="edu.6y">2018 · 2020</span><span class="plus">+</span></summary>
           <div class="body"><p data-i18n="edu.6d">필리핀 마닐라의 싱가포르 학교. 영어로 공부하며 국제적인 환경을 처음 경험했어요.</p></div>
         </details>
         <details>
@@ -1342,7 +1367,7 @@
           <div class="proj-body">
             <p class="proj-desc" data-i18n="p1.desc">2026 창업도시 프로젝트 「대구 로컬 AI그라운드」에 팀원으로 참가했어요. AI로 도시재생·교통·안전·환경·복지 같은 지역 문제를 해결하는 아이디어와 서비스를 기획·개발해 겨루는 대회예요. 예선 작품을 제출했고, 지금은 본선(2027년 1월) 진출 결과를 기다리고 있어요.</p>
             <dl class="proj-rows">
-              <div><dt data-i18n="proj.kPeriod">기간</dt><dd data-i18n="p1.period">2026.11 ~ 2026.12 · 예선 제출 완료</dd></div>
+              <div><dt data-i18n="proj.kPeriod">기간</dt><dd data-i18n="p1.period">2026.11 · 2026.12</dd></div>
               <div><dt data-i18n="proj.kRole">내 역할</dt><dd data-i18n="p1.role">팀원으로 참가 · 예선 결과 기다리는 중</dd></div>
               <div><dt data-i18n="proj.kWith">함께한 곳</dt><dd>
                 <dl class="credits">
@@ -1374,7 +1399,7 @@
           <div class="proj-body">
             <p class="proj-desc" data-i18n="p2.desc">경찰청 LOST112 공공데이터와 AI 매칭 기술로, 대중교통과 공공장소에서 잃어버린 물건을 실시간으로 찾아 주는 토스 미니앱 서비스예요.</p>
             <dl class="proj-rows">
-              <div><dt data-i18n="proj.kPeriod">기간</dt><dd data-i18n="p2.period">2026.11 ~ 현재 · 진행중</dd></div>
+              <div><dt data-i18n="proj.kPeriod">기간</dt><dd data-i18n="p2.period">2026.11 · 현재</dd></div>
               <div><dt data-i18n="proj.kRole">내 역할</dt><dd data-i18n="p2.role">팀원 · 함께 개발</dd></div>
               <div><dt data-i18n="proj.kWith">함께한 곳</dt><dd>
                 <dl class="credits">
@@ -1405,7 +1430,7 @@
           <div class="proj-body">
             <p class="proj-desc" data-i18n="p3.desc">학교 구성원이 주요 정보를 한곳에서 확인하는 통합 대시보드예요. 서울독일학교에 정식으로 출시된 서비스예요.</p>
             <dl class="proj-rows">
-              <div><dt data-i18n="proj.kPeriod">기간</dt><dd data-i18n="p3.period">2026.03 ~ 2026.11 · 정식 출시</dd></div>
+              <div><dt data-i18n="proj.kPeriod">기간</dt><dd data-i18n="p3.period">2026.03 · 2026.11</dd></div>
               <div><dt data-i18n="proj.kRole">내 역할</dt><dd data-i18n="p3.role">프로젝트 일부 역할 담당</dd></div>
               <div><dt data-i18n="proj.kWith">함께한 곳</dt><dd>
                 <dl class="credits">
@@ -1436,7 +1461,7 @@
           <div class="proj-body">
             <p class="proj-desc" data-i18n="p4.desc">DSSI DASHBOARD를 처음 보는 학생과 선생님에게 서비스를 소개하는 웹사이트예요. 한눈에 보기 · 화면 둘러보기 · 단어장 AI · 계정과 기능 · 학교 사진 · 속도와 보안 · 가입 · FAQ까지, 한국어 · 영어 · 독일어로 보여 줘요. 저는 이 사이트의 디자인을 맡았어요.</p>
             <dl class="proj-rows">
-              <div><dt data-i18n="proj.kPeriod">기간</dt><dd data-i18n="p4.period">2026 · 공개 중</dd></div>
+              <div><dt data-i18n="proj.kPeriod">기간</dt><dd data-i18n="p4.period">2026</dd></div>
               <div><dt data-i18n="proj.kRole">내 역할</dt><dd><span data-i18n="p4.role">소개 사이트 디자인 담당</span><span class="credit-chip"><b>CREDIT</b><span data-i18n="p4.credit">디자인: Benjamin (안관현)</span></span></dd></div>
               <div><dt data-i18n="proj.kWith">함께한 곳</dt><dd>
                 <dl class="credits">
@@ -1471,7 +1496,7 @@
           <div class="proj-body">
             <p class="proj-desc" data-i18n="p5.desc">전자담배를 끊으려는 사람을 위한 무료 웹 도우미예요. 쓰던 전담을 나만의 캐릭터로 만들고, 오늘의 체크리스트를 하나 끝낼 때마다 그 캐릭터가 한 대씩 맞아 금이 가요. 목표일이 되면 산산조각이 나요. 충동이 오면 갈망 SOS로 호흡과 타이머를, 매일 30초 체크인과 출처가 있는 짧은 글로 하루씩 버텨요. 기획과 디자인, 개발까지 처음부터 혼자 만들었어요.</p>
             <dl class="proj-rows">
-              <div><dt data-i18n="proj.kPeriod">기간</dt><dd data-i18n="p5.period">2026.12 · 공개 중</dd></div>
+              <div><dt data-i18n="proj.kPeriod">기간</dt><dd data-i18n="p5.period">2026.12</dd></div>
               <div><dt data-i18n="proj.kRole">내 역할</dt><dd data-i18n="p5.role">기획 · 디자인 · 개발 모두 혼자</dd></div>
               <div><dt data-i18n="proj.kField">분야</dt><dd class="pills"><span data-i18n="proj.tProd">서비스</span><span data-i18n="proj.tHealth">건강</span><span>WEB</span><span>3D</span><span>SOLO</span></dd></div>
               <div><dt data-i18n="proj.kLink">링크</dt><dd class="proj-links">
@@ -1710,7 +1735,7 @@
         'edu.label': 'Education', 'edu.title': 'Where I learned',
         'edu.1t': 'DSSI Realschulabschluss (expected)',
         'edu.1d': 'Working towards the German Realschulabschluss at Deutsche Schule Seoul International.',
-        'edu.2y': '2025–now', 'edu.5y': '2021–2022', 'edu.6y': '2018–2020',
+        'edu.2y': '2025 · now', 'edu.5y': '2021 · 2022', 'edu.6y': '2018 · 2020',
         'edu.2d': 'An international school in Seoul that teaches in German, following the German curriculum.',
         'edu.3d': 'Pungmu Middle School, where I followed the Korean middle-school curriculum.',
         'edu.4d': 'A Waldorf school in Augsburg and my first school in Germany. Together with my first German friends, I experienced a new language and many different cultures first-hand.',
@@ -1725,13 +1750,13 @@
         'proj.tComp': 'Competition', 'proj.tProd': 'Product', 'proj.tSchool': 'School',
         'p1.title': 'Daegu Local AI Ground', 'p1.sub': 'Local Problem-Solving AI Competition',
         'p1.desc': 'I took part as a team member in Daegu Local AI Ground, part of the 2026 Startup City Project. Teams plan and build AI ideas and services that solve local problems such as urban regeneration, transport, safety, environment and welfare. We submitted our qualifier entry and are now waiting to hear whether we advance to the final in January 2027.',
-        'p1.period': '2026.11–2026.12 · qualifier submitted', 'p1.role': 'Team member · awaiting qualifier results', 'p1.status': 'Awaiting results',
+        'p1.period': '2026.11 · 2026.12', 'p1.role': 'Team member · awaiting qualifier results', 'p1.status': 'Awaiting results',
         'p2.sub': 'Toss mini app · lost &amp; found',
         'p2.desc': 'A Toss mini app that uses the Korean National Police Agency’s LOST112 public data and AI matching to find items lost on public transport and in public places in real time.',
-        'p2.period': '2026.11–now · in progress', 'p2.role': 'Team member · co-developer', 'p2.data': 'KNPA LOST112 public data',
+        'p2.period': '2026.11 · now', 'p2.role': 'Team member · co-developer', 'p2.data': 'KNPA LOST112 public data',
         'p3.sub': 'formerly NOEVA · all-in-one dashboard for DSSI',
         'p3.desc': 'A unified dashboard where the school community finds essential information in one place, officially launched at the German School Seoul.',
-        'p3.period': '2026.03–2026.11 · launched', 'p3.role': 'Contributed to parts of the project',
+        'p3.period': '2026.03 · 2026.11', 'p3.role': 'Contributed to parts of the project',
         'proj.public': 'Live', 'proj.cService': 'Service', 'proj.cMaker': 'Made by', 'proj.tDesign': 'Design',
         'p4.sub': 'Intro site for DSSI DASHBOARD · web design',
         'p4.desc': 'A website that introduces DSSI DASHBOARD to students and teachers seeing it for the first time. It walks through the overview, screen tour, vocabulary AI, accounts and features, campus photos, speed and security, sign-up and FAQ, in Korean, English and German. I designed the site.',
@@ -1739,8 +1764,8 @@
         'p5.in': 'Breathe in', 'p5.out': 'Breathe out', 'p5.tag': 'Take a breath.<br>Take back control.',
         'p5.sub': 'Quit-vaping helper · a web app I built solo',
         'p5.desc': 'A free web helper for people who want to quit vaping. You turn the vape you used into your own character. Every item you tick off today’s checklist lands a hit and cracks it, and on your goal day it shatters. When a craving hits, Craving SOS gives you breathing and a timer; a 30-second daily check-in and short, sourced articles get you through one day at a time. I planned, designed and built it from scratch on my own.',
-        'p5.period': '2026.12 · live', 'p5.role': 'Planning, design and development, all solo',
-        'p4.period': '2026 · live', 'p4.role': 'Designed the intro site', 'p4.credit': 'Design: Benjamin (Gwanhyeon An)',
+        'p5.period': '2026.12', 'p5.role': 'Planning, design and development, all solo',
+        'p4.period': '2026', 'p4.role': 'Designed the intro site', 'p4.credit': 'Design: Benjamin (Gwanhyeon An)',
         'ach.boardHead': 'Licenses &amp; awards', 'ach.boardSub': 'What I’ve earned, and room for more.',
         'ach.title': 'A growing record.<br><em>What I’ve built, what I’ve earned, and room for more.</em>',
         'ach.1tag': 'License',
@@ -1801,7 +1826,7 @@
         'edu.label': 'Bildung', 'edu.title': 'Wo ich gelernt habe',
         'edu.1t': 'Voraussichtlicher Realschulabschluss an der DSSI',
         'edu.1d': 'An der Deutschen Schule Seoul International arbeite ich auf den Realschulabschluss hin.',
-        'edu.2y': '2025–heute', 'edu.5y': '2021–2022', 'edu.6y': '2018–2020',
+        'edu.2y': '2025 · heute', 'edu.5y': '2021 · 2022', 'edu.6y': '2018 · 2020',
         'edu.2d': 'Eine internationale Schule in Seoul, an der auf Deutsch nach deutschem Lehrplan unterrichtet wird.',
         'edu.3d': 'Pungmu Middle School. Hier habe ich das koreanische Mittelschulsystem kennengelernt.',
         'edu.4d': 'Waldorfschule in Augsburg, meine erste Schule in Deutschland. Mit meinen ersten deutschen Freunden habe ich eine neue Sprache und viele verschiedene Kulturen hautnah erlebt.',
@@ -1816,13 +1841,13 @@
         'proj.tComp': 'Wettbewerb', 'proj.tProd': 'Produkt', 'proj.tSchool': 'Schule',
         'p1.title': 'Daegu Local AI Ground', 'p1.sub': 'KI-Wettbewerb für lokale Problemlösungen',
         'p1.desc': 'Als Teammitglied habe ich an „Daegu Local AI Ground“ teilgenommen, einem Teil des Startup-City-Projekts 2026. Teams entwickeln KI-Ideen und -Dienste für lokale Probleme wie Stadterneuerung, Verkehr, Sicherheit, Umwelt und Soziales. Unser Beitrag für die Vorrunde ist eingereicht. Jetzt warten wir, ob wir ins Finale im Januar 2027 kommen.',
-        'p1.period': '11/2026–12/2026 · Vorrunde eingereicht', 'p1.role': 'Teammitglied · warten auf das Vorrundenergebnis', 'p1.status': 'Ergebnis ausstehend',
+        'p1.period': '11/2026 · 12/2026', 'p1.role': 'Teammitglied · warten auf das Vorrundenergebnis', 'p1.status': 'Ergebnis ausstehend',
         'p2.sub': 'Toss-Mini-App · Fundsachen',
         'p2.desc': 'Eine Toss-Mini-App, die mit den öffentlichen LOST112-Daten der koreanischen Polizei und KI-Matching in Echtzeit Gegenstände findet, die in öffentlichen Verkehrsmitteln und an öffentlichen Orten verloren gingen.',
-        'p2.period': '11/2026–heute · laufend', 'p2.role': 'Teammitglied · Mitentwickler', 'p2.data': 'LOST112-Daten der koreanischen Polizei',
+        'p2.period': '11/2026 · heute', 'p2.role': 'Teammitglied · Mitentwickler', 'p2.data': 'LOST112-Daten der koreanischen Polizei',
         'p3.sub': 'ehemals NOEVA · zentrales Dashboard der DSSI',
         'p3.desc': 'Ein zentrales Dashboard, in dem die Schulgemeinschaft alle wichtigen Informationen an einem Ort findet, offiziell an der Deutschen Schule Seoul International gestartet.',
-        'p3.period': '03/2026–11/2026 · gestartet', 'p3.role': 'Mitarbeit an Teilbereichen des Projekts',
+        'p3.period': '03/2026 · 11/2026', 'p3.role': 'Mitarbeit an Teilbereichen des Projekts',
         'proj.public': 'Online', 'proj.cService': 'Dienst', 'proj.cMaker': 'Umsetzung', 'proj.tDesign': 'Design',
         'p4.sub': 'Infoseite zu DSSI DASHBOARD · Webdesign',
         'p4.desc': 'Eine Website, die DSSI DASHBOARD Schüler:innen und Lehrkräften vorstellt, die es zum ersten Mal sehen: Überblick, Rundgang durch die Ansichten, Vokabel-KI, Konten und Funktionen, Schulfotos, Tempo und Sicherheit, Registrierung und FAQ, auf Koreanisch, Englisch und Deutsch. Ich war für das Design der Website verantwortlich.',
@@ -1830,8 +1855,8 @@
         'p5.in': 'Einatmen', 'p5.out': 'Ausatmen', 'p5.tag': 'Atme kurz durch.<br>Hol dir die Kontrolle zurück.',
         'p5.sub': 'Helfer zum Vape-Ausstieg · allein gebaute Web-App',
         'p5.desc': 'Ein kostenloser Web-Helfer für alle, die mit dem Vapen aufhören wollen. Die eigene Vape wird zur selbst gestalteten Figur. Jeder erledigte Punkt der Tages-Checkliste trifft sie und hinterlässt einen Riss, am Zieltag zerspringt sie. Kommt das Verlangen, hilft das Craving-SOS mit Atemübung und Timer; ein 30-Sekunden-Check-in und kurze Artikel mit Quellen tragen durch jeden Tag. Planung, Design und Entwicklung habe ich allein von Grund auf umgesetzt.',
-        'p5.period': '12/2026 · online', 'p5.role': 'Planung, Design und Entwicklung, alles allein',
-        'p4.period': '2026 · online', 'p4.role': 'Design der Infoseite', 'p4.credit': 'Design: Benjamin (Gwanhyeon An)',
+        'p5.period': '12/2026', 'p5.role': 'Planung, Design und Entwicklung, alles allein',
+        'p4.period': '2026', 'p4.role': 'Design der Infoseite', 'p4.credit': 'Design: Benjamin (Gwanhyeon An)',
         'ach.boardHead': 'Lizenzen &amp; Preise', 'ach.boardSub': 'Was ich erreicht habe, und Platz für mehr.',
         'ach.title': 'Eine wachsende Liste.<br><em>Was ich gebaut und erreicht habe, und Platz für mehr.</em>',
         'ach.1tag': 'Führerschein',
