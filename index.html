@@ -83,15 +83,20 @@
       pointer-events: none;
     }
     .header > * { pointer-events: auto; }
+    /* 맨 위 왼쪽: 내 사이트 마크(G 안에 H) — favicon.svg 모양 그대로, 검은 상자 위에 연두색 */
     .logo {
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: 1.25rem;
-      letter-spacing: -.03em;
+      display: grid; place-items: center;
+      width: 2.9rem; height: 2.9rem;
       background: var(--black);
-      color: var(--white);
       border-radius: var(--r);
-      padding: .55rem 1.1rem;
+      transition: transform .4s var(--ease);
+    }
+    .logo:hover { transform: translateY(-2px); }
+    .logo-mark {
+      width: 1.75rem; height: 1.75rem;
+      background: #b5d99c;
+      -webkit-mask: url("assets/favicon/favicon.svg") center / contain no-repeat;
+      mask: url("assets/favicon/favicon.svg") center / contain no-repeat;
     }
     .glass {
       background: rgba(241, 240, 238, .82);
@@ -345,39 +350,17 @@
     .section-head h2 em { font-style: normal; opacity: .45; }
 
     /* About */
-    .about-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
-    .about-copy {
-      grid-column: 4 / span 6;
-      font-size: var(--body-lg);
-      line-height: 1.65;
-      color: rgba(241, 240, 238, .78);
-    }
-    .about-copy p + p { margin-top: 1.2em; }
-    .stats {
-      grid-column: 1 / -1;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin-top: clamp(3rem, 7vw, 6rem);
-    }
-    .stat {
-      border: 1px solid var(--dark-grey);
-      border-radius: var(--r-2xl);
-      padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 220px;
-    }
-    .stat .num {
-      font-family: var(--font-display);
-      font-size: clamp(4rem, 9vw, 8rem);
-      font-weight: 800;
-      line-height: .9;
-      letter-spacing: -.05em;
-      color: var(--blue);
-    }
-    .stat .label { color: var(--grey); }
+    .intro { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(2.5rem, 5vw, 4rem) 16px; }
+    .intro-label { grid-column: span 3; padding-top: .8em; color: var(--grey); }
+    .intro-name { grid-column: 4 / span 4; }
+    .intro-name h2 { font-size: var(--text-lg); font-weight: 700; line-height: 1.02; letter-spacing: -.035em; }
+    .intro-roman { margin-top: .9rem; font-size: .75rem; font-weight: 500; letter-spacing: .14em; color: var(--grey); }
+    .intro-role { margin-top: 1.1rem; font-weight: 600; }
+    .intro-text { grid-column: 8 / -1; font-size: var(--body-lg); font-weight: 600; line-height: 1.6; letter-spacing: -.01em; }
+    .intro-text span { color: rgba(241, 240, 238, .45); }
+    .intro-facts { grid-column: 4 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding-top: 1.6rem; border-top: 1px solid var(--dark-grey); }
+    .intro-facts dt { font-size: .75rem; color: var(--grey); margin-bottom: .45rem; }
+    .intro-facts dd { font-size: 1.05rem; font-weight: 600; }
 
     /* Education accordion */
     .acc { border-top: 1.5px solid currentColor; }
@@ -745,7 +728,7 @@
     }
     html[lang="de"] .feature-body h3, html[lang="en"] .feature-body h3 { font-size: clamp(2.4rem, 4.6vw, 4.6rem); }
     .feature-desc { font-size: var(--body-lg); line-height: 1.55; max-width: 46ch; margin-bottom: 2rem; }
-    .meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(0,0,0,.18); border-block: 1px solid rgba(0,0,0,.18); margin-bottom: 2rem; }
+    .meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(0,0,0,.18); border-block: 1px solid rgba(0,0,0,.18); }
     .meta div { background: var(--blue); padding: 1rem 1rem 1rem 0; }
     .meta div + div { padding-left: 1rem; }
     .meta dt { font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; opacity: .6; margin-bottom: .3rem; }
@@ -782,55 +765,6 @@
     .award.second > div { max-width: 40ch; text-align: right; margin-left: auto; }
 
 
-    /* Organizer (host) panel */
-    .host {
-      margin-top: .5rem;
-      border-radius: var(--r);
-      padding: clamp(1.2rem, 2.2vw, 1.8rem);
-      background: var(--black);
-      color: var(--white);
-    }
-    .award-feature.dark .host { background: var(--white); color: var(--black); }
-    .host-head { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
-    .host-mark {
-      flex: none;
-      width: 3.4rem; height: 3.4rem; border-radius: var(--r);
-      background: var(--blue); color: var(--black);
-      display: grid; place-items: center; font-size: 1.6rem;
-    }
-    .host-head small { display: block; font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; opacity: .55; }
-    .host-head strong { display: block; font-family: var(--font-display); font-size: clamp(1.35rem, 2.2vw, 1.9rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.15; }
-    .host-head .host-sub { display: block; font-size: .85rem; opacity: .6; margin-top: .15rem; }
-    .host-desc { font-size: .98rem; line-height: 1.55; opacity: .8; margin-bottom: 1.2rem; max-width: 60ch; }
-    .host-facts { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; margin-bottom: 1.2rem; }
-    .host-facts li {
-      border-radius: var(--r);
-      padding: .9rem 1rem;
-      background: rgba(255,255,255,.08);
-      display: flex; flex-direction: column; gap: .25rem;
-    }
-    .award-feature.dark .host-facts li { background: rgba(0,0,0,.05); }
-    .host-facts b {
-      font-family: var(--font-display);
-      font-size: clamp(1.25rem, 2vw, 1.7rem);
-      font-weight: 800;
-      letter-spacing: -.03em;
-      line-height: 1.05;
-      color: var(--blue);
-    }
-    .award-feature.dark .host-facts b { color: #3f6fe0; }
-    .host-facts span { font-size: .8rem; line-height: 1.35; opacity: .75; }
-    .host-links { display: flex; flex-wrap: wrap; gap: .5rem; }
-    .host-links a {
-      display: inline-flex; align-items: center; gap: .4rem;
-      font-size: .82rem; font-weight: 600;
-      padding: .5rem .85rem;
-      border-radius: var(--r);
-      border: 1px solid currentColor;
-      opacity: .85;
-      transition: background .3s, color .3s, opacity .3s;
-    }
-    .host-links a:hover { opacity: 1; background: var(--blue); color: var(--black); border-color: var(--blue); }
 
     /* Languages */
     .langs { display: grid; grid-template-columns: 3fr 9fr; gap: 16px; margin-bottom: clamp(4rem, 9vw, 8rem); }
@@ -936,8 +870,31 @@
       text-transform: uppercase;
     }
     .contact h2 span { color: var(--blue); }
-    .contact p { color: var(--grey); font-size: var(--body-lg); max-width: 36ch; }
+    .contact p { color: var(--grey); font-size: var(--body-lg); max-width: 48ch; text-wrap: balance; }
     .contact-actions { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+    .asks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; width: min(100%, 1180px); text-align: left; }
+    .ask {
+      display: flex; flex-direction: column; gap: 1rem;
+      min-height: 250px; padding: 1.6rem;
+      border: 1px solid var(--dark-grey); border-radius: var(--r);
+      background: rgba(241, 240, 238, .03);
+      transition: background .35s var(--ease), color .35s var(--ease), border-color .35s var(--ease), transform .5s var(--ease);
+    }
+    .ask-top { display: inline-flex; align-items: center; gap: .6rem; font-size: .82rem; font-weight: 600; color: var(--grey); transition: color .35s var(--ease); }
+    .ask-top i { width: .5rem; height: .5rem; border-radius: 50%; background: var(--blue); transition: background .35s var(--ease); }
+    .ask strong { font-size: clamp(1.15rem, 1.6vw, 1.4rem); font-weight: 600; line-height: 1.35; letter-spacing: -.02em; }
+    .ask-go {
+      margin-top: auto; width: 2.6rem; height: 2.6rem;
+      display: grid; place-items: center;
+      border: 1px solid currentColor; border-radius: var(--r);
+      transition: transform .5s var(--ease);
+    }
+    .ask:hover { background: var(--blue); color: var(--black); border-color: var(--blue); transform: translateY(-4px); }
+    .ask:hover .ask-top { color: rgba(0, 0, 0, .6); }
+    .ask:hover .ask-top i { background: var(--black); }
+    .ask:hover .ask-go { transform: translateX(4px); }
+    .copy-mail .copy-addr { font-weight: 500; opacity: .6; }
+    .copy-mail .copy-txt { white-space: nowrap; }
 
     /* 맨 아래: 팔짱 낀 파티클 남자 — 연락 섹션에서 더 내리면 나타난다(그리는 건 assets/js/ga-hero.js) */
     .outro {
@@ -1044,8 +1001,12 @@
       .section-head, .langs { display: block; }
       .section-head .label { display: block; margin-bottom: 1rem; }
       .langs h3 { margin-bottom: 1.2rem; }
-      .about-copy { grid-column: 1 / -1; }
-      .stats, .awards, .board { grid-template-columns: 1fr; }
+      .intro { display: block; }
+      .intro-label { display: block; margin-bottom: 1rem; }
+      .intro-text { margin-top: 2rem; }
+      .intro-facts { grid-template-columns: repeat(2, 1fr); gap: 1.4rem 16px; margin-top: 2.5rem; }
+      .awards, .board, .asks { grid-template-columns: 1fr; }
+      .ask { min-height: 180px; }
       .award-feature, .award-feature.dark { grid-template-columns: 1fr; }
       .proj { grid-template-columns: 1fr; }
       .proj-cover { min-height: 280px; }
@@ -1059,11 +1020,9 @@
       .award-feature.dark .cert { order: 0; }
       .cert { max-width: 360px; margin: 0 auto; }
       .meta { grid-template-columns: 1fr; }
-      .host-facts { grid-template-columns: 1fr; }
       .meta div + div { padding-left: 0; }
       .award.second { flex-direction: column; align-items: flex-start; }
       .award.second > div { text-align: left; margin-left: 0; }
-      .stat { min-height: 160px; }
       .slot { min-height: 200px; }
       .acc summary { grid-template-columns: 1fr auto; gap: .3rem 1rem; }
       .acc .year { grid-column: 1; grid-row: 2; opacity: .7; text-align: left; }
@@ -1082,6 +1041,8 @@
       .contact-btn { display: none; }
       .sound-toggle { padding: 0 .85rem; }
       .sound-toggle .sound-label { display: none; }
+      .copy-mail { flex-direction: column; gap: .15rem; padding: .85rem 1.4rem; }
+      .copy-mail .copy-addr { font-size: .9rem; }
     }
   </style>
 </head>
@@ -1157,6 +1118,12 @@
       addEventListener('load', function () { loaded = true; });
       setTimeout(function () { loaded = true; }, 7000);
 
+      // 아무리 빨리 불러와도 MIN초 동안 천천히 채워지고(점 → 도시 → 서울·마닐라·아우크스부르크 선), 다 이어지면 HOLD만큼 멈췄다가 걷힌다.
+      // 기다리기 싫으면 누르기 · 탭 · 아무 키로 건너뛰기
+      var MIN = reduce ? 1.2 : 3.4, HOLD = reduce ? 250 : 700, skip = false;
+      function skipIt() { skip = true; loaded = true; }
+      el.addEventListener('pointerdown', skipIt);
+      addEventListener('keydown', function onKey() { skipIt(); removeEventListener('keydown', onKey); });
       var t0 = performance.now(), last = t0, outT = 0, doneAt = 0, stopped = false;
       function size() {
         var w = Math.round(cv.clientWidth * DPR), h = Math.round(cv.clientHeight * DPR);
@@ -1170,10 +1137,11 @@
         if (loaded) target = 1;
         var stepUp = Math.max(Math.max(0, target - shown) * Math.min(1, dt * 4), loaded ? dt * 1.8 : dt * 0.04);
         shown = Math.min(target, shown + Math.min(stepUp, (loaded ? 2.6 : 0.9) * dt));
-        shown = Math.min(shown, (loaded ? 2.2 : 1.15) * t);   // 아무리 빨라도 0.5초쯤은 보이게
+        if (skip) shown = Math.max(shown, Math.min(1, shown + dt * 3));
+        else shown = Math.min(shown, t / MIN);                // 최소 MIN초에 걸쳐 차오른다
         cnt.textContent = ('00' + Math.floor(shown * 100)).slice(-3) + ' %';
         if (loaded && shown > 0.999 && !doneAt) doneAt = now;
-        if (doneAt && !outT && now - doneAt > 170) { outT = now; el.classList.add('out'); finish(); setTimeout(function () { stopped = true; el.remove(); }, 950); }
+        if (doneAt && !outT && now - doneAt > (skip ? 60 : HOLD)) { outT = now; el.classList.add('out'); finish(); setTimeout(function () { stopped = true; el.remove(); }, 950); }
         var ok = outT ? Math.min(1, (now - outT) / 800) : 0, oe = 1 - Math.pow(1 - ok, 3);
 
         size();
@@ -1236,7 +1204,7 @@
   </script>
 
   <header class="header">
-    <a href="#top" class="logo">GA.</a>
+    <a href="#top" class="logo" aria-label="Gwanhyeon An"><span class="logo-mark" aria-hidden="true"></span></a>
     <nav class="nav glass">
       <a href="#about" data-i18n="nav.about">소개</a>
       <a href="#bildung" data-i18n="nav.edu">학력</a>
@@ -1263,7 +1231,7 @@
     <!-- Hero -->
     <section class="hero">
       <div class="hero-top label">
-        <span data-i18n="hero.role">학생 · 서울, 대한민국</span>
+        <span data-i18n="hero.role">학생 · 서울 · 대한민국</span>
         <span>Portfolio 2026</span>
       </div>
 
@@ -1290,21 +1258,21 @@
     </section>
 
     <!-- About -->
-    <section class="panel panel-black" id="about">
-      <div class="section-head reveal">
-        <span class="label" data-i18n="about.label">소개</span>
-        <h2 data-i18n="about.title">여러 나라, 여러 학교.<br><em>빠르게 적응하는 법을 배웠어요.</em></h2>
-      </div>
-      <div class="about-grid">
-        <div class="about-copy reveal">
-          <p data-i18n="about.p1">싱가포르 국제학교(마닐라)에서 초등 시절을 보내고, 한국의 풍무초·풍무중을 거쳐 독일 아우크스부르크의 발도르프 학교에서 공부했어요.</p>
-          <p data-i18n="about.p2">새로운 환경에 금방 녹아드는 것, 다른 문화의 친구들과 팀으로 일하는 것이 저의 강점이에요. 2027년 DSSI에서 Realschulabschluss를 마칠 예정입니다.</p>
+    <section class="panel panel-black auto" id="about">
+      <div class="intro reveal">
+        <span class="label intro-label" data-i18n="about.label">소개</span>
+        <div class="intro-name">
+          <h2 data-i18n="about.name">안관현</h2>
+          <p class="intro-roman" data-i18n="about.roman">GWANHYEON AN · BENJAMIN</p>
+          <p class="intro-role" data-i18n="about.role">학생 · 웹 개발 · 디자인</p>
         </div>
-        <div class="stats">
-          <div class="stat reveal"><span class="num">4</span><span class="label" data-i18n="about.s1">나라에서 학교 생활</span></div>
-          <div class="stat reveal"><span class="num">3</span><span class="label" data-i18n="about.s2">언어 · KO · EN · DE</span></div>
-          <div class="stat reveal"><span class="num">2</span><span class="label" data-i18n="about.s3">2025년 수상</span></div>
-        </div>
+        <p class="intro-text" data-i18n="about.text">서울독일학교(DSSI)에 다니는 학생, 안관현입니다. 세 나라에서 자라며 한국어 · 영어 · 독일어를 익혔고, 지금은 웹사이트를 직접 기획하고 디자인하고 개발해요. <span>새로운 환경에 빠르게 적응하고, 다른 문화의 친구들과 팀으로 일하는 것이 제 강점이에요.</span></p>
+        <dl class="intro-facts">
+          <div><dt data-i18n="about.k1">학교</dt><dd data-i18n="about.v1">서울독일학교 (DSSI)</dd></div>
+          <div><dt data-i18n="about.k2">언어</dt><dd data-i18n="about.v2">한국어 · 영어 · 독일어</dd></div>
+          <div><dt data-i18n="about.k3">자란 곳</dt><dd data-i18n="about.v3">서울 · 마닐라 · 아우크스부르크</dd></div>
+          <div><dt data-i18n="about.k4">졸업 예정</dt><dd data-i18n="about.v4">2027 · Realschulabschluss</dd></div>
+        </dl>
       </div>
     </section>
 
@@ -1328,7 +1296,7 @@
           <div class="body"><p data-i18n="edu.3d">풍무중학교. 한국 중학교 과정을 경험했어요.</p></div>
         </details>
         <details>
-          <summary><span class="title">Waldorfschule, Augsburg</span><span class="year">2023</span><span class="plus">+</span></summary>
+          <summary><span class="title">Waldorfschule · Augsburg</span><span class="year">2023</span><span class="plus">+</span></summary>
           <div class="body"><p data-i18n="edu.4d">독일 아우크스부르크의 발도르프 학교. 독일에서의 첫 학교였어요. 처음 사귄 독일 친구들과 함께 지내며 새로운 언어와 다양한 문화를 직접 경험했어요.</p></div>
         </details>
         <details>
@@ -1336,7 +1304,7 @@
           <div class="body"><p data-i18n="edu.5d">풍무초등학교. 필리핀 마닐라에서 한국으로 돌아와 다닌 학교예요. 한국식 초등학교 생활 속에서 친구들을 사귀고, 한국어로 소통하는 경험을 쌓았어요.</p></div>
         </details>
         <details>
-          <summary><span class="title">Singapore School, Manila</span><span class="year" data-i18n="edu.6y">2018 ~ 2020</span><span class="plus">+</span></summary>
+          <summary><span class="title">Singapore School · Manila</span><span class="year" data-i18n="edu.6y">2018 ~ 2020</span><span class="plus">+</span></summary>
           <div class="body"><p data-i18n="edu.6d">필리핀 마닐라의 싱가포르 학교. 영어로 공부하며 국제적인 환경을 처음 경험했어요.</p></div>
         </details>
         <details>
@@ -1524,7 +1492,7 @@
           <div class="slot-top"><span class="tag" data-i18n="ach.1tag">자격</span></div>
           <div>
             <h3 data-i18n="ach.1t">수상레저 조종면허 2급 합격</h3>
-            <p data-i18n="ach.1d">제트스키와 보트를 직접 조종할 수 있는 수상레저기구 조종면허.</p>
+            <p data-i18n="ach.1d">모터보트 · 제트스키 · 고무보트 · 수상스쿠터 · 호버크래프트를 직접 조종할 수 있는 국가 면허.</p>
           </div>
         </article>
         <article class="slot filled alt reveal">
@@ -1579,29 +1547,12 @@
           <div class="feature-body">
             <span class="label kicker" data-i18n="aw.fKicker">백일장 · 2025.08.14</span>
             <h3 data-i18n="aw.fTitle">평화나비상</h3>
-            <p class="feature-desc" data-i18n="aw.fDesc">「제13주년 세계 일본군 위안부 기림일 및 김포 평화의 소녀상 건립 9주년 기념 청소년 백일장 및 그리기 대회」 중등부 백일장(글쓰기) 부문에서 우수한 성적으로 입상했어요.</p>
+            <p class="feature-desc" data-i18n="aw.fDesc">김포 평화의 소녀상 건립 9주년 기념 청소년 백일장, 중등부 글쓰기 부문에서 입상했어요.</p>
             <dl class="meta">
               <div><dt data-i18n="aw.m1k">부문</dt><dd data-i18n="aw.m1v">중등부 백일장 (글쓰기)</dd></div>
-              <div><dt data-i18n="aw.m2k">당시 소속</dt><dd data-i18n="aw.m2v">풍무중학교 2학년</dd></div>
+              <div><dt data-i18n="aw.m2k">주최</dt><dd data-i18n="aw.m2v">사단법인 김포평화나비</dd></div>
               <div><dt data-i18n="aw.m3k">수여일</dt><dd data-i18n="aw.m3v">2025년 8월 14일</dd></div>
             </dl>
-            <div class="host">
-              <div class="host-head">
-                <span class="host-mark" aria-hidden="true">🦋</span>
-                <div><small data-i18n="aw.orgK">주최</small><strong data-i18n="h1.name">사단법인 김포평화나비</strong><span class="host-sub" data-i18n="h1.sub">Gimpo Peace Butterfly · 이사장 황순연</span></div>
-              </div>
-              <p class="host-desc" data-i18n="h1.desc">김포 평화의 소녀상을 지키며 해마다 기림제와 청소년 평화 교육을 이어 가는 김포의 시민단체예요. 2026년 소녀상 건립 10주년 기림제에는 김포시장도 참석했어요.</p>
-              <ul class="host-facts">
-                <li><b>2016</b><span data-i18n="h1.f1">김포 평화의 소녀상 건립</span></li>
-                <li><b data-i18n="h1.f2n">10주년</b><span data-i18n="h1.f2">2026 기림제 · 김포시장 참석</span></li>
-                <li><b data-i18n="h1.f3n">시장상·국회의원상</b><span data-i18n="h1.f3">이 대회에서 함께 시상 (2022)</span></li>
-              </ul>
-              <div class="host-links">
-                <a href="https://gimpocj.kr/news/29565" target="_blank" rel="noopener" data-i18n="h1.l1">건립 10주년 기림제 기사 ↗</a>
-                <a href="https://gimpocj.kr/news/18656" target="_blank" rel="noopener" data-i18n="h1.l2">이 대회 2022 시상식 기사 ↗</a>
-                <a href="https://ko.wikipedia.org/wiki/%ED%8F%89%ED%99%94%EC%9D%98_%EC%86%8C%EB%85%80%EC%83%81" data-i18n-href="aw.link2href" target="_blank" rel="noopener" data-i18n="aw.link2">대회 배경 · 평화의 소녀상 ↗</a>
-              </div>
-            </div>
           </div>
         </article>
         <article class="award-feature dark reveal" id="award-2">
@@ -1612,28 +1563,12 @@
           <div class="feature-body">
             <span class="label kicker" data-i18n="aw.2kicker">독후감 · 2025.10.24</span>
             <h3 data-i18n="aw.2t">협성독서왕 입선</h3>
-            <p class="feature-desc" data-i18n="aw.2d">재단법인 협성문화재단이 주최한 「제14회 협성독서왕 독후감공모」 중등부에서 입선해 상장과 부상을 받았어요.</p>
+            <p class="feature-desc" data-i18n="aw.2d">제14회 협성독서왕 독후감 공모전 중등부에서 입선해 상장과 부상을 받았어요.</p>
             <dl class="meta">
               <div><dt data-i18n="aw.m1k">부문</dt><dd data-i18n="aw.2m1v">중등부 독후감</dd></div>
-              <div><dt data-i18n="aw.m2k">당시 소속</dt><dd data-i18n="aw.2m2v">서울독일학교 (DSSI)</dd></div>
+              <div><dt data-i18n="aw.m2k">주최</dt><dd data-i18n="aw.2m2v">재단법인 협성문화재단</dd></div>
               <div><dt data-i18n="aw.m3k">수여일</dt><dd data-i18n="aw.2m3v">2025년 10월 24일</dd></div>
             </dl>
-            <div class="host">
-              <div class="host-head">
-                <span class="host-mark" aria-hidden="true">📖</span>
-                <div><small data-i18n="aw.orgK">주최</small><strong data-i18n="h2.name">재단법인 협성문화재단</strong><span class="host-sub" data-i18n="h2.sub">Hyupsung Cultural Foundation · 부산</span></div>
-              </div>
-              <p class="host-desc" data-i18n="h2.desc">부산의 건설사 협성종합건업의 정철원 회장이 사재를 출연해 세운 공익 문화재단이에요. 해마다 협성독서왕 독후감 공모를 열고 있어요.</p>
-              <ul class="host-facts">
-                <li><b>2010</b><span data-i18n="h2.f1">재단 설립</span></li>
-                <li><b data-i18n="h2.f2n">100억 원</b><span data-i18n="h2.f2">설립 출연금</span></li>
-                <li><b data-i18n="h2.f3n">1억 원+</b><span data-i18n="h2.f3">공모전 총 상금 (2026 제15회)</span></li>
-              </ul>
-              <div class="host-links">
-                <a href="https://www.busan.com/view/busan/view.php?code=20101130000146" target="_blank" rel="noopener" data-i18n="h2.l1">재단 설립 기사 · 부산일보 ↗</a>
-                <a href="https://thinkyou.co.kr/contest/63101/" target="_blank" rel="noopener" data-i18n="aw.2link2">공모전 안내 (총 상금 1억 원 이상) ↗</a>
-              </div>
-            </div>
           </div>
         </article>
       </div>
@@ -1716,9 +1651,27 @@
     <section class="panel panel-black contact" id="contact">
       <span class="label" style="color:var(--grey)" data-i18n="ct.label">연락</span>
       <h2 data-i18n="ct.title">함께<br><span>이야기해요.</span></h2>
-      <p data-i18n="ct.text">함께 이야기하고 싶다면 이메일로 연락 주세요.</p>
+      <p data-i18n="ct.text">어떤 이야기인지 골라 주세요. 제목이 채워진 메일이 열려요.</p>
+      <!-- 문의: 이유를 고르면 그 내용이 제목에 들어간 메일이 열린다(언어마다 제목도 바뀜: DICT 의 ct.m1~3) -->
+      <div class="asks">
+        <a class="ask" href="mailto:gwanhyeon5853@gmail.com?subject=%5B%EB%AC%B8%EC%9D%98%5D%20%EC%82%AC%EC%97%85%20%EC%A0%9C%EC%95%88%20%C2%B7%20%ED%88%AC%EC%9E%90" data-i18n-href="ct.m1">
+          <span class="ask-top"><i aria-hidden="true"></i><span data-i18n="ct.k1">사업 제안 · 투자</span></span>
+          <strong data-i18n="ct.q1">함께 일하거나 투자를 제안하고 싶어요.</strong>
+          <span class="ask-go" aria-hidden="true">→</span>
+        </a>
+        <a class="ask" href="mailto:gwanhyeon5853@gmail.com?subject=%5B%EB%AC%B8%EC%9D%98%5D%20%EC%9B%B9%EC%82%AC%EC%9D%B4%ED%8A%B8%20%EA%B0%9C%EB%B0%9C%20%C2%B7%20%EB%94%94%EC%9E%90%EC%9D%B8%20%EC%9A%94%EC%B2%AD" data-i18n-href="ct.m2">
+          <span class="ask-top"><i aria-hidden="true"></i><span data-i18n="ct.k2">웹사이트 개발 · 디자인</span></span>
+          <strong data-i18n="ct.q2">웹사이트 개발이나 디자인을 부탁하고 싶어요.</strong>
+          <span class="ask-go" aria-hidden="true">→</span>
+        </a>
+        <a class="ask" href="mailto:gwanhyeon5853@gmail.com?subject=%5B%EB%AC%B8%EC%9D%98%5D%20%EC%9D%B8%EC%82%AC%20%C2%B7%20%EA%B7%B8%20%EB%B0%96%EC%97%90" data-i18n-href="ct.m3">
+          <span class="ask-top"><i aria-hidden="true"></i><span data-i18n="ct.k3">인사 · 그 밖에</span></span>
+          <strong data-i18n="ct.q3">그냥 인사하러 왔어요.</strong>
+          <span class="ask-go" aria-hidden="true">→</span>
+        </a>
+      </div>
       <div class="contact-actions">
-        <a href="mailto:gwanhyeon5853@gmail.com" class="btn btn-blue">gwanhyeon5853@gmail.com <span class="arrow">→</span></a>
+        <button type="button" class="btn btn-light copy-mail" data-mail="gwanhyeon5853@gmail.com"><span class="copy-txt" data-i18n="ct.copy">메일 주소 복사</span> <span class="copy-addr">gwanhyeon5853@gmail.com</span></button>
         <a href="#top" class="btn btn-light" data-i18n="ct.top">맨 위로 ↑</a>
       </div>
     </section>
@@ -1745,15 +1698,15 @@
       en: {
         'nav.about': 'About', 'nav.edu': 'Education', 'nav.ach': 'Achievements', 'nav.awards': 'Awards',
         'nav.hobbies': 'Hobbies', 'nav.contact': 'Contact',
-        'hero.role': 'Student · Seoul, South Korea',
+        'hero.role': 'Student · Seoul · South Korea',
         'hero.alt': 'Portrait of Gwanhyeon An',
         'hero.text': 'A student who grew up in Seoul, Manila and Augsburg, learning in three languages. I currently study at the German School Seoul International (DSSI).',
         'hero.cta': 'Get in touch', 'hero.more': 'Learn more',
         'about.label': 'About',
-        'about.title': 'Many countries, many schools.<br><em>I learned to adapt fast.</em>',
-        'about.p1': 'I spent my early school years at a Singapore school in Manila, went on to Pungmu Elementary and Middle School in Korea, and studied at a Waldorf school in Augsburg, Germany.',
-        'about.p2': 'Settling into new places quickly and working in teams with friends from different cultures are my strengths. I expect to complete my Realschulabschluss at DSSI in 2027.',
-        'about.s1': 'Countries I went to school in', 'about.s2': 'Languages · KO · EN · DE', 'about.s3': 'Awards in 2025',
+        'about.name': 'Gwanhyeon An', 'about.roman': '안관현 · BENJAMIN', 'about.role': 'Student · Web development · Design',
+        'about.text': 'I’m Gwanhyeon An, a student at the German School Seoul International (DSSI). Growing up in three countries, I learned Korean, English and German, and now I plan, design and build websites myself. <span>I settle into new places fast, and I like working in teams with friends from other cultures.</span>',
+        'about.k1': 'School', 'about.v1': 'German School Seoul (DSSI)', 'about.k2': 'Languages', 'about.v2': 'Korean · English · German',
+        'about.k3': 'Grew up in', 'about.v3': 'Seoul · Manila · Augsburg', 'about.k4': 'Graduating', 'about.v4': '2027 · Realschulabschluss',
         'edu.label': 'Education', 'edu.title': 'Where I learned',
         'edu.1t': 'DSSI Realschulabschluss (expected)',
         'edu.1d': 'Working towards the German Realschulabschluss at Deutsche Schule Seoul International.',
@@ -1792,22 +1745,7 @@
         'ach.title': 'A growing record.<br><em>What I’ve built, what I’ve earned, and room for more.</em>',
         'ach.1tag': 'License',
         'ach.1t': 'Passed the Level 2 Watercraft License',
-        'ach.1d': 'Licensed to operate jet skis and motorboats.',
-        'h1.name': 'Gimpo Peace Butterfly',
-        'h1.sub': 'Nonprofit association · Gimpo, Korea',
-        'h1.desc': 'A civic group in Gimpo that looks after the city’s Statue of Peace and holds memorial ceremonies and peace education for young people every year. The Mayor of Gimpo attended its 10th-anniversary ceremony in 2026.',
-        'h1.f1': 'Gimpo Statue of Peace erected',
-        'h1.f2n': '10th year', 'h1.f2': '2026 ceremony, attended by the Mayor of Gimpo',
-        'h1.f3n': 'Mayor &amp; MP awards', 'h1.f3': 'presented at this contest (2022)',
-        'h1.l1': '10th-anniversary ceremony (news, KO) ↗',
-        'h1.l2': '2022 award ceremony of this contest (news, KO) ↗',
-        'h2.name': 'Hyupsung Cultural Foundation',
-        'h2.sub': 'Charitable foundation · Busan, Korea',
-        'h2.desc': 'A charitable cultural foundation set up with a personal endowment by Chung Chul-won, chairman of the Busan construction company Hyupsung. It runs the Hyupsung Reading King book review contest every year.',
-        'h2.f1': 'Foundation established',
-        'h2.f2n': '₩10 billion', 'h2.f2': 'founding endowment',
-        'h2.f3n': '₩100M+', 'h2.f3': 'total contest prize money (15th, 2026)',
-        'h2.l1': 'Founding report · Busan Ilbo (KO) ↗',
+        'ach.1d': 'A national license to drive motorboats, jet skis, inflatable boats, water scooters and hovercraft.',
         'ach.2tag': 'Writing · Aug 2025',
         'ach.3tag': 'Book review · Oct 2025',
         'ach.3t': 'Hyupsung Reading King Book Review Contest, Selected Entry',
@@ -1820,22 +1758,15 @@
         'aw.zoom': 'View certificate ↗',
         'aw.fKicker': 'Writing · Aug 14, 2025',
         'aw.fTitle': 'Peace Butterfly Award',
-        'aw.fDesc': 'Awarded for an outstanding entry in the middle-school writing division of the Youth Writing &amp; Drawing Contest marking the 13th International Memorial Day for “Comfort Women” and the 9th anniversary of the Gimpo Statue of Peace.',
+        'aw.fDesc': 'Placed in the middle-school writing division of a youth writing contest marking the 9th anniversary of the Gimpo Statue of Peace.',
         'aw.m1k': 'Category', 'aw.m1v': 'Writing, middle school',
-        'aw.m2k': 'School at the time', 'aw.m2v': 'Pungmu Middle School, Grade 8',
+        'aw.m2k': 'Organized by', 'aw.m2v': 'Gimpo Peace Butterfly (nonprofit)',
         'aw.m3k': 'Awarded', 'aw.m3v': 'August 14, 2025',
-        'aw.orgK': 'Organized by', 'aw.orgV': 'Gimpo Peace Butterfly (nonprofit)',
-        'aw.link1': 'News: an earlier ceremony (2022, Korean) ↗',
-        'aw.link2': 'Background: the Statue of Peace ↗',
-        'aw.link2href': 'https://en.wikipedia.org/wiki/Statue_of_Peace',
         'aw.cert2Alt': 'Hyupsung Book Review Contest certificate (selected entry), Gwanhyeon An, DSSI',
         'aw.2kicker': 'Book review · Oct 24, 2025',
         'aw.2t': 'Hyupsung Reading King, Selected Entry',
-        'aw.2d': 'Selected entry in the middle-school division of the 14th Hyupsung Reading King Book Review Contest, organized by the Hyupsung Cultural Foundation, awarded with a certificate and a prize.',
-        'aw.2m1v': 'Book review, middle school', 'aw.2m2v': 'German School Seoul (DSSI)', 'aw.2m3v': 'October 24, 2025',
-        'aw.2orgV': 'Hyupsung Cultural Foundation',
-        'aw.2link1': 'Hyupsung Cultural Foundation website ↗',
-        'aw.2link2': 'Contest info (total prize money over ₩100M, Korean) ↗',
+        'aw.2d': 'Selected entry in the middle-school division of the 14th Hyupsung Reading King book review contest, with a certificate and a prize.',
+        'aw.2m1v': 'Book review, middle school', 'aw.2m2v': 'Hyupsung Cultural Foundation', 'aw.2m3v': 'October 24, 2025',
         'more.label': 'Languages &amp; Hobbies',
         'more.title': 'Languages I speak,<br><em>things I love.</em>',
         'more.langs': 'Languages', 'more.ko': 'Korean', 'more.native': 'Native', 'more.en': 'English', 'more.de': 'German',
@@ -1849,20 +1780,24 @@
         'hob.4t': 'Jet skiing',
         'hob.4d': 'Every summer I head out on the water on a jet ski, and I earned my Level 2 watercraft license myself.',
         'ct.label': 'Contact', 'ct.title': "Let's<br><span>talk.</span>",
-        'ct.text': "If you'd like to talk, send me an email.", 'ct.top': 'Back to top ↑',
+        'ct.text': 'Pick what it’s about, and an email opens with the subject already filled in.', 'ct.top': 'Back to top ↑',
+        'ct.k1': 'Business · Investment', 'ct.q1': 'I’d like to work together or invest.', 'ct.m1': 'mailto:gwanhyeon5853@gmail.com?subject=%5BInquiry%5D%20Business%20proposal%20%C2%B7%20Investment',
+        'ct.k2': 'Website · Design', 'ct.q2': 'I’d like a website built or designed.', 'ct.m2': 'mailto:gwanhyeon5853@gmail.com?subject=%5BInquiry%5D%20Website%20development%20%C2%B7%20Design',
+        'ct.k3': 'Hello · Other', 'ct.q3': 'Just came to say hi.', 'ct.m3': 'mailto:gwanhyeon5853@gmail.com?subject=%5BInquiry%5D%20Hello%20%C2%B7%20Other',
+        'ct.copy': 'Copy email address',
       },
       de: {
         'nav.about': 'Über mich', 'nav.edu': 'Bildung', 'nav.ach': 'Erfolge', 'nav.awards': 'Preise',
         'nav.hobbies': 'Hobbys', 'nav.contact': 'Kontakt',
-        'hero.role': 'Schüler · Seoul, Südkorea',
+        'hero.role': 'Schüler · Seoul · Südkorea',
         'hero.alt': 'Porträt von Gwanhyeon An',
         'hero.text': 'Ich bin in Seoul, Manila und Augsburg aufgewachsen und habe in drei Sprachen gelernt. Zurzeit besuche ich die Deutsche Schule Seoul International (DSSI).',
         'hero.cta': 'Kontakt aufnehmen', 'hero.more': 'Mehr erfahren',
         'about.label': 'Über mich',
-        'about.title': 'Viele Länder, viele Schulen.<br><em>Ich habe gelernt, mich schnell anzupassen.</em>',
-        'about.p1': 'Meine ersten Schuljahre verbrachte ich an einer singapurischen Schule in Manila. Danach besuchte ich die Pungmu-Grund- und Mittelschule in Korea und eine Waldorfschule in Augsburg.',
-        'about.p2': 'Mich schnell in neue Umgebungen einzufinden und im Team mit Freunden aus verschiedenen Kulturen zu arbeiten, das sind meine Stärken. 2027 mache ich voraussichtlich meinen Realschulabschluss an der DSSI.',
-        'about.s1': 'Länder, in denen ich zur Schule ging', 'about.s2': 'Sprachen · KO · EN · DE', 'about.s3': 'Preise im Jahr 2025',
+        'about.name': 'Gwanhyeon An', 'about.roman': '안관현 · BENJAMIN', 'about.role': 'Schüler · Webentwicklung · Design',
+        'about.text': 'Ich bin Gwanhyeon An und besuche die Deutsche Schule Seoul International (DSSI). Aufgewachsen in drei Ländern, habe ich Koreanisch, Englisch und Deutsch gelernt, und heute plane, gestalte und entwickle ich selbst Websites. <span>Ich finde mich schnell in neuen Umgebungen zurecht und arbeite gern im Team mit Freunden aus anderen Kulturen.</span>',
+        'about.k1': 'Schule', 'about.v1': 'Deutsche Schule Seoul (DSSI)', 'about.k2': 'Sprachen', 'about.v2': 'Koreanisch · Englisch · Deutsch',
+        'about.k3': 'Aufgewachsen in', 'about.v3': 'Seoul · Manila · Augsburg', 'about.k4': 'Abschluss', 'about.v4': '2027 · Realschulabschluss',
         'edu.label': 'Bildung', 'edu.title': 'Wo ich gelernt habe',
         'edu.1t': 'Voraussichtlicher Realschulabschluss an der DSSI',
         'edu.1d': 'An der Deutschen Schule Seoul International arbeite ich auf den Realschulabschluss hin.',
@@ -1901,22 +1836,7 @@
         'ach.title': 'Eine wachsende Liste.<br><em>Was ich gebaut und erreicht habe, und Platz für mehr.</em>',
         'ach.1tag': 'Führerschein',
         'ach.1t': 'Wassersportführerschein Klasse 2 bestanden',
-        'ach.1d': 'Berechtigt zum Fahren von Jetskis und Motorbooten.',
-        'h1.name': 'Gimpo Peace Butterfly',
-        'h1.sub': 'Gemeinnütziger Verein · Gimpo, Korea',
-        'h1.desc': 'Ein Bürgerverein in Gimpo, der die Friedensstatue der Stadt pflegt und jedes Jahr Gedenkfeiern und Friedensbildung für Jugendliche veranstaltet. An der Feier zum 10-jährigen Jubiläum 2026 nahm auch der Bürgermeister von Gimpo teil.',
-        'h1.f1': 'Friedensstatue in Gimpo errichtet',
-        'h1.f2n': '10 Jahre', 'h1.f2': 'Gedenkfeier 2026 mit dem Bürgermeister',
-        'h1.f3n': 'Bürgermeister- &amp; Abgeordnetenpreis', 'h1.f3': 'bei diesem Wettbewerb verliehen (2022)',
-        'h1.l1': 'Gedenkfeier zum 10. Jahrestag (Bericht, KO) ↗',
-        'h1.l2': 'Preisverleihung 2022 dieses Wettbewerbs (Bericht, KO) ↗',
-        'h2.name': 'Hyupsung Cultural Foundation',
-        'h2.sub': 'Gemeinnützige Stiftung · Busan, Korea',
-        'h2.desc': 'Eine gemeinnützige Kulturstiftung, gegründet mit dem Privatvermögen von Chung Chul-won, dem Vorsitzenden des Bauunternehmens Hyupsung aus Busan. Sie veranstaltet jedes Jahr den Buchrezensionswettbewerb „Hyupsung-Lesekönig“.',
-        'h2.f1': 'Gründung der Stiftung',
-        'h2.f2n': '10 Mrd. ₩', 'h2.f2': 'Gründungskapital',
-        'h2.f3n': '100 Mio. ₩+', 'h2.f3': 'Gesamtpreisgeld (15. Wettbewerb, 2026)',
-        'h2.l1': 'Gründungsbericht · Busan Ilbo (KO) ↗',
+        'ach.1d': 'Staatlicher Führerschein für Motorboote, Jetskis, Schlauchboote, Wasserscooter und Luftkissenboote.',
         'ach.2tag': 'Schreiben · 08/2025',
         'ach.3tag': 'Buchrezension · 10/2025',
         'ach.3t': 'Hyupsung-Lesekönig, Auswahlpreis im Buchrezensionswettbewerb',
@@ -1929,22 +1849,15 @@
         'aw.zoom': 'Urkunde ansehen ↗',
         'aw.fKicker': 'Schreiben · 14.08.2025',
         'aw.fTitle': 'Friedens&shy;schmetterlings&shy;preis',
-        'aw.fDesc': 'Ausgezeichnet für einen herausragenden Beitrag in der Schreibkategorie der Mittelstufe beim Jugend-Schreib- und Zeichenwettbewerb zum 13. Internationalen Gedenktag für die „Trostfrauen“ und zum 9. Jahrestag der Friedensstatue in Gimpo.',
+        'aw.fDesc': 'Ausgezeichnet in der Mittelstufe (Schreiben) bei einem Jugend-Schreibwettbewerb zum 9. Jahrestag der Friedensstatue in Gimpo.',
         'aw.m1k': 'Kategorie', 'aw.m1v': 'Schreiben, Mittelstufe',
-        'aw.m2k': 'Schule damals', 'aw.m2v': 'Pungmu Middle School, 8. Klasse',
+        'aw.m2k': 'Veranstalter', 'aw.m2v': 'Gimpo Peace Butterfly (gemeinnütziger Verein)',
         'aw.m3k': 'Verliehen am', 'aw.m3v': '14. August 2025',
-        'aw.orgK': 'Veranstalter', 'aw.orgV': 'Gimpo Peace Butterfly (gemeinnütziger Verein)',
-        'aw.link1': 'Bericht über eine frühere Preisverleihung (2022, Koreanisch) ↗',
-        'aw.link2': 'Hintergrund: die Friedensstatue ↗',
-        'aw.link2href': 'https://en.wikipedia.org/wiki/Statue_of_Peace',
         'aw.cert2Alt': 'Urkunde des Hyupsung-Buchrezensionswettbewerbs (Auswahlpreis), Gwanhyeon An, DSSI',
         'aw.2kicker': 'Buchrezension · 24.10.2025',
         'aw.2t': 'Hyupsung-Lesekönig, Auswahlpreis',
-        'aw.2d': 'Auswahlpreis in der Mittelstufe beim 14. Hyupsung-Lesekönig-Buchrezensionswettbewerb der Hyupsung Cultural Foundation, ausgezeichnet mit Urkunde und Sachpreis.',
-        'aw.2m1v': 'Buchrezension, Mittelstufe', 'aw.2m2v': 'Deutsche Schule Seoul International', 'aw.2m3v': '24. Oktober 2025',
-        'aw.2orgV': 'Hyupsung Cultural Foundation (Stiftung)',
-        'aw.2link1': 'Website der Hyupsung Cultural Foundation ↗',
-        'aw.2link2': 'Wettbewerbsinfo (Preisgelder über 100 Mio. Won, Koreanisch) ↗',
+        'aw.2d': 'Auswahlpreis in der Mittelstufe beim 14. Hyupsung-Lesekönig-Buchrezensionswettbewerb, mit Urkunde und Sachpreis.',
+        'aw.2m1v': 'Buchrezension, Mittelstufe', 'aw.2m2v': 'Hyupsung Cultural Foundation (Stiftung)', 'aw.2m3v': '24. Oktober 2025',
         'more.label': 'Sprachen &amp; Hobbys',
         'more.title': 'Sprachen, die ich spreche,<br><em>Dinge, die ich liebe.</em>',
         'more.langs': 'Sprachen', 'more.ko': 'Koreanisch', 'more.native': 'Muttersprache', 'more.en': 'Englisch', 'more.de': 'Deutsch',
@@ -1958,7 +1871,11 @@
         'hob.4t': 'Jetski',
         'hob.4d': 'Jeden Sommer fahre ich Jetski auf dem Meer. Den Wassersportführerschein Klasse 2 habe ich selbst gemacht.',
         'ct.label': 'Kontakt', 'ct.title': 'Lass uns<br><span>reden.</span>',
-        'ct.text': 'Wenn Sie mit mir sprechen möchten, schreiben Sie mir gern eine E-Mail.', 'ct.top': 'Nach oben ↑',
+        'ct.text': 'Wählen Sie ein Thema, dann öffnet sich eine E-Mail mit passendem Betreff.', 'ct.top': 'Nach oben ↑',
+        'ct.k1': 'Geschäft · Investition', 'ct.q1': 'Ich möchte zusammenarbeiten oder investieren.', 'ct.m1': 'mailto:gwanhyeon5853@gmail.com?subject=%5BAnfrage%5D%20Gesch%C3%A4ftsvorschlag%20%C2%B7%20Investition',
+        'ct.k2': 'Website · Design', 'ct.q2': 'Ich möchte eine Website oder ein Design anfragen.', 'ct.m2': 'mailto:gwanhyeon5853@gmail.com?subject=%5BAnfrage%5D%20Website-Entwicklung%20%C2%B7%20Design',
+        'ct.k3': 'Hallo · Sonstiges', 'ct.q3': 'Ich wollte einfach Hallo sagen.', 'ct.m3': 'mailto:gwanhyeon5853@gmail.com?subject=%5BAnfrage%5D%20Hallo%20%C2%B7%20Sonstiges',
+        'ct.copy': 'E-Mail-Adresse kopieren',
       },
     };
     const LANGS = ['ko', 'en', 'de'];
@@ -1996,6 +1913,16 @@
           document.body.classList.remove('switching');
         }, 220);
       }));
+
+    /* 연락: 메일 주소 복사 — 누르면 잠깐 "복사했어요" */
+    const copyBtn = document.querySelector('.copy-mail');
+    if (copyBtn) copyBtn.addEventListener('click', async () => {
+      const lbl = copyBtn.querySelector('.copy-txt'), lang = document.documentElement.lang;
+      try { await navigator.clipboard.writeText(copyBtn.dataset.mail); } catch (e) { return; }
+      lbl.textContent = { ko: '복사했어요', en: 'Copied', de: 'Kopiert' }[lang] || '복사했어요';
+      clearTimeout(copyBtn._t);
+      copyBtn._t = setTimeout(() => { lbl.innerHTML = t(document.documentElement.lang, 'ct.copy') ?? lbl.dataset.ko; }, 1600);
+    });
 
     /* ---------- Sound (배경음 + 효과음, assets/js/ga-sound.js) ---------- */
     const soundBtn = document.querySelector('.sound-toggle');
