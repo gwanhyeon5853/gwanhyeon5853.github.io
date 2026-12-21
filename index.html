@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Gwanhyeon An · Portfolio</title>
-  <meta name="build" content="20261221e">
+  <meta name="build" content="20261222a">
   <script>
     /* 배포할 때마다 위 build 값을 바꾼다.
        브라우저가 예전 페이지(최대 10분 보관)를 보여 주면, 새 버전이 있는지 확인하고 한 번 새로 불러온다.
@@ -1033,24 +1033,47 @@
       .intro-text { margin-top: 2rem; }
       .intro-facts { grid-template-columns: repeat(2, 1fr); gap: 1.4rem 16px; margin-top: 2.5rem; }
       .awards, .board, .asks { grid-template-columns: 1fr; }
-      .ask { min-height: 180px; }
+      /* 연락 카드: 위아래로 길지 않게 — 글은 왼쪽, 화살표는 오른쪽 */
+      .ask { min-height: 0; display: grid; grid-template-columns: 1fr auto; grid-template-areas: "top go" "q go"; gap: .45rem 1rem; align-items: center; padding: 1.15rem 1.25rem; }
+      .ask-top { grid-area: top; }
+      .ask strong { grid-area: q; }
+      .ask-go { grid-area: go; margin: 0; }
       .award-feature, .award-feature.dark { grid-template-columns: 1fr; }
-      .proj { grid-template-columns: 1fr; }
-      .proj-cover { min-height: 280px; }
+      .proj { grid-template-columns: minmax(0, 1fr); }
+      .proj-cover { min-height: 0; gap: 1.75rem; }
       .proj--breath .proj-cover { min-height: clamp(440px, 118cqw, 580px); }
       .bx-intro { width: clamp(190px, 66cqw, 320px); }
       .proj--dssi .proj-cover, .proj--about .proj-cover, .proj--breath .proj-cover { border-right: 0; border-bottom: 1px solid var(--p-line); }
       .credit-chip { margin: .5rem 0 0; }
-      .proj-rows > div { grid-template-columns: 1fr; gap: .6rem; }
+      /* 프로젝트: 기간 · 역할 · 분야 · 링크는 "이름 | 내용" 한 줄로, 로고가 많은 "함께한 곳"만 위아래로 */
+      .proj-rows > div { grid-template-columns: 5.4rem 1fr; gap: .75rem; align-items: baseline; padding: .8rem 0; }
+      html[lang="de"] .proj-rows > div { grid-template-columns: 6.7rem 1fr; }
+      html[lang] .proj-rows > div:has(.credits) { grid-template-columns: 1fr; gap: .75rem; }
+      .proj-rows > div > dt { font-size: .86rem; }
+      .proj-rows > div:has(.proj-link, .credit-chip) { display: flex; flex-wrap: wrap; column-gap: .75rem; row-gap: .55rem; }
+      .proj-rows > div:has(.proj-link, .credit-chip) > dt { flex: 0 0 5.4rem; }
+      html[lang="de"] .proj-rows > div:has(.proj-link, .credit-chip) > dt { flex-basis: 6.7rem; }
+      .proj-rows > div:has(.proj-link, .credit-chip) > dd { flex: 1 1 0; min-width: min-content; }
+      /* 함께한 곳 로고: 보이는 간격은 그대로, 누르는 자리는 위아래로 넉넉히 */
+      .credits dd { row-gap: 0; }
+      .credits a { padding-block: 6px; }
       .sub-head { display: block; }
       .sub-head p { margin-top: .3rem; }
       .award-feature.dark .cert { order: 0; }
-      .cert { max-width: 360px; margin: 0 auto; }
-      .meta { grid-template-columns: 1fr; }
-      .meta div + div { padding-left: 0; }
+      /* 수상: 상장 사진은 작게(누르면 크게) */
+      .award-feature { gap: 1.75rem; }
+      .cert { max-width: 320px; margin: .4rem auto 0; }
+      .feature-body .kicker { margin-bottom: .8rem; }
+      .feature-body h3 { margin-bottom: 1rem; }
+      .feature-desc { margin-bottom: 1.4rem; }
       .award.second { flex-direction: column; align-items: flex-start; }
       .award.second > div { text-align: left; margin-left: 0; }
-      .slot { min-height: 200px; }
+      /* 자격 · 수상: 카드는 내용만큼, 빈 "다음 기록"은 하나만 작게 */
+      .slot { min-height: 0; gap: 1.5rem; padding: 1.4rem; }
+      .slot.empty ~ .slot.empty { display: none; }
+      .slot.empty { flex-direction: row; align-items: center; justify-content: flex-start; gap: 1rem; padding: 1rem 1.4rem; }
+      .slot.empty .plus-ring { width: 2.6rem; height: 2.6rem; font-size: 1.2rem; }
+      .slot.empty h3 { font-size: 1.1rem; }
       .acc summary { grid-template-columns: 1fr auto; gap: .3rem 1rem; }
       .acc .year { grid-column: 1; grid-row: 2; opacity: .7; text-align: left; }
       .acc .plus { grid-row: 1 / span 2; grid-column: 2; }
@@ -1060,16 +1083,98 @@
       .outro { height: 86svh; min-height: 520px; }
       .outro-meta { display: none; }
     }
+    /* 휴대폰: 상장은 더 작게, 수상 정보는 "이름 ··· 값" 한 줄씩 (태블릿은 컴퓨터처럼 세 칸) */
+    @media (max-width: 600px) {
+      .cert { max-width: 250px; }
+      .meta { grid-template-columns: 1fr; }
+      .meta div, .meta div + div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .8rem 0; }
+      .meta dt { margin: 0; flex: none; font-size: .78rem; opacity: .72; }
+      .meta dd { text-align: right; }
+      html[lang] .award-feature .meta.stats dd { font-size: 1.3rem; white-space: normal; }
+    }
     @media (max-width: 560px) {
       .hero-name { font-size: calc((100vw - 2 * var(--margin)) / 6.3); }
       .hobbies { grid-template-columns: 1fr; }
-      .hobby { min-height: 400px; }
-      .hobby svg { width: 58%; top: 10%; right: -6%; }
+      .hobby { min-height: 320px; }
+      .hobby svg { width: 50%; top: 9%; right: -4%; }
+      .panel { padding-top: 4.5rem; padding-bottom: 3.5rem; }
+      .proj-desc, .feature-desc { font-size: 1.0625rem; }
+      .award-feature { padding: 1.5rem; }
       .contact-btn { display: none; }
       .sound-toggle { padding: 0 .85rem; }
       .sound-toggle .sound-label { display: none; }
       .copy-mail { flex-direction: column; gap: .15rem; padding: .85rem 1.4rem; }
       .copy-mail .copy-addr { font-size: .9rem; }
+    }
+
+    /* ---------- 휴대폰 · 좁은 화면: 위쪽 막대와 메뉴 ---------- */
+    .menu-btn, .mnav { display: none; }
+    @media (max-width: 900px) {
+      /* 위쪽 막대: 내리면 뒤에 반투명 바탕이 깔려(아래 섹션 색에 맞춤) 글자가 로고 · 버튼과 겹쳐 보이지 않는다.
+         아래로 읽는 중엔 숨고, 조금만 올리면 다시 나온다 */
+      .header { inset: 0 0 auto; padding: 10px var(--margin); transition: transform .45s var(--ease); }
+      .header::before {
+        content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+        background: var(--bar-bg, rgba(241, 240, 238, .8));
+        -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4);
+        box-shadow: 0 1px 0 var(--bar-line, rgba(0, 0, 0, .07));
+        opacity: 0; transition: opacity .35s var(--ease), background .35s var(--ease);
+      }
+      .header.is-solid::before { opacity: 1; }
+      .header[data-tone="dark"] { --bar-bg: rgba(12, 12, 12, .74); --bar-line: rgba(255, 255, 255, .08); }
+      .header[data-tone="blue"] { --bar-bg: rgba(142, 178, 255, .84); --bar-line: rgba(0, 0, 0, .08); }
+      .header.is-hidden { transform: translateY(calc(-100% - 2px)); }
+      .lang-toggle { padding: .25rem; }
+      .lang-toggle .thumb { top: .25rem; bottom: .25rem; left: .25rem; width: calc((100% - .5rem) / 3); }
+      .lang-toggle button { padding: .55rem .8rem; }
+      .link-under { position: relative; }
+      .link-under::after { content: ""; position: absolute; inset: -10px -6px; }
+
+      /* ☰ 메뉴 버튼 → 누르면 × */
+      .menu-btn { display: grid; place-items: center; width: 2.9rem; align-self: stretch; }
+      .menu-btn i, .menu-btn i::before, .menu-btn i::after { display: block; width: 18px; height: 1.8px; border-radius: 1px; background: currentColor; }
+      .menu-btn i { position: relative; transition: background .2s; }
+      .menu-btn i::before, .menu-btn i::after { content: ""; position: absolute; left: 0; transition: transform .45s var(--ease); }
+      .menu-btn i::before { transform: translateY(-6px); }
+      .menu-btn i::after { transform: translateY(6px); }
+      html.menu-open, html.menu-open body { overflow: hidden; }
+      .menu-open .header { transform: none; }
+      .menu-open .header::before { opacity: 0; }
+      .menu-open .menu-btn { background: var(--white); color: var(--black); }
+      .menu-open .contact-btn { opacity: 0; visibility: hidden; }   /* 메뉴 아래에 연락하기가 따로 있다 */
+      .menu-open .menu-btn i { background: transparent; }
+      .menu-open .menu-btn i::before { transform: rotate(45deg); }
+      .menu-open .menu-btn i::after { transform: rotate(-45deg); }
+
+      /* 메뉴 화면: 검은 바탕, 엄지가 닿는 아래쪽에 섹션 이름이 크게 */
+      .mnav {
+        display: flex; flex-direction: column;
+        position: fixed; inset: 0; z-index: 49; overflow-y: auto; overscroll-behavior: contain;
+        padding: 84px var(--margin) calc(var(--margin) + 8px);
+        background: var(--black); color: var(--white);
+        opacity: 0; visibility: hidden;
+        transition: opacity .35s var(--ease), visibility 0s linear .35s;
+      }
+      .menu-open .mnav { opacity: 1; visibility: visible; transition: opacity .35s var(--ease); }
+      .mnav a:not(.mnav-cta) {
+        display: flex; justify-content: space-between; align-items: center;
+        padding: .85rem 0; border-bottom: 1px solid var(--dark-grey);
+        font-size: clamp(1.9rem, 8.4vw, 2.6rem); font-weight: 700; letter-spacing: -.035em; line-height: 1.1;
+      }
+      .mnav a:first-child { margin-top: auto; border-top: 1px solid var(--dark-grey); }
+      .mnav a:not(.mnav-cta)::after { content: "→"; font-size: 1.15rem; font-weight: 500; color: var(--blue); }
+      .mnav-cta { justify-content: center; margin-top: 1.4rem; }
+      .mnav a { opacity: 0; transform: translateY(16px); transition: opacity .45s var(--ease), transform .6s var(--ease); }
+      .menu-open .mnav a { opacity: 1; transform: none; }
+      .menu-open .mnav a:nth-child(2) { transition-delay: .03s; }
+      .menu-open .mnav a:nth-child(3) { transition-delay: .06s; }
+      .menu-open .mnav a:nth-child(4) { transition-delay: .09s; }
+      .menu-open .mnav a:nth-child(5) { transition-delay: .12s; }
+      .menu-open .mnav a:nth-child(6) { transition-delay: .15s; }
+    }
+    @media (max-width: 374px) {
+      .header-right { gap: .35rem; }
+      .lang-toggle button { padding-inline: .6rem; }
     }
   </style>
 </head>
@@ -1251,8 +1356,19 @@
         <button type="button" data-lang="de" aria-pressed="false">DE</button>
       </div>
       <a href="#contact" class="btn btn-dark btn-sm contact-btn" data-i18n="nav.contact">연락하기</a>
+      <button type="button" class="menu-btn glass" aria-expanded="false" aria-controls="mnav" aria-label="메뉴"><i aria-hidden="true"></i></button>
     </div>
   </header>
+
+  <!-- 휴대폰 메뉴: 위 오른쪽 ☰ 를 누르면 열린다 -->
+  <nav class="mnav" id="mnav" aria-label="Menu">
+    <a href="#about" data-i18n="nav.about">소개</a>
+    <a href="#bildung" data-i18n="nav.edu">학력</a>
+    <a href="#achievements" data-i18n="nav.ach">성과</a>
+    <a href="#awards" data-i18n="nav.awards">수상</a>
+    <a href="#more" data-i18n="nav.hobbies">취미</a>
+    <a href="#contact" class="btn btn-blue mnav-cta"><span data-i18n="nav.contact">연락하기</span> <span class="arrow">→</span></a>
+  </nav>
 
   <main id="top">
     <!-- Hero -->
@@ -1947,6 +2063,8 @@
       srcEls.forEach((el) => { const v = t(lang, el.dataset.i18nSrc) ?? el.dataset.koSrc; if (el.getAttribute('src') !== v) el.setAttribute('src', v); });
       document.querySelectorAll('.lang-toggle button').forEach((b) =>
         b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+      const mb = document.querySelector('.menu-btn');
+      if (mb) mb.setAttribute('aria-label', { ko: '메뉴', en: 'Menu', de: 'Menü' }[lang]);
       try { localStorage.setItem('lang', lang); } catch (e) {}
       paintSound();
     }
@@ -2070,6 +2188,52 @@
       });
     }, { rootMargin: '0px 0px -20% 0px' });
     document.querySelectorAll('.panel').forEach((el) => pio.observe(el));
+
+    /* ---------- 휴대폰: 위쪽 막대(바탕색 · 내리면 숨기) + 메뉴 ---------- */
+    (function () {
+      const header = document.querySelector('.header'), btn = document.querySelector('.menu-btn'), menu = document.getElementById('mnav');
+      if (!header) return;
+      const mq = matchMedia('(max-width: 900px)'), root = document.documentElement;
+      let prevY = scrollY, anchorY = scrollY, dir = 0, queued = false;
+      // 막대 바로 아래가 어느 섹션인지 보고 바탕색을 고른다(검정 · 파랑 · 밝은 색)
+      const toneAt = () => {
+        const el = document.elementFromPoint(innerWidth / 2, header.offsetHeight + 2);
+        const sec = el && el.closest('section, footer');
+        if (!sec) return 'light';
+        if (sec.matches('.panel-black, .outro, footer')) return 'dark';
+        return sec.matches('.panel-blue') ? 'blue' : 'light';
+      };
+      const update = () => {
+        queued = false;
+        if (!mq.matches) { header.classList.remove('is-solid', 'is-hidden'); return; }
+        const y = scrollY, d = y > prevY ? 1 : y < prevY ? -1 : 0;
+        if (d && d !== dir) { dir = d; anchorY = prevY; }
+        prevY = y;
+        header.classList.toggle('is-solid', y > 8);
+        if (!root.classList.contains('menu-open')) {
+          if (y < 120 || (dir < 0 && anchorY - y > 30)) header.classList.remove('is-hidden');
+          else if (dir > 0 && y - anchorY > 30) header.classList.add('is-hidden');
+        }
+        const tone = toneAt();
+        if (header.dataset.tone !== tone) header.dataset.tone = tone;
+      };
+      addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+      addEventListener('resize', update, { passive: true });
+      header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
+      update();
+      if (!btn || !menu) return;
+      const behind = [document.querySelector('main'), document.querySelector('footer')];
+      const setMenu = (open) => {
+        root.classList.toggle('menu-open', open);
+        btn.setAttribute('aria-expanded', String(open));
+        behind.forEach((el) => { if (el) el.inert = open; });
+        if (open) { header.classList.remove('is-hidden'); setTimeout(() => menu.querySelector('a').focus({ preventScroll: true }), 60); }
+      };
+      btn.addEventListener('click', () => setMenu(!root.classList.contains('menu-open')));
+      menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });   // 고르면 닫히고 그 섹션으로
+      addEventListener('keydown', (e) => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { setMenu(false); btn.focus(); } });
+      mq.addEventListener('change', () => { if (!mq.matches) setMenu(false); update(); });
+    })();
 
     /* ---------- 학력: 부드럽게 펼치고 접기 ---------- */
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
