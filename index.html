@@ -907,15 +907,14 @@
       opacity: 0; transition: opacity .6s var(--ease);
     }
     .hobby:hover::before { opacity: 1; }
-    /* 제목은 굵게 + 뒷말은 가늘게: 세 언어 모두 같은 모양 */
+    /* 제목은 한 가지 굵기(중간) 하나로: 너무 굵거나 진하지 않게, 세 언어 모두 같은 모양 */
     .hobby h4 {
-      font-weight: 700;
+      font-weight: 500;
       font-size: clamp(2rem, 3vw, 3rem);
-      line-height: 1;
-      letter-spacing: -.04em;
+      line-height: 1.05;
+      letter-spacing: -.035em;
       margin-bottom: .6rem;
     }
-    .hobby h4 i { font-style: normal; font-weight: 250; }
     html[lang="ko"] body { word-break: keep-all; }
     .hobby p { font-size: .95rem; line-height: 1.55; opacity: .8; max-width: 30ch; }
 
@@ -1672,7 +1671,7 @@
             <path d="M150 50 V110"/><rect x="143" y="60" width="14" height="36"/>
             <path d="M30 140 L80 112 L115 122 L175 48"/><path d="M160 46 L175 48 L172 63"/>
           </svg>
-          <div><h4 data-i18n="hob.1t">경영 <i>탐구</i></h4><p data-i18n="hob.1d">주식 시장과 경제 뉴스를 꾸준히 챙겨 보며, 기업이 어떻게 운영되는지 경영의 흐름에 관심을 키우고 있어요.</p></div>
+          <div><h4 data-i18n="hob.1t">경영 탐구</h4><p data-i18n="hob.1d">주식 시장과 경제 뉴스를 꾸준히 챙겨 보며, 기업이 어떻게 운영되는지 경영의 흐름에 관심을 키우고 있어요.</p></div>
         </article>
         <article class="hobby reveal">
           <div class="hobby-top"><span class="dot"></span></div>
@@ -1683,7 +1682,7 @@
             <circle cx="40" cy="30" r="6"/><circle cx="165" cy="35" r="6"/><circle cx="170" cy="170" r="6"/>
             <path d="M46 30 L159 35 M165 41 L170 164" stroke-dasharray="2 6"/>
           </svg>
-          <div><h4 data-i18n="hob.2t">개발 및 <i>디자인</i></h4><p data-i18n="hob.2d">웹사이트를 직접 만들며 디자인하고 개발해요. 그러면서 코딩도 꾸준히 공부하고 있어요.</p></div>
+          <div><h4 data-i18n="hob.2t">개발 및 디자인</h4><p data-i18n="hob.2d">웹사이트를 직접 만들며 디자인하고 개발해요. 그러면서 코딩도 꾸준히 공부하고 있어요.</p></div>
         </article>
         <article class="hobby reveal">
           <div class="hobby-top"><span class="dot"></span></div>
@@ -1708,7 +1707,7 @@
             <circle cx="150" cy="40" r="16"/>
             <path d="M10 160 q 22.5 -24 45 0 t 45 0 t 45 0 t 45 0" stroke-dasharray="2 8"/>
           </svg>
-          <div><h4 data-i18n="hob.4t">제트<i>스키</i></h4><p data-i18n="hob.4d">여름마다 바다로 나가 제트스키를 타요. 수상레저 조종면허 2급도 직접 땄어요.</p></div>
+          <div><h4 data-i18n="hob.4t">제트스키</h4><p data-i18n="hob.4d">여름마다 바다로 나가 제트스키를 타요. 수상레저 조종면허 2급도 직접 땄어요.</p></div>
         </article>
       </div>
     </section>
@@ -1841,13 +1840,13 @@
         'more.title': 'Languages I speak,<br><em>things I love.</em>',
         'more.langs': 'Languages', 'more.ko': 'Korean', 'more.native': 'Native', 'more.en': 'English', 'more.de': 'German',
         'more.hobbies': 'Hobbies', 'more.hobbiesSub': 'Me, after the school bell.',
-        'hob.1t': 'Business <i>&amp; markets</i>',
+        'hob.1t': 'Business &amp; markets',
         'hob.1d': 'I follow the stock market and economic news, and I’m growing my interest in how companies are run.',
-        'hob.2t': 'Dev <i>&amp; design</i>',
+        'hob.2t': 'Dev &amp; design',
         'hob.2d': 'I build websites, designing and developing them myself, and keep learning to code along the way.',
         'hob.3t': 'Volleyball',
         'hob.3d': 'I learn volleyball and play matches with friends and teachers at school. It’s the best way to shake off stress.',
-        'hob.4t': 'Jet <i>skiing</i>',
+        'hob.4t': 'Jet skiing',
         'hob.4d': 'Every summer I head out on the water on a jet ski, and I earned my Level 2 watercraft license myself.',
         'ct.label': 'Contact', 'ct.title': "Let's<br><span>talk.</span>",
         'ct.text': "If you'd like to talk, send me an email.", 'ct.top': 'Back to top ↑',
@@ -1950,13 +1949,13 @@
         'more.title': 'Sprachen, die ich spreche,<br><em>Dinge, die ich liebe.</em>',
         'more.langs': 'Sprachen', 'more.ko': 'Koreanisch', 'more.native': 'Muttersprache', 'more.en': 'Englisch', 'more.de': 'Deutsch',
         'more.hobbies': 'Hobbys', 'more.hobbiesSub': 'Ich, nach dem Schulgong.',
-        'hob.1t': 'Wirtschaft <i>&amp; Märkte</i>',
+        'hob.1t': 'Wirtschaft &amp; Märkte',
         'hob.1d': 'Ich verfolge die Börse und Wirtschaftsnachrichten und interessiere mich immer mehr dafür, wie Unternehmen geführt werden.',
-        'hob.2t': 'Entwicklung <i>&amp; Design</i>',
+        'hob.2t': 'Entwicklung &amp; Design',
         'hob.2d': 'Ich baue Websites, gestalte und entwickle sie selbst und lerne dabei weiter programmieren.',
         'hob.3t': 'Volleyball',
         'hob.3d': 'Mit Freunden und Lehrkräften lerne und spiele ich Volleyball an der Schule. So baue ich am besten Stress ab.',
-        'hob.4t': 'Jet<i>ski</i>',
+        'hob.4t': 'Jetski',
         'hob.4d': 'Jeden Sommer fahre ich Jetski auf dem Meer. Den Wassersportführerschein Klasse 2 habe ich selbst gemacht.',
         'ct.label': 'Kontakt', 'ct.title': 'Lass uns<br><span>reden.</span>',
         'ct.text': 'Wenn Sie mit mir sprechen möchten, schreiben Sie mir gern eine E-Mail.', 'ct.top': 'Nach oben ↑',
