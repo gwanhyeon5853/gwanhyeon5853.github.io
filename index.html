@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Gwanhyeon An · Portfolio</title>
-  <meta name="build" content="20261221c">
+  <meta name="build" content="20261221d">
   <script>
     /* 배포할 때마다 위 build 값을 바꾼다.
        브라우저가 예전 페이지(최대 10분 보관)를 보여 주면, 새 버전이 있는지 확인하고 한 번 새로 불러온다.
@@ -759,6 +759,7 @@
     .meta dt { font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; opacity: .6; margin-bottom: .3rem; }
     .meta dd { font-weight: 600; }
     .meta.stats dd { font-size: clamp(1.4rem, 2vw, 1.9rem); font-weight: 700; letter-spacing: -.03em; line-height: 1.1; white-space: nowrap; }
+    .meta + .meta { border-top: 0; }
     html[lang="en"] .meta.stats dd, html[lang="de"] .meta.stats dd { font-size: clamp(1.2rem, 1.55vw, 1.5rem); }
     .org { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
     .org-badge {
@@ -1574,10 +1575,16 @@
           <div class="feature-body">
             <span class="label kicker" data-i18n="aw.fKicker">백일장 · 2025.08.14</span>
             <h3 data-i18n="aw.fTitle">평화나비상</h3>
-            <p class="feature-desc" data-i18n="aw.fDesc">세계 위안부 기림일과 김포 평화의 소녀상 건립 9주년을 기념한 청소년 백일장이에요. 2022년 대회에서는 글과 그림을 통틀어 26점만 상을 받았어요.</p>
+            <p class="feature-desc" data-i18n="aw.fDesc">세계 위안부 기림일과 김포 평화의 소녀상 건립 9주년을 기념해 사단법인 김포평화나비가 연 청소년 백일장이에요. 저는 중등부 글쓰기 부문에서 입상했어요.</p>
+            <!-- 2022년(6주년) 대회 수상작: 글·그림 합계 26점 (김포시 소비자저널 2022.11.24). 상금 금액은 공개된 자료가 없어 상장만 적음 -->
+            <dl class="meta stats">
+              <div><dt data-i18n="aw.s1k">2022년 수상작</dt><dd data-i18n="aw.s1v">26점</dd></div>
+              <div><dt data-i18n="aw.s2k">상금 · 부상</dt><dd data-i18n="aw.s2v">상장</dd></div>
+              <div><dt data-i18n="aw.s3k">기념</dt><dd data-i18n="aw.s3v">소녀상 9주년</dd></div>
+            </dl>
             <dl class="meta">
               <div><dt data-i18n="aw.m1k">부문</dt><dd data-i18n="aw.m1v">중등부 백일장</dd></div>
-              <div><dt data-i18n="aw.m2k">주최</dt><dd data-i18n="aw.m2v">김포평화나비</dd></div>
+              <div><dt data-i18n="aw.m2k">주최</dt><dd data-i18n="aw.m2v">사단법인 김포평화나비</dd></div>
               <div><dt data-i18n="aw.m3k">수여일</dt><dd data-i18n="aw.m3v">2025년 8월 14일</dd></div>
             </dl>
           </div>
@@ -1590,12 +1597,17 @@
           <div class="feature-body">
             <span class="label kicker" data-i18n="aw.2kicker">독후감 · 2025.10.24</span>
             <h3 data-i18n="aw.2t">협성독서왕 입선</h3>
-            <p class="feature-desc" data-i18n="aw.2d">협성문화재단이 해마다 여는 독후감 공모전이에요. 11세 이상이면 초등학생부터 어른까지 누구나 응모할 수 있고, 2025년에는 대상부터 입선까지 137명만 상을 받았어요. 저는 중등부 입선으로 상장과 상금을 받았어요.</p>
+            <p class="feature-desc" data-i18n="aw.2d">재단법인 협성문화재단이 해마다 여는 독후감 공모전으로, 2025년이 제14회였어요. 11세 이상이면 누구나 응모할 수 있고, 대상부터 입선까지 137명만 상을 받았어요. 저는 중등부에서 입선해 상장과 상금을 받았어요.</p>
             <!-- 2025 제14회 요강: 입선 100명 각 30만 원, 독후감 부문 총상금 6,690만 원 -->
             <dl class="meta stats">
               <div><dt data-i18n="aw.2s1k">입선</dt><dd data-i18n="aw.2s1v">100명 중 1명</dd></div>
-              <div><dt data-i18n="aw.2s2k">상금</dt><dd data-i18n="aw.2s2v">30만 원</dd></div>
+              <div><dt data-i18n="aw.s2k">상금 · 부상</dt><dd data-i18n="aw.2s2v">30만 원</dd></div>
               <div><dt data-i18n="aw.2s3k">총상금</dt><dd data-i18n="aw.2s3v">6,690만 원</dd></div>
+            </dl>
+            <dl class="meta">
+              <div><dt data-i18n="aw.m1k">부문</dt><dd data-i18n="aw.2m1v">중등부 독후감</dd></div>
+              <div><dt data-i18n="aw.m2k">주최</dt><dd data-i18n="aw.2m2v">재단법인 협성문화재단</dd></div>
+              <div><dt data-i18n="aw.m3k">수여일</dt><dd data-i18n="aw.2m3v">2025년 10월 24일</dd></div>
             </dl>
           </div>
         </article>
@@ -1786,16 +1798,18 @@
         'aw.zoom': 'View certificate ↗',
         'aw.fKicker': 'Writing · Aug 14, 2025',
         'aw.fTitle': 'Peace Butterfly Award',
-        'aw.fDesc': 'A youth writing contest marking the International Memorial Day for Comfort Women and nine years of the Statue of Peace in Gimpo. In 2022, only 26 entries won a prize, counting writing and drawing together.',
+        'aw.fDesc': 'A youth writing contest run by Gimpo Peace Butterfly to mark the International Memorial Day for Comfort Women and nine years of the Statue of Peace in Gimpo. I placed in the middle school writing category.',
+        'aw.s1k': 'Winners in 2022', 'aw.s1v': '26 entries', 'aw.s2k': 'Prize', 'aw.s2v': 'Certificate', 'aw.s3k': 'Anniversary', 'aw.s3v': '9 years',
         'aw.m1k': 'Category', 'aw.m1v': 'Middle school writing',
         'aw.m2k': 'Organizer', 'aw.m2v': 'Gimpo Peace Butterfly',
         'aw.m3k': 'Awarded', 'aw.m3v': 'Aug 14, 2025',
         'aw.cert2Alt': 'Hyupsung book review contest certificate (honorable mention) for Gwanhyeon An, DSSI',
         'aw.2kicker': 'Book review · Oct 24, 2025',
         'aw.2t': 'Hyupsung Reading King, Honorable Mention',
-        'aw.2d': 'A book review contest the Hyupsung Cultural Foundation runs every year. Anyone aged 11 or older can enter, from primary schoolers to adults, and in 2025 only 137 people won a prize, from the grand prize down to honorable mentions. I got an honorable mention in the middle school division, with a certificate and prize money.',
+        'aw.2d': 'A book review contest the Hyupsung Cultural Foundation runs every year; 2025 was its 14th edition. Anyone aged 11 or older can enter, and only 137 people won a prize, from the grand prize down to honorable mentions. I got an honorable mention in the middle school division, with a certificate and prize money.',
+        'aw.2m1v': 'Middle school book review', 'aw.2m2v': 'Hyupsung Cultural Foundation', 'aw.2m3v': 'Oct 24, 2025',
         'aw.2s1k': 'Honorable mention', 'aw.2s1v': '1 of 100',
-        'aw.2s2k': 'Prize money', 'aw.2s2v': '₩300,000',
+        'aw.2s2v': '₩300,000',
         'aw.2s3k': 'Total prizes', 'aw.2s3v': '₩66.9 million',
         'more.label': 'Languages &amp; hobbies',
         'more.title': 'Languages I speak,<br><em>things I love.</em>',
@@ -1879,16 +1893,18 @@
         'aw.zoom': 'Urkunde ansehen ↗',
         'aw.fKicker': 'Schreiben · 14.08.2025',
         'aw.fTitle': 'Friedens&shy;schmetterlings&shy;preis',
-        'aw.fDesc': 'Ein Schreibwettbewerb für Jugendliche zum Internationalen Gedenktag für die „Trostfrauen“ und zum 9. Jahrestag der Friedensstatue in Gimpo. 2022 wurden in Schreiben und Malen zusammen nur 26 Arbeiten ausgezeichnet.',
+        'aw.fDesc': 'Ein Schreibwettbewerb für Jugendliche, den Gimpo Peace Butterfly zum Internationalen Gedenktag für die „Trostfrauen“ und zum 9. Jahrestag der Friedensstatue in Gimpo ausrichtet. Ich wurde in der Mittelstufe im Bereich Schreiben ausgezeichnet.',
+        'aw.s1k': 'Preisträger 2022', 'aw.s1v': '26 Arbeiten', 'aw.s2k': 'Preis', 'aw.s2v': 'Urkunde', 'aw.s3k': 'Jahrestag', 'aw.s3v': '9 Jahre',
         'aw.m1k': 'Kategorie', 'aw.m1v': 'Schreiben, Mittelstufe',
         'aw.m2k': 'Veranstalter', 'aw.m2v': 'Gimpo Peace Butterfly',
         'aw.m3k': 'Verliehen am', 'aw.m3v': '14. August 2025',
         'aw.cert2Alt': 'Urkunde des Hyupsung-Rezensionswettbewerbs (Anerkennungspreis) für Gwanhyeon An, DSSI',
         'aw.2kicker': 'Rezension · 24.10.2025',
         'aw.2t': 'Hyupsung-Lesekönig, Anerkennungspreis',
-        'aw.2d': 'Ein Rezensionswettbewerb, den die Hyupsung Cultural Foundation jedes Jahr ausrichtet. Mitmachen kann jeder ab 11 Jahren, vom Grundschulkind bis zum Erwachsenen. 2025 bekamen vom Hauptpreis bis zum Anerkennungspreis nur 137 Leute eine Auszeichnung. Ich habe in der Mittelstufe einen Anerkennungspreis mit Urkunde und Preisgeld gewonnen.',
+        'aw.2d': 'Ein Rezensionswettbewerb, den die Hyupsung Cultural Foundation jedes Jahr ausrichtet, 2025 zum 14. Mal. Mitmachen kann jeder ab 11 Jahren, und vom Hauptpreis bis zum Anerkennungspreis bekamen nur 137 Leute eine Auszeichnung. Ich habe in der Mittelstufe einen Anerkennungspreis mit Urkunde und Preisgeld gewonnen.',
+        'aw.2m1v': 'Rezension, Mittelstufe', 'aw.2m2v': 'Hyupsung Cultural Foundation', 'aw.2m3v': '24. Oktober 2025',
         'aw.2s1k': 'Anerkennungspreis', 'aw.2s1v': 'einer von 100',
-        'aw.2s2k': 'Preisgeld', 'aw.2s2v': '300.000 Won',
+        'aw.2s2v': '300.000 Won',
         'aw.2s3k': 'Preisgeld gesamt', 'aw.2s3v': '66,9 Mio. Won',
         'more.label': 'Sprachen &amp; Hobbys',
         'more.title': 'Was ich spreche,<br><em>was ich mag.</em>',
